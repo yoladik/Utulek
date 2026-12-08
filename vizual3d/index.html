@@ -37,7 +37,7 @@
   <div id="panel"><h2>STAV ÚTULKU</h2><div id="rows"></div></div>
   <div class="caption" id="caption"></div>
 </div>
-<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
 <script type="module">
   const q = new URLSearchParams(location.search);
   document.getElementById('caption').innerHTML = q.get('caption') || 'TOHLE JE <span class="hl">HONZA</span>';

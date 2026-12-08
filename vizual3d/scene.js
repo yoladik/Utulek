@@ -1,8 +1,12 @@
 // Útulek za 1 Kč – testovací low-poly (voxel) scéna. Vše je postavené z kvádrů v kódu, žádné cizí modely.
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
+// styl: kostky (původní test) | oble (měkké, pastelové) | toon (kreslené s obrysy)
+const STYL = params.get('styl') || 'kostky';
+const OBLE = STYL !== 'kostky';
 
 export const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -21,7 +25,8 @@ const scene = new THREE.Scene();
   const c = document.createElement('canvas'); c.width = 2; c.height = 512;
   const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, '#5fb4f0'); gr.addColorStop(0.6, '#a9dcf7'); gr.addColorStop(1, '#e9f6fb');
+  if (OBLE) { gr.addColorStop(0, '#3db8ff'); gr.addColorStop(0.55, '#8fdcff'); gr.addColorStop(1, '#fff3d6'); }
+  else { gr.addColorStop(0, '#5fb4f0'); gr.addColorStop(0.6, '#a9dcf7'); gr.addColorStop(1, '#e9f6fb'); }
   g.fillStyle = gr; g.fillRect(0, 0, 2, 512);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   scene.background = t;
@@ -29,8 +34,8 @@ const scene = new THREE.Scene();
 }
 
 // --- světla
-scene.add(new THREE.HemisphereLight('#dff3ff', '#6c8a4a', 1.4));
-const sun = new THREE.DirectionalLight('#fff2dc', 2.6);
+scene.add(new THREE.HemisphereLight('#eaf7ff', OBLE ? '#8fb85a' : '#6c8a4a', STYL === 'toon' ? 1.9 : OBLE ? 1.6 : 1.4));
+const sun = new THREE.DirectionalLight(OBLE ? '#fff0d0' : '#fff2dc', STYL === 'toon' ? 2.2 : 2.6);
 sun.position.set(8, 16, 10);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -43,14 +48,49 @@ scene.add(fill);
 
 // --- pomocníci
 const mats = {};
+const toonGradient = (() => {
+  const d = new Uint8Array([90, 170, 255]);
+  const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+})();
+const outlineMat = new THREE.MeshBasicMaterial({ color: '#2b1d16', side: THREE.BackSide });
+function veselejsi(color) {
+  const c = new THREE.Color(color);
+  if (OBLE) c.offsetHSL(0, 0.12, 0.04);
+  return c;
+}
 function mat(color) {
-  if (!mats[color]) mats[color] = new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true });
+  if (!mats[color]) {
+    const c = veselejsi(color);
+    mats[color] = STYL === 'toon' ? new THREE.MeshToonMaterial({ color: c, gradientMap: toonGradient })
+      : STYL === 'oble' ? new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 })
+      : new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true });
+  }
   return mats[color];
 }
-function box(parent, w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+const sphereGeo = new THREE.SphereGeometry(0.5, 24, 16);
+function geometrie(w, h, d) {
+  if (!OBLE) return { geo: new THREE.BoxGeometry(w, h, d), scale: null };
+  // malé detaily (oči, nos, knoflíky) -> elipsoidy, zbytek -> zaoblené kvádry
+  if (Math.max(w, h, d) <= 0.3) return { geo: sphereGeo, scale: [w, h, Math.max(d, 0.02)] };
+  const r = Math.min(0.35, Math.min(w, h, d) * 0.32);
+  return { geo: new RoundedBoxGeometry(w, h, d, 3, r), scale: null };
+}
+function box(parent, w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0, opts = {}) {
+  const { geo, scale } = geometrie(w, h, d);
+  const m = new THREE.Mesh(geo, opts.material || mat(color));
+  if (scale) m.scale.set(...scale);
   m.position.set(x, y, z); m.rotation.set(rx, ry, rz);
-  m.castShadow = true; m.receiveShadow = true;
+  m.castShadow = opts.stin !== false; m.receiveShadow = true;
+  if (STYL === 'toon' && opts.obrys !== false && Math.max(w, h, d) > 0.3) {
+    const o = new THREE.Mesh(geo, outlineMat);
+    const t = 0.035;
+    const [sw, sh, sd] = scale || [w, h, d];
+    o.scale.set((sw + 2 * t) / sw, (sh + 2 * t) / sh, (sd + 2 * t) / sd);
+    if (scale) o.scale.set(1 + 2 * t / sw, 1 + 2 * t / sh, 1 + 2 * t / sd);
+    o.castShadow = false;
+    m.add(o);
+  }
   parent.add(m);
   return m;
 }
@@ -80,10 +120,21 @@ function textTexture(lines, { w = 512, h = 192, bg = '#f4e7c6', fg = '#5a3a1a', 
   const rnd = mulberry(7);
   for (let i = 0; i < 70; i++) {
     const x = (rnd() - 0.5) * 30, z = (rnd() - 0.5) * 18 - 5;
-    box(scene, 0.6 + rnd() * 1.6, 0.04, 0.6 + rnd() * 1.6, rnd() < 0.5 ? '#78bb5c' : '#94d176', x, 0.02, z);
+    box(scene, 0.6 + rnd() * 1.6, 0.04, 0.6 + rnd() * 1.6, rnd() < 0.5 ? '#78bb5c' : '#94d176', x, 0.02, z, 0, 0, 0, { obrys: false, stin: false });
   }
   // cestička
-  for (let i = 0; i < 9; i++) box(scene, 1.5 + rnd() * 0.4, 0.06, 0.9, '#c9a06a', 0.2 + (rnd() - 0.5) * 0.4, 0.03, 4.5 - i * 0.95);
+  for (let i = 0; i < 9; i++) box(scene, 1.5 + rnd() * 0.4, 0.06, 0.9, '#c9a06a', 0.2 + (rnd() - 0.5) * 0.4, 0.03, 4.5 - i * 0.95, 0, 0, 0, { obrys: false });
+  // kytičky (veselejší verze)
+  if (OBLE) {
+    const barvy = ['#ff6b8b', '#ffd23f', '#ffffff', '#b38bff', '#ff9a3c'];
+    for (let i = 0; i < 70; i++) {
+      const x = (rnd() - 0.5) * 20, z = (rnd() - 0.5) * 14 + 0.5;
+      if (Math.abs(x - 0.2) < 1.3 && z > -3) continue;
+      if (x > -6.5 && x < -3 && z > -2.5 && z < 2.5) continue;
+      box(scene, 0.05, 0.25, 0.05, '#4f9a3f', x, 0.12, z, 0, 0, 0, { obrys: false });
+      box(scene, 0.2, 0.12, 0.2, barvy[i % barvy.length], x, 0.28, z, 0, 0, 0, { obrys: false });
+    }
+  }
   // louže
   const louze = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.05, 20), new THREE.MeshStandardMaterial({ color: '#6fa9c9', roughness: 0.15, metalness: 0.1 }));
   louze.scale.z = 0.6; louze.position.set(2.6, 0.03, 1.2); louze.receiveShadow = true; scene.add(louze);
@@ -193,10 +244,9 @@ strom(-6.5, -9, 1.2); strom(6.8, -8.5, 1.1); strom(-11, -4, 1); strom(11, -3, 1.
 // --- mraky
 for (const [x, y, z, s] of [[-8, 13, -20, 1.4], [7, 15, -24, 1.8], [0, 18, -30, 2.2]]) {
   const m = group(scene, x, y, z);
-  const white = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, flatShading: true });
+  const white = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, flatShading: !OBLE, emissive: '#ffffff', emissiveIntensity: 0.25 });
   for (const [dx, dy, w] of [[0, 0, 3], [1.8, 0.5, 2.2], [-1.6, 0.3, 2], [0.4, 1, 1.8]]) {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(w * s, w * 0.6 * s, w * 0.8 * s), white);
-    c.position.set(dx * s, dy * s, 0); m.add(c);
+    box(m, w * s, w * 0.6 * s, w * 0.8 * s, '#ffffff', dx * s, dy * s, 0, 0, 0, 0, { material: white, obrys: false, stin: false });
   }
 }
 
