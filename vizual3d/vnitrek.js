@@ -26,19 +26,56 @@ zarovka.position.set(-0.5, 3.6, 0.5);
 scene.add(zarovka);
 
 const rnd = mulberry(11);
+// Rozpadlý útulek (díl 1): špinavá rozbitá podlaha, oprýskané zdi s cihlami, rozbité klece.
+const ROZBITE = params.get('prazdno') === '1' || params.get('rozbite') === '1' || (window.__plan && !(window.__plan.zvirata || []).length);
+const volneMisto = (x, z) => Math.hypot(x - 0.7, z - 2.6) < 1.3 || Math.hypot(x + 0.9, z - 3.3) < 1.1;   // Honza a Ferda
 
 // --- podlaha: dlaždice, pár prasklých
+if (ROZBITE) box(scene, 12, 0.1, 11, '#6f665a', 0, -0.13, 0.5, 0, 0, 0, { obrys: false });   // beton pod dlažbou
 for (let ix = -6; ix < 6; ix++) {
   for (let iz = -5; iz < 6; iz++) {
     const svetla = (ix + iz) % 2 === 0;
     let c = svetla ? '#ece0c8' : '#d8c6a4';
-    if (rnd() < 0.07) c = '#b9a37f';
-    box(scene, 0.97, 0.1, 0.97, c, ix + 0.5, -0.05, iz + 0.5, 0, 0, 0, { obrys: false });
+    if (!ROZBITE) {
+      if (rnd() < 0.07) c = '#b9a37f';
+      box(scene, 0.97, 0.1, 0.97, c, ix + 0.5, -0.05, iz + 0.5, 0, 0, 0, { obrys: false });
+      continue;
+    }
+    c = svetla ? '#cbbd9f' : '#b5a27f';
+    const r = rnd(), x = ix + 0.5, z = iz + 0.5;
+    if (r < 0.1 && !volneMisto(x, z)) continue;                                     // chybějící dlaždice
+    if (r < 0.3) {                                                                   // prasklá: dva kusy, nakřivo
+      box(scene, 0.47, 0.1, 0.95, '#a8946f', x - 0.25, -0.05, z, 0.03, 0.04, 0.02, { obrys: false });
+      box(scene, 0.47, 0.1, 0.95, c, x + 0.25, -0.03, z, -0.04, -0.06, -0.05, { obrys: false });
+      continue;
+    }
+    if (r < 0.42) c = '#9c8a69';                                                     // špinavá
+    box(scene, 0.97, 0.1, 0.97, c, x, -0.05, z, 0, (rnd() - 0.5) * 0.04, 0, { obrys: false });
+  }
+}
+if (ROZBITE) {
+  const r2 = mulberry(77);
+  // skvrny od bláta a vody
+  for (let i = 0; i < 16; i++) {
+    const x = -5.5 + r2() * 11, z = -4 + r2() * 9;
+    if (volneMisto(x, z)) continue;
+    box(scene, 0.4 + r2() * 0.9, 0.012, 0.3 + r2() * 0.7, r2() < 0.5 ? '#7d6a4c' : '#8a7a5e', x, 0.006, z, 0, r2() * 3, 0, { obrys: false, stin: false });
+  }
+  // suť: kusy omítky, cihly, prkna, listí, papíry
+  for (let i = 0; i < 34; i++) {
+    const x = -5.6 + r2() * 11.2, z = -4.3 + r2() * 9.5;
+    if (volneMisto(x, z)) continue;
+    const typ = r2(), ry = r2() * 3;
+    if (typ < 0.35) box(scene, 0.12 + r2() * 0.2, 0.06 + r2() * 0.08, 0.1 + r2() * 0.2, '#d9d2c0', x, 0.05, z, r2() * 0.4, ry, r2() * 0.4);          // omítka
+    else if (typ < 0.55) box(scene, 0.3, 0.13, 0.15, '#a4553a', x, 0.07, z, 0, ry, r2() < 0.3 ? 0.5 : 0);                                        // cihla
+    else if (typ < 0.7) box(scene, 0.9 + r2() * 0.6, 0.06, 0.16, '#8a6a45', x, 0.04, z, 0, ry, 0.08);                                           // prkno
+    else if (typ < 0.88) box(scene, 0.16, 0.01, 0.1, r2() < 0.5 ? '#b86b2a' : '#8d8a3a', x, 0.01, z, 0, ry, 0, { obrys: false, stin: false });   // listí
+    else box(scene, 0.45, 0.01, 0.32, '#e9e4d6', x, 0.01, z, 0.05, ry, 0, { obrys: false });                                                    // papír / noviny
   }
 }
 
 // --- zdi: zadní a levá, spodní pruh tmavší, oprýskaná omítka
-const zed = '#bfe0d4', pruh = '#8fc2b0';
+const zed = ROZBITE ? '#a9c6b8' : '#bfe0d4', pruh = ROZBITE ? '#7da897' : '#8fc2b0';
 box(scene, 12, 4.4, 0.3, zed, 0, 2.2, -5.15);
 box(scene, 12, 1.1, 0.06, pruh, 0, 0.55, -4.98, 0, 0, 0, { obrys: false });
 box(scene, 0.3, 4.4, 11, zed, -6.15, 2.2, 0.5);
@@ -46,6 +83,36 @@ box(scene, 0.06, 1.1, 11, pruh, -5.98, 0.55, 0.5, 0, 0, 0, { obrys: false });
 for (const [x, y, w, h] of [[-4.6, 3.8, 1.0, 0.5], [2.9, 3.9, 0.7, 0.4], [5.2, 2.9, 0.6, 0.8]]) box(scene, w, h, 0.04, '#e9e2cf', x, y, -4.98, 0, 0, 0, { obrys: false });
 box(scene, 0.06, 1.2, 0.04, '#7a8f86', 0.4, 3.6, -4.97, 0, 0, 0.5, { obrys: false });   // praskliny
 box(scene, 0.06, 0.8, 0.04, '#7a8f86', 0.75, 3.05, -4.97, 0, 0, -0.4, { obrys: false });
+if (ROZBITE) {
+  const r3 = mulberry(5);
+  const cihly = (cx, cy, w, h, zz, naLeve = false) => {      // odpadlá omítka – vidět cihly
+    box(scene, naLeve ? 0.04 : w + 0.12, naLeve ? h + 0.12 : h + 0.12, naLeve ? w + 0.12 : 0.04, '#d6cdb6', naLeve ? -5.97 : cx, cy, naLeve ? cx : zz, 0, 0, 0, { obrys: false });
+    for (let yy = -h / 2 + 0.09; yy < h / 2; yy += 0.18) {
+      const off = Math.round((yy + h / 2) / 0.18) % 2 ? 0.17 : 0;
+      for (let xx = -w / 2 + 0.17 + off; xx < w / 2 - 0.1; xx += 0.34) {
+        const c = r3() < 0.3 ? '#9a4b33' : '#b5603f';
+        if (naLeve) box(scene, 0.05, 0.14, 0.3, c, -5.95, cy + yy, cx + xx, 0, 0, 0, { obrys: false, stin: false });
+        else box(scene, 0.3, 0.14, 0.05, c, cx + xx, cy + yy, zz + 0.02, 0, 0, 0, { obrys: false, stin: false });
+      }
+    }
+  };
+  cihly(4.4, 3.5, 1.5, 0.9, -4.97); cihly(-0.6, 1.5, 1.1, 0.7, -4.97); cihly(-4.6, 2.3, 1.2, 0.8, -4.97); cihly(-2.2, 1.7, 1.2, 0.9, 0, true);
+  // díra ve zdi
+  box(scene, 0.7, 0.5, 0.06, '#2b2622', 5.2, 0.45, -4.96, 0, 0, 0.1, { obrys: false });
+  // velké praskliny (lomené čáry)
+  for (const [x0, y0, n, sm] of [[-3.3, 4.3, 5, 1], [2.0, 4.3, 4, -1], [5.6, 2.0, 3, 1]]) {
+    let x = x0, y = y0;
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (r3() - 0.5) * 1.2 * sm, l = 0.35 + r3() * 0.3;
+      box(scene, 0.05, l, 0.03, '#56665e', x + Math.cos(a) * l / 2, y + Math.sin(a) * l / 2, -4.97, 0, 0, a + Math.PI / 2, { obrys: false, stin: false });
+      x += Math.cos(a) * l; y += Math.sin(a) * l; }
+  }
+  // stékající voda / zatečeniny a plíseň
+  for (const [x, w, h] of [[1.9, 0.5, 2.2], [-1.0, 0.35, 1.6], [3.6, 0.3, 1.2]]) box(scene, w, h, 0.02, '#8fa89b', x, 4.4 - h / 2, -4.975, 0, 0, 0, { obrys: false, stin: false });
+  for (let i = 0; i < 40; i++) {
+    const x = -5.8 + r3() * 2.2 + (i > 20 ? 7.6 : 0), y = 3.6 + r3() * 0.8;
+    box(scene, 0.06 + r3() * 0.1, 0.06 + r3() * 0.1, 0.02, r3() < 0.5 ? '#3d4a3a' : '#56614a', x, y, -4.975, 0, 0, 0, { obrys: false, stin: false });
+  }
+}
 
 // plakát „ADOPTUJ MĚ“
 {
@@ -59,13 +126,17 @@ box(scene, 0.06, 0.8, 0.04, '#7a8f86', 0.75, 3.05, -4.97, 0, 0, -0.4, { obrys: f
 box(scene, 0.12, 1.5, 1.8, '#9fd6f5', -5.97, 2.7, 0.6);
 box(scene, 0.16, 0.12, 2.0, '#ffffff', -5.95, 1.9, 0.6);
 box(scene, 0.16, 1.6, 0.1, '#ffffff', -5.95, 2.7, 0.6);
+if (ROZBITE) {
+  box(scene, 0.05, 0.7, 0.9, '#2b3a44', -5.9, 3.0, 0.15, 0.3, 0, 0, { obrys: false });                // vytlučené sklo
+  box(scene, 0.1, 0.2, 2.2, '#8a6a45', -5.85, 2.9, 0.6, 0.5, 0, 0);                                    // zatlučené prkny křížem
+  box(scene, 0.1, 0.2, 2.2, '#7a5a3a', -5.83, 2.6, 0.6, -0.45, 0, 0);
+}
 {
   // (světelná skvrna vynechána – vypadala jako bílý čtverec)
 }
 
 // --- kotce u zadní zdi
 // Rozpadlé klece (úroveň klecí 1/10): ohnuté a chybějící mříže, prasklý strop, díra v podlážce, pavučiny.
-const ROZBITE = params.get('prazdno') === '1' || params.get('rozbite') === '1' || (window.__plan && !(window.__plan.zvirata || []).length);
 const kotce = [];
 let kotecSeed = 11;
 function kotec(x, z, jmeno, volny = false) {
