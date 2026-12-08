@@ -7,6 +7,14 @@ const params = new URLSearchParams(location.search);
 // styl: kostky (původní test) | oble (měkké, pastelové) | toon (kreslené s obrysy)
 const STYL = params.get('styl') || 'kostky';
 const OBLE = STYL !== 'kostky';
+// nastavení stylů: zaoblení hran, kulaté detaily, sytost barev, materiál
+const NASTAVENI = {
+  kostky: { zaobleni: 0,    maxR: 0,    kule: false, sytost: 0,    svetlost: 0,    drsnost: 0.85, plosky: true },
+  stred1: { zaobleni: 0.12, maxR: 0.12, kule: false, sytost: 0.06, svetlost: 0.02, drsnost: 0.75, plosky: false },
+  stred2: { zaobleni: 0.2,  maxR: 0.2,  kule: true,  sytost: 0.08, svetlost: 0.03, drsnost: 0.7,  plosky: false },
+  oble:   { zaobleni: 0.32, maxR: 0.35, kule: true,  sytost: 0.12, svetlost: 0.04, drsnost: 0.55, plosky: false },
+  toon:   { zaobleni: 0.32, maxR: 0.35, kule: true,  sytost: 0.12, svetlost: 0.04, drsnost: 0.55, plosky: false },
+}[STYL];
 
 export const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -56,15 +64,14 @@ const toonGradient = (() => {
 const outlineMat = new THREE.MeshBasicMaterial({ color: '#2b1d16', side: THREE.BackSide });
 function veselejsi(color) {
   const c = new THREE.Color(color);
-  if (OBLE) c.offsetHSL(0, 0.12, 0.04);
+  c.offsetHSL(0, NASTAVENI.sytost, NASTAVENI.svetlost);
   return c;
 }
 function mat(color) {
   if (!mats[color]) {
     const c = veselejsi(color);
     mats[color] = STYL === 'toon' ? new THREE.MeshToonMaterial({ color: c, gradientMap: toonGradient })
-      : STYL === 'oble' ? new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 })
-      : new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true });
+      : new THREE.MeshStandardMaterial({ color: c, roughness: NASTAVENI.drsnost, flatShading: NASTAVENI.plosky });
   }
   return mats[color];
 }
@@ -72,8 +79,8 @@ const sphereGeo = new THREE.SphereGeometry(0.5, 24, 16);
 function geometrie(w, h, d) {
   if (!OBLE) return { geo: new THREE.BoxGeometry(w, h, d), scale: null };
   // malé detaily (oči, nos, knoflíky) -> elipsoidy, zbytek -> zaoblené kvádry
-  if (Math.max(w, h, d) <= 0.3) return { geo: sphereGeo, scale: [w, h, Math.max(d, 0.02)] };
-  const r = Math.min(0.35, Math.min(w, h, d) * 0.32);
+  if (NASTAVENI.kule && Math.max(w, h, d) <= 0.3) return { geo: sphereGeo, scale: [w, h, Math.max(d, 0.02)] };
+  const r = Math.min(NASTAVENI.maxR, Math.min(w, h, d) * NASTAVENI.zaobleni);
   return { geo: new RoundedBoxGeometry(w, h, d, 3, r), scale: null };
 }
 function box(parent, w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0, opts = {}) {
