@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const W = 1080, H = 1920;
+const _q = new URLSearchParams(location.search);
+const W = +(_q.get('w') || 1080), H = +(_q.get('h') || 1920);   // jiný formát (banner) přes ?w=&h=
 const params = new URLSearchParams(location.search);
 // styl: kostky (původní test) | oble (měkké, pastelové) | toon (kreslené s obrysy)
 const STYL = params.get('styl') || 'stred1';   // zvolený styl seriálu: stred1

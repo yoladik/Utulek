@@ -40,7 +40,7 @@ async function renderPlan(planName, out) {
     if (k >= k1) continue;
     k = Math.max(k, Math.round(Math.max(zab.od, od) * fps));
     if (k >= k1) continue;
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    const page = await browser.newPage({ viewport: { width: +(process.env.VW || 1080), height: +(process.env.VH || 1920) } });
     page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
     page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
     await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?plan=${planName}&zaber=${z}`);
@@ -64,7 +64,7 @@ async function renderPlan(planName, out) {
   if (mode === 'plan') return renderPlan(out, arg3);   // node render.js plan dil-01-yt out.mp4
   const srv = await serve();
   const browser = await chromium.launch(SPUSTENI);
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const page = await browser.newPage({ viewport: { width: +(process.env.VW || 1080), height: +(process.env.VH || 1920) } });
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
   await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?${query}`);
