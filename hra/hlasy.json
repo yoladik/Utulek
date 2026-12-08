@@ -1,0 +1,7 @@
+{
+  "model": "eleven_v4",
+  "postavy": {
+    "honza":    { "voice_id": "RxVyXZsJK1kay0fTKgd2", "nazev": "Josef - Clear & Effortlessly Natural" },
+    "starosta": { "voice_id": null, "nazev": "zatím nevybráno" }
+  }
+}
