@@ -94,8 +94,9 @@ const kuky = postavKralika(scene, 3.6, 0.14, -3.85, -0.3);
 const papirek = jmenovka(scene, 'TADY MŮŽEŠ BYDLET TY!', 1.3, 0.62, -2.98, { w: 1.7, h: 0.42, size: 46, bg: '#ffffff', fg: '#2a6f5b', rz: -0.06 });
 
 // morče @pepa_23 v malé kleci na stolku vpravo
+let morceStolek;
 {
-  const s = group(scene, 4.3, 0, 0.3, -0.4);
+  const s = morceStolek = group(scene, 4.3, 0, 0.3, -0.4);
   box(s, 1.8, 0.1, 1.1, '#b07a45', 0, 0.9, 0);
   for (const [x, z] of [[-0.8, -0.45], [0.8, -0.45], [-0.8, 0.45], [0.8, 0.45]]) box(s, 0.1, 0.9, 0.1, '#8a5a2b', x, 0.45, z);
   box(s, 1.3, 0.12, 0.8, '#3f7fd6', 0, 1.0, 0);
@@ -140,6 +141,13 @@ const banka = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.M
 banka.position.y = -1.55; lampa.add(banka);
 
 // --- Honza a Ferda
+// Prázdný útulek (díl 1: jediný obyvatel je Ferda). Ukázková zvířata jen mimo střihový plán, nebo když je plán vyjmenuje.
+const PRAZDNY = params.get('prazdno') === '1' || (window.__plan && !(window.__plan.zvirata || []).length);
+if (PRAZDNY) {
+  for (const z of [bobik, micka, kuky]) z.root.visible = false;
+  for (const i of [0, 1, 3]) kotce[i].cedule.visible = false;
+  morceStolek.visible = false;
+}
 const H_ = postavHonzu(scene, 0.7, 0, 2.6, -0.2);
 const F_ = postavFerdu(scene, -0.9, 0, 3.3, 0.4);
 
