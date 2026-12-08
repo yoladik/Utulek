@@ -63,6 +63,7 @@
     const r = window.__render;
     window.__render = t => { r(t); hud(t); };
   }
+  if (q.get('bezhud')) document.querySelectorAll('.hud, #caption, #panel').forEach(e => { e.style.display = 'none'; });
   window.__hotovo = true;
 </script>
 </body>

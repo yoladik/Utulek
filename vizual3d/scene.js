@@ -329,7 +329,11 @@ export function pose(t) {
   camera.lookAt(look);
 }
 
-export function render(t) { pose(t); renderer.render(scene, camera); }
+export function render(t) {
+  pose(t);
+  if (params.get('kamera')) { const k = params.get('kamera').split(',').map(Number); camera.position.set(k[0], k[1], k[2]); camera.lookAt(k[3], k[4], k[5]); }
+  renderer.render(scene, camera);
+}
 
 window.__render = render;
 window.__ready = true;
