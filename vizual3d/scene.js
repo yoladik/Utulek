@@ -103,7 +103,7 @@ scene.add(fill);
     new THREE.MeshStandardMaterial({ map: textTexture([
       { text: params.get('cedule1') || 'ÚTULEK', size: +(params.get('cedule1size') || 100), y: +(params.get('cedule1y') || 86),
         color: params.get('cedule1barva') || undefined },
-      { text: params.get('cedule2') || 'ZA KORUNU', size: +(params.get('cedule2size') || 58), y: +(params.get('cedule2y') || 160),
+      { text: params.get('cedule2') || 'U FERDY', size: +(params.get('cedule2size') || 58), y: +(params.get('cedule2y') || 160),
         color: params.get('cedule2barva') || '#a0522d' }]), roughness: 0.9 }),
     mat('#8a5a2b')]);
   cedule.position.set(0, 2.45, 2.12); cedule.rotation.z = -0.05; cedule.castShadow = true;
