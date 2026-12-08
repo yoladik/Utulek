@@ -1,0 +1,76 @@
+{
+  "dil": 1,
+  "_poznamka": "Výsledky dílu 1 po 48 h uzávěrce. Statistiky opiš z aplikací, hlasy buď spočítej ze souborů, nebo zapiš ručně do 'hlasy'.",
+  "statistiky": {
+    "tiktok": {
+      "lajky": 4200,
+      "komentare": 610,
+      "sdileni": 85,
+      "followy": 390
+    },
+    "youtube": {
+      "lajky": 900,
+      "komentare": 140,
+      "sdileni": 20,
+      "followy": 120
+    },
+    "instagram": {
+      "lajky": 700,
+      "komentare": 45,
+      "sdileni": 30,
+      "followy": 40
+    },
+    "facebook": {
+      "lajky": 300,
+      "komentare": 25,
+      "sdileni": 15,
+      "followy": 10
+    }
+  },
+  "hlasovani": {
+    "moznosti": {
+      "A": {
+        "id": "budova",
+        "popis": "opravit střechu"
+      },
+      "B": {
+        "id": "vybeh",
+        "popis": "postavit výběh"
+      }
+    },
+    "soubory": {
+      "youtube": "hra/komentare/priklad-dil-01-yt.csv",
+      "tiktok": "hra/komentare/priklad-dil-01-tt.txt"
+    },
+    "hlasy": {
+      "instagram": {
+        "A": 20,
+        "B": 14
+      },
+      "facebook": {
+        "A": 9,
+        "B": 11
+      }
+    }
+  },
+  "nakupy": [
+    "kotce",
+    "veterina"
+  ],
+  "pohromy": [],
+  "adopce": [],
+  "nova_zvirata": [
+    {
+      "jmeno": "@pepa_23",
+      "druh": "morce"
+    },
+    {
+      "jmeno": "@anet",
+      "druh": "kocka"
+    },
+    {
+      "jmeno": "@dan",
+      "druh": "lev"
+    }
+  ]
+}

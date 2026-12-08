@@ -1,0 +1,22 @@
+{
+  "kasa": 0,
+  "stavby": {
+    "kotce": 1,
+    "vybeh": 1,
+    "veterina": 0,
+    "budova": 1
+  },
+  "projekty": [],
+  "zvirata": [
+    {
+      "jmeno": "Ferda",
+      "druh": "pes",
+      "od_dilu": 0,
+      "poznamka": "14 let, slepý na jedno oko, nejrychlejší pes v okrese",
+      "neadoptovatelny": true
+    }
+  ],
+  "fronta": [],
+  "odehrane_dily": [],
+  "historie": []
+}
