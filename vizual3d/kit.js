@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
 // styl: kostky (původní test) | oble (měkké, pastelové) | toon (kreslené s obrysy)
-const STYL = params.get('styl') || 'kostky';
+const STYL = params.get('styl') || 'stred1';   // zvolený styl seriálu: stred1
 const OBLE = STYL !== 'kostky';
 // nastavení stylů: zaoblení hran, kulaté detaily, sytost barev, materiál
 const NASTAVENI = {
