@@ -6,6 +6,10 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const ROOT = __dirname;
+// GPU=1 → vykreslovat grafickou kartou (doma na PC, mnohem rychlejší); jinak softwarově (cloud bez GPU)
+const SPUSTENI = process.env.GPU === '1'
+  ? { headless: true, args: ['--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] }
+  : { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.json': 'application/json' };
 
 function serve() {
@@ -25,7 +29,7 @@ async function renderPlan(planName, out) {
   const fps = plan.fps, n = Math.round(plan.delka * fps);
   const stopa = path.join(ROOT, '..', plan.stopa);
   const srv = await serve();
-  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const browser = await chromium.launch(SPUSTENI);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-ss', String(+(process.env.OD || 0)), '-i', stopa,
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now(); let k = 0;
@@ -59,7 +63,7 @@ async function renderPlan(planName, out) {
   const [mode, out, arg3, query = ''] = process.argv.slice(2);
   if (mode === 'plan') return renderPlan(out, arg3);   // node render.js plan dil-01-yt out.mp4
   const srv = await serve();
-  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const browser = await chromium.launch(SPUSTENI);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
