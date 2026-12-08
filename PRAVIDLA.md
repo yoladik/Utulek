@@ -43,7 +43,7 @@ ukazatel „Střecha: 120 000 / 180 000 Kč“.
 
 | Stavba | Co dělá |
 |---|---|
-| **Kotce** | kapacita +4 místa za úroveň (pes = 1 místo, kočka 0,5, králík a morče 0,25, křeček 0,1) |
+| **Kotce** | kapacita +4 místa za úroveň (pes = 1 místo, kočka 0,5, králík a morče 0,25, křeček 0,1). Ferda bydlí ve své boudě před útulkem a místo nezabírá. |
 | **Výběh** | větší zvířata potřebují vyšší úroveň (kůň 4, lev 6, žirafa 7, slon 8) |
 | **Veterina** | provoz zvířat -3 % za úroveň, nemoci levnější |
 | **Budova** | bouřky a vytopení levnější o 8 % za úroveň |

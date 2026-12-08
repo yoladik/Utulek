@@ -28,6 +28,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
   Hlas ElevenLabs **Josef** `RxVyXZsJK1kay0fTKgd2`.
 - **Ferda** – maskot, starý hnědý pes, 14 let, **černá páska přes slepé oko**, šedý čumák, červený obojek, jazyk venku,
   „nejrychlejší pes v okrese“. **V každém dílu něco provede** (ukradne kladivo, usne na střeše, honí starostu…).
+  **Bydlí ve své boudě před útulkem (venku), ne v kleci** – nezabírá místo v kotcích (`"bydli": "bouda"`).
 - **Starosta** – opakovaný gag, je proti. Obtloustlý, šedý oblek, trikolóra (šerpa), pleš s šedým věnečkem, knír,
   zamračený, desky s lejstry. Hlas **Honza Bílek** `kOWmvbNszhdJeaeyEzJB` (má v nahrávce šum → filtr v `hra/hlasy.json`).
 - Zvířata od diváků: jmenovka s @jménem na kleci. V útulku smí být **jen zvířata, která reálně jsou ve stavu hry**
@@ -42,6 +43,9 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 - **Kamera musí ukazovat to, o čem se mluví** (když Honza řekne „je tady Ferda“, Ferda musí být v záběru).
 - Kam se postava dívá, musí dávat smysl (ne „do blba“).
 - Cihly: nepravidelná díra v omítce s maltou a odlomenými hranami, ne obdélníková „samolepka“.
+- Uživatel nechce, aby zvířata působila jako „chudáci zavření v klecích“. Směr vývoje vizuálu: s každou úrovní
+  kotců jsou kotce **větší a hezčí** (prostorné ohrádky s pelíšky, otevřená dvířka přes den) a s úrovní **výběhu**
+  zvířata víc pobíhají venku na výběhu. Rozbité malé klece jsou jen začátek příběhu.
 
 ## Soubory
 - `PRAVIDLA.md`, `hra/pravidla.json`, `hra/stav.json`, `nastroje/kasa.py` – hra a ekonomika.

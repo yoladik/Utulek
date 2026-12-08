@@ -108,6 +108,8 @@ def kapacity(pr, stav):
 def obsazeno(pr, stav):
     obs = {}
     for z in stav["zvirata"]:
+        if z.get("bydli") == "bouda":          # Ferda bydlí ve své boudě před útulkem, místo v kotcích nezabírá
+            continue
         d = pr["druhy"][z["druh"]]
         obs[d["ubytovani"]] = obs.get(d["ubytovani"], 0) + d["mista"]
     return obs
