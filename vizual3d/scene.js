@@ -1,5 +1,5 @@
 // Útulek za 1 Kč – scéna VENKU (před útulkem).
-import { THREE, STYL, OBLE, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu } from './kit.js';
+import { THREE, STYL, OBLE, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu } from './kit.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -99,8 +99,8 @@ scene.add(fill);
   const cedule = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.05, 0.12), [
     mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
     new THREE.MeshStandardMaterial({ map: textTexture([
-      { text: 'ÚTULEK', size: 118, y: 82 },
-      { text: 'U FERDY', size: 46, y: 152, color: '#a0522d' }]), roughness: 0.9 }),
+      { text: params.get('cedule1') || 'ÚTULEK', size: +(params.get('cedule1size') || 118), y: 82 },
+      { text: params.get('cedule2') || 'U FERDY', size: 46, y: 152, color: '#a0522d' }]), roughness: 0.9 }),
     mat('#8a5a2b')]);
   cedule.position.set(0, 2.45, 2.12); cedule.rotation.z = -0.05; cedule.castShadow = true;
   b.add(cedule);
