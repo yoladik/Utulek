@@ -2,3 +2,6 @@ __pycache__/
 node_modules/
 vizual3d/out/
 hlasy/
+hra/audio/**/*.wav
+hra/audio/**/*.mp3
+hra/audio/**/*.txt
