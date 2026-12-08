@@ -1,0 +1,40 @@
+{
+  "dil": 1,
+  "nahravka": "hra/audio/dil-01/raw.mp3",
+  "prepis": "hra/audio/dil-01/prepis.json",
+  "repliky": {
+    "01":   { "od": 0.0,   "do": 5.5,   "kdo": "honza",    "text": "Čau, já jsem Honza. A tohle… je můj útulek. Koupil jsem ho za jednu korunu." },
+    "02":   { "od": 5.5,   "do": 12.2,  "kdo": "honza",    "text": "Jo, má to háček. Střecha teče, klece se rozpadaj a jedinej obyvatel je tady Ferda." },
+    "03":   { "od": 12.2,  "do": 17.85, "kdo": "honza",    "text": "Ferdovi je čtrnáct, vidí jen na jedno oko… ale je to nejrychlejší pes v okrese." },
+    "05":   { "od": 17.85, "do": 26.6,  "kdo": "honza",    "text": "A tady přicházíte vy. Každej lajk je deset korun do kasy. Komentář padesát, sdílení stovka a sledování dvě stě." },
+    "06":   { "od": 26.6,  "do": 35.15, "kdo": "honza",    "text": "V komentářích hlasujte. Áčko: opravíme střechu. Béčko: postavíme nový klece. Napište jenom A, nebo B." },
+    "07yt": { "od": 35.15, "do": 41.45, "kdo": "honza",    "text": "A do komentářů napište, jaký zvíře byste tady chtěli bejt. Možná se příště nastěhujete právě vy!" },
+    "07tt": { "od": 41.45, "do": 45.6,  "kdo": "honza",    "text": "A jestli tu chcete bydlet jako zvíře… mrkněte do profilu, jak na to!" },
+    "08":   { "od": 45.6,  "do": 47.6,  "kdo": "honza",    "text": "Tak jo, Ferdo… jdeme na to." },
+    "04":   { "od": 47.7,  "do": 55.25, "kdo": "starosta", "text": "Mladej muži! Za korunu jsem vám to prodal, ale jestli to do měsíce neopravíte, tak to zbourám!" }
+  },
+  "verze": {
+    "yt": ["01", "02", { "pauza": 0.8, "zvuk": "stek" }, "03", { "pauza": 0.45 }, "04", { "pauza": 0.45 }, "05", "06", "07yt", "08", { "pauza": 3.2, "konec": true }],
+    "tt": ["01", "02", { "pauza": 0.8, "zvuk": "stek" }, "03", { "pauza": 0.45 }, "04", { "pauza": 0.45 }, "05", "06", "07tt", "08", { "pauza": 3.2, "konec": true }]
+  },
+  "zabery": [
+    { "od_repliky": "01", "scena": "venku",  "akce": "intro" },
+    { "od_repliky": "02", "scena": "vnitrek", "akce": "rozpad" },
+    { "od_pauzy": "stek", "scena": "venku",  "akce": "ferda" },
+    { "od_repliky": "04", "scena": "venku",  "akce": "starosta", "zacit_driv": 0.45 },
+    { "od_repliky": "05", "scena": "vnitrek", "akce": "cenik" },
+    { "od_repliky": ["07yt", "07tt"], "scena": "vnitrek", "akce": "volny" },
+    { "od_repliky": "08", "scena": "venku",  "akce": "odchod" }
+  ],
+  "hud": [
+    { "typ": "banner", "text": "KOUPIL JSEM ÚTULEK<br>ZA <span class=\"hl\">1 KČ</span>", "replika": "01", "od": 0.0, "do": 2.4 },
+    { "typ": "panel", "replika": "02", "od": 1.6, "do": 99, "data": { "Budova": 1, "Klece": 1, "Výběh": 1, "Veterina": 0 } },
+    { "typ": "cenik", "replika": "05", "polozky": [
+      { "slovo": "lajk", "ikona": "❤️", "text": "LAJK", "castka": 10, "barva": "#e5484d" },
+      { "slovo": "komentář", "ikona": "💬", "text": "KOMENTÁŘ", "castka": 50, "barva": "#3f8fe6" },
+      { "slovo": "sdílení", "ikona": "🔁", "text": "SDÍLENÍ", "castka": 100, "barva": "#46c25a" },
+      { "slovo": "sledování", "ikona": "➕", "text": "SLEDOVÁNÍ", "castka": 200, "barva": "#8a4fe0" } ] },
+    { "typ": "ab", "replika": "06", "a": "OPRAVÍME<br>STŘECHU", "b": "NOVÉ<br>KLECE", "slovo_a": "áčko", "slovo_b": "béčko" },
+    { "typ": "konec", "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇", "a": "OPRAVÍME<br>STŘECHU", "b": "NOVÉ<br>KLECE" }
+  ]
+}
