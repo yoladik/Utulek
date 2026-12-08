@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Útulek za 1 Kč – test 3D</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf'); }
+  html, body { margin: 0; background: #000; }
+  #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Anton', sans-serif; }
+  #stage canvas { display: block; }
+  .hud { position: absolute; top: 70px; display: flex; align-items: center; gap: 16px; color: #fff;
+         font-size: 46px; letter-spacing: 1px; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .pill { background: rgba(25, 30, 38, .82); border-radius: 60px; padding: 10px 34px 10px 14px; display: flex; align-items: center; gap: 16px; }
+  #dil { left: 40px; }
+  #kasa { right: 40px; }
+  .logo { width: 72px; height: 72px; border-radius: 50%; background: #f0872a; border: 5px solid #fff; display: grid; place-items: center; font-size: 38px; }
+  .coin { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe27a, #e9a91a 70%); border: 4px solid #b97d0c;
+          display: grid; place-items: center; color: #8a5a00; font-size: 30px; text-shadow: none; }
+  .kasa-cislo { color: #ffd23f; }
+  .caption { position: absolute; left: 0; right: 0; top: 1540px; text-align: center; font-size: 132px; line-height: 1.05; color: #fff;
+             -webkit-text-stroke: 14px #1b1b1b; paint-order: stroke fill; letter-spacing: 1px; text-transform: uppercase; }
+  .caption .hl { color: #ffd23f; }
+  #panel { position: absolute; left: 50px; top: 190px; width: 560px; background: rgba(25, 30, 38, .9); border-radius: 30px; padding: 28px 34px 34px;
+           color: #fff; display: none; box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+  #panel h2 { margin: 0 0 18px; font-weight: 400; font-size: 58px; text-align: center; letter-spacing: 2px; }
+  .row { display: grid; grid-template-columns: 190px 1fr 90px; align-items: center; gap: 16px; font-size: 38px; margin: 12px 0; }
+  .bar { height: 24px; border-radius: 12px; background: #3a414c; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 12px; }
+  .val { text-align: right; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div>
+  <div class="hud pill" id="dil"><div class="logo">🐾</div>DÍL 1</div>
+  <div class="hud pill" id="kasa"><div class="coin">Kč</div>KASA <span class="kasa-cislo">0 Kč</span></div>
+  <div id="panel"><h2>STAV ÚTULKU</h2><div id="rows"></div></div>
+  <div class="caption" id="caption"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  document.getElementById('caption').innerHTML = q.get('caption') || 'TOHLE JE <span class="hl">HONZA</span>';
+  if (q.get('panel')) {
+    const data = JSON.parse(q.get('panel'));
+    document.getElementById('panel').style.display = 'block';
+    document.getElementById('rows').innerHTML = Object.entries(data).map(([k, v]) => {
+      const c = v <= 2 ? '#e5484d' : v <= 5 ? '#f5b82e' : '#46c25a';
+      return `<div class="row"><span>${k.toUpperCase()}</span><div class="bar"><i style="width:${Math.max(4, v * 10)}%;background:${c}"></i></div><span class="val">${v}/10</span></div>`;
+    }).join('');
+  }
+  await document.fonts.load('40px Anton');
+  await import('./scene.js');
+</script>
+</body>
+</html>
