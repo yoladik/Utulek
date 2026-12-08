@@ -463,7 +463,7 @@ def autori_komentaru(pr, kom):
 
 def vyres_zlatou_kost(pr, stav, dil, yt_kom, cislo, zaznam):
     nastaveni = dil.get("zlata_kost", "auto")
-    if nastaveni is False:
+    if nastaveni is False or (not pr.get("zlata_kost_zapnuta", True) and nastaveni == "auto"):
         return None
     autori = autori_komentaru(pr, yt_kom)
     if nastaveni != "auto":

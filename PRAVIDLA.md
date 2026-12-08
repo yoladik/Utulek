@@ -127,6 +127,8 @@ Exotika je cíl „z útulku ZOO“. Když se série rozjede a peněz bude hodn�
 
 ## 6b. 🦴 Zlatá kost
 
+> ⏸️ **Zatím vypnuto** (`"zlata_kost_zapnuta": false` v `hra/pravidla.json`). Zapne se přepnutím na `true`.
+
 > 🎬 Ve videu: *„A zlatou kost tento díl vyhrává… @pepa_23!“*
 
 - Každý díl se vylosuje **jeden komentující z YouTube** (kdokoli, kdo do uzávěrky napsal komentář, i bez přání).
