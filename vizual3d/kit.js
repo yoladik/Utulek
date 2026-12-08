@@ -116,6 +116,17 @@ export const HONZA_VARIANTY = {
   B: { nazev: 'B – Rozcuch', mikina: '#2fae8f', klokanka: '#23907a', kalhoty: '#3b3f4a', boty: '#f4f4f4', vlasy: '#c46a2b', cepice: null, ucesek: 'rozcuch', pihy: true },
   C: { nazev: 'C – Kutil', mikina: '#e5484d', klokanka: '#c43a3f', kalhoty: '#4a6fa5', boty: '#6b4226', vlasy: '#3a2a20', cepice: 'kulich', cepiceBarva: '#f5b82e', laclace: '#4a6fa5', opasek: true },
   D: { nazev: 'D – Brejlouš', mikina: '#f5c542', klokanka: '#dca92a', kalhoty: '#2f4a6b', boty: '#e5484d', vlasy: '#2a1d16', cepice: null, ucesek: 'ofina', bryle: true },
+  // --- mixy A + C
+  E: { nazev: 'E – Áčko v laclácích', mikina: '#f0872a', klokanka: '#d8701a', kalhoty: '#3d5a8a', boty: '#f4f4f4', vlasy: '#6b4226', cepice: 'ksiltovka', cepiceBarva: '#2e6fd0', laclace: '#3d5a8a' },
+  F: { nazev: 'F – Kutil s kšiltem dozadu', mikina: '#e5484d', klokanka: '#c43a3f', kalhoty: '#4a6fa5', boty: '#6b4226', vlasy: '#3a2a20', cepice: 'ksiltovka', cepiceBarva: '#2e6fd0', ksiltDozadu: true, laclace: '#4a6fa5', opasek: true },
+  G: { nazev: 'G – Stavbyvedoucí', mikina: '#f0872a', klokanka: '#d8701a', kalhoty: '#3d5a8a', boty: '#6b4226', vlasy: '#6b4226', cepice: 'helma', cepiceBarva: '#f5c542', vesta: '#c6f03a' },
+  H: { nazev: 'H – Bandana', mikina: '#2f4a6b', klokanka: '#253c58', kalhoty: '#7a5a3a', boty: '#6b4226', vlasy: '#3a2a20', cepice: 'bandana', cepiceBarva: '#e5484d', laclace: '#7a5a3a', opasek: true },
+  I: { nazev: 'I – Áčko s kulichem', mikina: '#f0872a', klokanka: '#d8701a', kalhoty: '#3d5a8a', boty: '#f4f4f4', vlasy: '#6b4226', cepice: 'kulich', cepiceBarva: '#2e6fd0', opasek: true },
+  J: { nazev: 'J – Tužka za uchem', mikina: '#e5484d', klokanka: '#c43a3f', kalhoty: '#4a6fa5', boty: '#6b4226', vlasy: '#3a2a20', cepice: 'ksiltovka', cepiceBarva: '#f5c542', laclace: '#4a6fa5', tuzka: true, rukavice: '#f5c542', strniste: true },
+  K: { nazev: 'K – Flanelka', mikina: '#d3302b', klokanka: '#d3302b', kalhoty: '#3d5a8a', boty: '#6b4226', vlasy: '#6b4226', cepice: 'kulich', cepiceBarva: '#3a3f4a', karo: '#5a1a17', laclace: '#3d5a8a', opasek: true },
+  L: { nazev: 'L – Pořád se zraní', mikina: '#f0872a', klokanka: '#d8701a', kalhoty: '#3d5a8a', boty: '#f4f4f4', vlasy: '#6b4226', cepice: 'ksiltovka', cepiceBarva: '#2e6fd0', naplast: true, obvaz: true },
+  M: { nazev: 'M – Kutil s helmou', mikina: '#e5484d', klokanka: '#c43a3f', kalhoty: '#4a6fa5', boty: '#6b4226', vlasy: '#3a2a20', cepice: 'helma', cepiceBarva: '#f0872a', laclace: '#4a6fa5', opasek: true, rukavice: '#7a5a3a', naplast: true },
+  N: { nazev: 'N – Montérky', mikina: '#2e6fd0', klokanka: '#2a5fb5', kalhoty: '#2e6fd0', boty: '#3a2a20', vlasy: '#6b4226', cepice: 'ksiltovka', cepiceBarva: '#f0872a', tuzka: true, opasek: true, montérky: true },
 };
 
 export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
@@ -135,7 +146,7 @@ export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
     box(h, 0.12, 0.6, 0.05, v.laclace, 0.3, 1.85, 0.31);
     box(h, 0.08, 0.08, 0.04, '#f6c744', -0.3, 1.62, 0.34);
     box(h, 0.08, 0.08, 0.04, '#f6c744', 0.3, 1.62, 0.34);
-  } else {
+  } else if (!v.karo && !v['montérky']) {
     box(h, 0.6, 0.28, 0.05, v.klokanka, 0, 1.35, 0.31);           // klokanka
     box(h, 0.06, 0.3, 0.04, '#ffffff', -0.12, 1.98, 0.32);         // tkaničky
     box(h, 0.06, 0.3, 0.04, '#ffffff', 0.12, 1.98, 0.32);
@@ -146,15 +157,29 @@ export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
     box(h, 0.2, 0.08, 0.08, '#e5484d', 0.38, 1.18, 0.32);
     box(h, 0.14, 0.24, 0.1, '#8a6a45', -0.38, 1.02, 0.32);          // kapsička
   }
+  if (v.karo) {                                                      // kostkovaná flanelka
+    for (const py of [1.3, 1.62, 1.94]) box(h, 1.02, 0.08, 0.62, v.karo, 0, py, 0, 0, 0, 0, { obrys: false });
+    for (const px of [-0.3, 0.0, 0.3]) box(h, 0.08, 1.02, 0.62, v.karo, px, 1.6, 0, 0, 0, 0, { obrys: false });
+  }
+  if (v.vesta) {                                                      // reflexní vesta
+    box(h, 0.34, 0.95, 0.64, v.vesta, -0.33, 1.6, 0);
+    box(h, 0.34, 0.95, 0.64, v.vesta, 0.33, 1.6, 0);
+    box(h, 1.04, 0.08, 0.66, '#e9eef2', 0, 1.45, 0, 0, 0, 0, { obrys: false });
+    box(h, 1.04, 0.08, 0.66, '#e9eef2', 0, 1.7, 0, 0, 0, 0, { obrys: false });
+  }
+  if (v['montérky']) {                                               // zip + kapsa na prsou montérek
+    box(h, 0.05, 0.9, 0.04, '#c9ced4', 0, 1.6, 0.32);
+    box(h, 0.26, 0.22, 0.04, '#2a5fb5', 0.25, 1.85, 0.32);
+  }
   // levá ruka
   const rukaL = group(h, -0.6, 2.0, 0);
   box(rukaL, 0.3, 0.9, 0.34, v.mikina, -0.05, -0.38, 0);
-  box(rukaL, 0.26, 0.24, 0.28, v.kuze, -0.07, -0.92, 0);
+  box(rukaL, 0.26, 0.24, 0.28, v.rukavice || v.kuze, -0.07, -0.92, 0);
   rukaL.rotation.z = -0.08;
   // pravá ruka (mávací)
   const rukaP = group(h, 0.6, 2.0, 0);
   box(rukaP, 0.3, 0.9, 0.34, v.mikina, 0.05, 0.42, 0);
-  box(rukaP, 0.28, 0.28, 0.3, v.kuze, 0.07, 0.98, 0);
+  box(rukaP, 0.28, 0.28, 0.3, v.rukavice || v.kuze, 0.07, 0.98, 0);
   rukaP.rotation.z = -0.45;
   // hlava
   const hl = group(h, 0, 2.15, 0);
@@ -185,6 +210,11 @@ export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
   if (v.pihy) for (const [px, py] of [[-0.32, 0.4], [-0.26, 0.36], [0.3, 0.4], [0.36, 0.36], [-0.36, 0.34], [0.26, 0.35]])
     box(hl, 0.04, 0.04, 0.02, '#c46a2b', px, py, 0.44, 0, 0, 0, { obrys: false });
   box(hl, 0.12, 0.12, 0.1, '#e8a983', 0, 0.42, 0.46);               // nos
+  if (v.strniste) box(hl, 0.7, 0.22, 0.03, '#b99075', 0, 0.2, 0.43, 0, 0, 0, { obrys: false });
+  if (v.naplast) {                                                    // náplast křížem na tváři
+    box(hl, 0.2, 0.07, 0.03, '#f7e3c0', 0.3, 0.48, 0.445, 0, 0, 0.6, { obrys: false });
+    box(hl, 0.2, 0.07, 0.03, '#f7e3c0', 0.3, 0.48, 0.45, 0, 0, -0.6, { obrys: false });
+  }
   // pusa: tmavý otvor, roste podle hlasu (scale.y), + jazyk
   const pusa = group(hl, 0, 0.24, 0.43);
   box(pusa, 0.4, 0.1, 0.04, '#7a2e22', 0, 0, 0);
@@ -194,11 +224,26 @@ export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
   // vlasy / čepice
   if (v.cepice === 'ksiltovka') {
     box(hl, 1.0, 0.28, 0.9, v.cepiceBarva, 0, 1.0, -0.02);
-    box(hl, 0.7, 0.08, 0.45, v.cepiceBarva, 0.12, 0.88, 0.6, 0, 0.25, 0);
+    if (v.ksiltDozadu) box(hl, 0.7, 0.08, 0.45, v.cepiceBarva, 0, 0.88, -0.62);
+    else box(hl, 0.7, 0.08, 0.45, v.cepiceBarva, 0.12, 0.88, 0.6, 0, 0.25, 0);
     box(hl, 0.2, 0.12, 0.2, '#f6c744', 0, 1.18, 0);
     box(hl, 0.98, 0.25, 0.2, v.vlasy, 0, 0.86, -0.38);
     box(hl, 0.2, 0.3, 0.3, v.vlasy, -0.45, 0.8, 0.15);
     box(hl, 0.2, 0.3, 0.3, v.vlasy, 0.45, 0.8, 0.15);
+  } else if (v.cepice === 'helma') {                                // stavební přilba
+    box(hl, 1.06, 0.36, 0.96, v.cepiceBarva, 0, 1.02, -0.02);
+    box(hl, 1.2, 0.07, 1.1, v.cepiceBarva, 0, 0.86, 0.02);
+    box(hl, 0.16, 0.12, 0.98, v.cepiceBarva, 0, 1.24, -0.02);       // hřebínek
+    box(hl, 0.2, 0.25, 0.3, v.vlasy, -0.45, 0.72, 0.15);
+    box(hl, 0.2, 0.25, 0.3, v.vlasy, 0.45, 0.72, 0.15);
+  } else if (v.cepice === 'bandana') {
+    box(hl, 1.0, 0.18, 0.9, v.vlasy, 0, 0.98, -0.02);
+    box(hl, 1.02, 0.2, 0.92, v.cepiceBarva, 0, 1.0, -0.02);
+    for (const [px, pz] of [[-0.2, -0.1], [0.15, 0.15], [0.3, -0.25]]) box(hl, 0.06, 0.06, 0.02, '#ffffff', px, 1.0, 0.47, 0, 0, 0, { obrys: false });
+    box(hl, 0.18, 0.28, 0.08, v.cepiceBarva, 0.1, 0.85, -0.5, 0.3, 0, 0.3);   // uzel vzadu
+    box(hl, 0.98, 0.3, 0.2, v.vlasy, 0, 0.82, -0.38);
+    box(hl, 0.2, 0.3, 0.3, v.vlasy, -0.45, 0.8, 0.12);
+    box(hl, 0.2, 0.3, 0.3, v.vlasy, 0.45, 0.8, 0.12);
   } else if (v.cepice === 'kulich') {
     box(hl, 1.02, 0.38, 0.92, v.cepiceBarva, 0, 1.02, -0.02);
     box(hl, 1.04, 0.12, 0.94, '#ffffff', 0, 0.86, -0.02);
@@ -219,6 +264,11 @@ export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
     box(hl, 0.2, 0.35, 0.3, v.vlasy, -0.45, 0.82, 0.1);
     box(hl, 0.2, 0.35, 0.3, v.vlasy, 0.45, 0.82, 0.1);
   }
+  if (v.tuzka) {                                                     // tužka za pravým uchem
+    box(hl, 0.06, 0.06, 0.45, '#f5c542', 0.55, 0.66, 0.05, 0.35, 0, 0);
+    box(hl, 0.06, 0.06, 0.08, '#f2c29b', 0.55, 0.58, 0.3, 0.35, 0, 0, { obrys: false });
+  }
+  if (v.obvaz) box(rukaL, 0.32, 0.16, 0.36, '#ffffff', -0.05, -0.55, 0);   // obvázaná ruka
   return { root: honza, rukaP, rukaL, hlava: hl, vicka, pusa };
 }
 
