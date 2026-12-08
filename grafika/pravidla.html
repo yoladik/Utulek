@@ -1,44 +1,46 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><style>
-@font-face { font-family: Anton; src: url('Anton-Regular.ttf'); }
+@font-face { font-family: Baloo; src: url('Baloo2.ttf'); font-weight: 400 800; }
+@font-face { font-family: Nunito; src: url('Nunito.ttf'); font-weight: 200 1000; }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1080px; height: var(--h); font-family: Anton, sans-serif; color: #2b1a0e; overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #ffb347, #f0872a 55%, #d8701a);
-  background-image: radial-gradient(circle at 50% 0%, #ffb347, #f0872a 55%, #d8701a); }
-.tlapky { position: absolute; inset: 0; opacity: .12; font-size: 70px; line-height: 150px; letter-spacing: 80px; word-wrap: break-word; color: #fff; transform: rotate(-12deg) scale(1.3); }
-.obsah { position: relative; padding: var(--pad) 70px 0; text-align: center; }
-.ferda { width: 210px; height: 210px; border-radius: 50%; border: 10px solid #fff; box-shadow: 0 10px 0 rgba(0,0,0,.2); }
-h1 { font-size: 92px; line-height: 1; color: #fff; -webkit-text-stroke: 12px #2b1a0e; paint-order: stroke fill; margin-top: 18px; letter-spacing: 1px; }
-h2 { font-size: 56px; color: #ffe27a; -webkit-text-stroke: 8px #2b1a0e; paint-order: stroke fill; margin-top: 6px; }
-.karta { background: #fff7e6; border-radius: 40px; border: 8px solid #2b1a0e; box-shadow: 0 12px 0 rgba(0,0,0,.25); margin-top: 28px; padding: 22px 34px; text-align: left; }
-.cenik { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; }
-.c { display: flex; align-items: center; gap: 14px; font-size: 44px; }
-.c i { font-style: normal; font-size: 46px; }
-.c b { color: #c2410c; font-weight: 400; margin-left: auto; }
-.r { display: flex; gap: 20px; align-items: flex-start; margin: 14px 0; }
-.r .n { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #f0872a; color: #fff; display: grid; place-items: center; font-size: 40px; border: 5px solid #2b1a0e; }
-.r .t { font-size: 40px; line-height: 1.05; }
-.r .t small { display: block; font: 27px/1.2 Arial, sans-serif; color: #6b4a2e; margin-top: 4px; }
-.pata { margin-top: 26px; font-size: 38px; color: #fff; -webkit-text-stroke: 6px #2b1a0e; paint-order: stroke fill; }
-.pata small { display: block; font: 24px Arial, sans-serif; -webkit-text-stroke: 0; color: #fff3df; margin-top: 8px; }
+body { width: 1080px; height: var(--h); overflow: hidden; color: #3a2312; font-family: Nunito, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #ffbb5c, #f0872a 55%, #d9711b); }
+.tlapky { position: absolute; inset: -200px; opacity: .10; font-size: 64px; line-height: 150px; letter-spacing: 90px; word-wrap: break-word; transform: rotate(-12deg); }
+.obsah { position: relative; padding: var(--pad) 64px 0; text-align: center; }
+.ferda { width: var(--fs); height: var(--fs); border-radius: 50%; border: 9px solid #fff; box-shadow: 0 10px 0 rgba(0,0,0,.18); }
+h1 { font: 800 var(--h1)/1 Baloo, sans-serif; color: #fff; -webkit-text-stroke: 10px #3a2312; paint-order: stroke fill; margin-top: 10px; }
+h2 { font: 800 calc(var(--h1) * .52)/1.1 Baloo, sans-serif; color: #ffe27a; -webkit-text-stroke: 7px #3a2312; paint-order: stroke fill; }
+.karta { background: #fff8ec; border-radius: 36px; border: 6px solid #3a2312; box-shadow: 0 10px 0 rgba(0,0,0,.22); margin-top: var(--gap); padding: 18px 30px; text-align: left; }
+.cenik { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.c { display: flex; align-items: center; gap: 12px; font: 800 var(--ct) Baloo, sans-serif; }
+.c i { font-style: normal; font-size: 1.05em; width: 1.3em; text-align: center; }
+.c b { margin-left: auto; color: #d4520e; font-weight: 800; }
+.r { display: grid; grid-template-columns: 70px 1fr; column-gap: 20px; align-items: center; padding: var(--rp) 0; border-bottom: 3px dashed #ead9bd; }
+.r:last-child { border-bottom: 0; }
+.n { width: 62px; height: 62px; border-radius: 50%; background: #f0872a; border: 5px solid #3a2312; color: #fff;
+     font: 800 36px/1 Baloo, sans-serif; display: flex; align-items: center; justify-content: center; padding-top: 4px; }
+.t b { display: block; font: 800 var(--rt)/1.05 Baloo, sans-serif; color: #3a2312; }
+.t span { display: block; font: 600 var(--rs)/1.25 Nunito, sans-serif; color: #7a5534; margin-top: 2px; }
+.pata { margin-top: var(--gap); font: 800 38px Baloo, sans-serif; color: #fff; -webkit-text-stroke: 6px #3a2312; paint-order: stroke fill; }
+.pata small { display: block; font: 600 24px Nunito, sans-serif; -webkit-text-stroke: 0; color: #fff3df; }
 </style></head><body>
-<div class="tlapky">🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾</div>
+<div class="tlapky">🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾</div>
 <div class="obsah">
   <img class="ferda" src="ferda.png">
-  <h1>ÚTULEK U FERDY</h1>
-  <h2>JAK TO FUNGUJE?</h2>
+  <h1>Útulek U Ferdy</h1>
+  <h2>Jak to funguje?</h2>
   <div class="karta cenik">
-    <div class="c"><i>❤️</i>LAJK<b>10 Kč</b></div>
-    <div class="c"><i>💬</i>KOMENTÁŘ<b>50 Kč</b></div>
-    <div class="c"><i>🔁</i>SDÍLENÍ<b>100 Kč</b></div>
-    <div class="c"><i>➕</i>SLEDOVÁNÍ<b>200 Kč</b></div>
+    <div class="c"><i>❤️</i>Lajk<b>10 Kč</b></div>
+    <div class="c"><i>💬</i>Komentář<b>50 Kč</b></div>
+    <div class="c"><i>🔁</i>Sdílení<b>100 Kč</b></div>
+    <div class="c"><i>➕</i>Sledování<b>200 Kč</b></div>
   </div>
   <div class="karta">
-    <div class="r"><div class="n">1</div><div class="t">HLASUJ A NEBO B V KOMENTÁŘÍCH<small>Jeden účet = jeden hlas. Vítěz se hned staví, když je v kase dost peněz.</small></div></div>
-    <div class="r"><div class="n">2</div><div class="t">KASA SE SČÍTÁ ZE VŠECH SÍTÍ<small>YouTube, TikTok, Instagram i Facebook. Co se neutratí, jde do dalšího dílu.</small></div></div>
-    <div class="r"><div class="n">3</div><div class="t">CHCEŠ BÝT ZVÍŘE V ÚTULKU?<small>Napiš na YouTube, jaké zvíře bys byl. Za díl se losem nastěhují max. 3.</small></div></div>
-    <div class="r"><div class="n">4</div><div class="t">VÍC KOTCŮ = VÍC ZVÍŘAT<small>Zvíře se nastěhuje, jen když je volné místo. Kotce se dokupují z vašich peněz.</small></div></div>
-    <div class="r"><div class="n">5</div><div class="t">ZVÍŘATA PAPAJÍ 🍖<small>Každé zvíře stojí krmení a veterinu, takže útulek vás potřebuje pořád.</small></div></div>
+    <div class="r"><div class="n">1</div><div class="t"><b>Hlasuj A nebo B v komentářích</b><span>Jeden účet = jeden hlas. Vyhraje, co má víc hlasů.</span></div></div>
+    <div class="r"><div class="n">2</div><div class="t"><b>Kasa se sčítá ze všech sítí</b><span>YouTube, TikTok, Instagram i Facebook. Co se neutratí, zůstane na příště.</span></div></div>
+    <div class="r"><div class="n">3</div><div class="t"><b>Chceš být zvíře v útulku?</b><span>Napiš na YouTube, jaké zvíře bys byl. Nováčky losujeme každý díl.</span></div></div>
+    <div class="r"><div class="n">4</div><div class="t"><b>Víc klecí = víc zvířat</b><span>Nastěhuje se tolik zvířat, kolik je volných míst. Nové klece kupujete vy.</span></div></div>
+    <div class="r"><div class="n">5</div><div class="t"><b>Zvířata papají 🍖</b><span>Krmení a veterina stojí peníze každý díl. Útulek vás potřebuje pořád.</span></div></div>
   </div>
-  <div class="pata">NOVÝ DÍL KAŽDÉ 2–3 DNY 🐶<small>Útulek je vymyšlený, peníze jsou herní.</small></div>
+  <div class="pata">Nový díl každé 2–3 dny 🐶<small>Útulek je vymyšlený, peníze jsou herní.</small></div>
 </div>
 </body></html>

@@ -1,10 +1,14 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch();
-  for (const [h, pad, out] of [[1350, 40, 'pravidla-fb-1080x1350.png'], [1920, 230, 'pravidla-story-1080x1920.png']]) {
+  const varianty = [
+    [1350, 'pravidla-fb-1080x1350.png', '--pad:34px;--fs:140px;--h1:84px;--gap:16px;--ct:40px;--rp:9px;--rt:36px;--rs:24px'],
+    [1920, 'pravidla-story-1080x1920.png', '--pad:200px;--fs:200px;--h1:100px;--gap:26px;--ct:44px;--rp:14px;--rt:40px;--rs:27px'],
+  ];
+  for (const [h, out, v] of varianty) {
     const p = await b.newPage({ viewport: { width: 1080, height: h } });
     await p.goto('file://' + __dirname + '/pravidla.html');
-    await p.addStyleTag({ content: `body{--h:${h}px;--pad:${pad}px}` + (h < 1500 ? '.ferda{width:150px;height:150px;border-width:8px}h1{font-size:78px;margin-top:8px}h2{font-size:46px}.karta{margin-top:18px;padding:16px 30px}.c{font-size:40px}.r{margin:8px 0}.r .t{font-size:36px}.r .t small{font-size:24px}.pata{margin-top:16px;font-size:34px}' : '') });
+    await p.addStyleTag({ content: `body{--h:${h}px;${v}}` });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     await p.screenshot({ path: out });

@@ -43,14 +43,14 @@ ukazatel „Střecha: 120 000 / 180 000 Kč“.
 
 | Stavba | Co dělá |
 |---|---|
-| **Kotce** | kapacita +4 místa za úroveň (pes = 1 místo, kočka 0,5, králík a morče 0,25, křeček 0,1). Ferda bydlí ve své boudě před útulkem a místo nezabírá. |
+| **Klece** | kapacita +4 místa za úroveň (pes = 1 místo, kočka 0,5, králík a morče 0,25, křeček 0,1). Ferda bydlí ve své boudě před útulkem a místo nezabírá. |
 | **Výběh** | větší zvířata potřebují vyšší úroveň (kůň 4, lev 6, žirafa 7, slon 8) |
 | **Veterina** | provoz zvířat -3 % za úroveň, nemoci levnější |
 | **Budova** | bouřky a vytopení levnější o 8 % za úroveň |
 
 Každá úroveň je o 60 % dražší než předchozí. **Úrovně 6–10 jdou jen se Sousedním pozemkem.**
 
-| Úroveň | Kotce | Výběh | Veterina | Budova |
+| Úroveň | Klece | Výběh | Veterina | Budova |
 |---|---|---|---|---|
 | 1 | 20 000 Kč | 15 000 Kč | 30 000 Kč | 25 000 Kč |
 | 2 | 32 000 Kč | 24 000 Kč | 48 000 Kč | 40 000 Kč |
@@ -67,7 +67,7 @@ Každá úroveň je o 60 % dražší než předchozí. **Úrovně 6–10 jdou je
 
 Pátý ukazatel **Obyvatelé** ukazuje, jak je útulek plný (obsazená místa / kapacita).
 
-**Start (Díl 1):** Kotce 1, Výběh 1, Veterina 0, Budova 1, kasa 0 Kč, jediný obyvatel je **Ferda**
+**Start (Díl 1):** Klece 1, Výběh 1, Veterina 0, Budova 1, kasa 0 Kč, jediný obyvatel je **Ferda**
 (pes, 14 let, slepý na jedno oko, nejrychlejší pes v okrese, nikdy se neadoptuje).
 
 ## 5. Projekty (jednorázové, velké cíle)
@@ -96,10 +96,11 @@ Exotika je cíl „z útulku ZOO“. Když se série rozjede a peněz bude hodn�
   ale „nastěhovat se“ jde jen přes YouTube. Kdo se chce vidět ve videu, přijde na YouTube.
   (Navíc TikTok a Instagram jména autorů komentářů automaticky nedávají.)
 - Skript z komentářů vytáhne přání (např. „jsem morče“ → morče). Každý divák má jedno přání (první komentář se zvířetem).
-- **Každý díl se nastěhují max. 3 nová zvířata.** Vybírají se **losem** ze všech přání do uzávěrky
-  a jmenují se podle přezdívky diváka (např. morče @pepa_23). Kdo už v útulku bydlí, znovu se nelosuje.
+- **Počet nových zvířat za díl není omezený** – nastěhuje se tolik zvířat, kolik je **volných míst v klecích** a kolik unese kasa
+  (vstupní prohlídka). Vybírají se **losem** ze všech přání do uzávěrky a jmenují se podle přezdívky diváka (např. morče @pepa_23).
+  Kdo už v útulku bydlí, znovu se nelosuje. Ve videu: 2–3 nováčci dostanou vlastní scénku, ostatní proběhnou rychlou montáží jmenovek.
 - Zvíře se nastěhuje jen když:
-  1. má kde bydlet (pes, kočka, králík, morče, křeček, fretka jdou do kotců, ostatní potřebují projekt),
+  1. má kde bydlet (pes, kočka, králík, morče, křeček, fretka jdou do klecí, ostatní potřebují projekt),
   2. je volné místo,
   3. výběh má potřebnou úroveň,
   4. v kase jsou peníze na **vstupní prohlídku** (čip, očkování).
@@ -108,12 +109,12 @@ Exotika je cíl „z útulku ZOO“. Když se série rozjede a peněz bude hodn�
 
 | Zvíře | Vstup | Provoz za díl | Potřebuje |
 |---|---|---|---|
-| pes | 1 500 Kč | 500 Kč | kotce, 1 místo |
-| kočka | 1 500 Kč | 350 Kč | kotce, 0,5 místa |
-| králík | 800 Kč | 120 Kč | kotce, 0,25 |
-| morče | 600 Kč | 80 Kč | kotce, 0,25 |
-| křeček | 400 Kč | 40 Kč | kotce, 0,1 |
-| fretka | 800 Kč | 150 Kč | kotce, 0,25 |
+| pes | 1 500 Kč | 500 Kč | klece, 1 místo |
+| kočka | 1 500 Kč | 350 Kč | klece, 0,5 místa |
+| králík | 800 Kč | 120 Kč | klece, 0,25 |
+| morče | 600 Kč | 80 Kč | klece, 0,25 |
+| křeček | 400 Kč | 40 Kč | klece, 0,1 |
+| fretka | 800 Kč | 150 Kč | klece, 0,25 |
 | papoušek | 1 000 Kč | 150 Kč | voliéra |
 | had, želva | 1 000 / 800 Kč | 100 / 80 Kč | terárium |
 | ryba | 200 Kč | 15 Kč | akvárium |

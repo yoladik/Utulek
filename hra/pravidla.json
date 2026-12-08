@@ -15,14 +15,14 @@
     "facebook": 1
   },
   "fixni_provoz_za_dil": 2000,
-  "max_novych_zvirat_za_dil": 3,
+  "max_novych_zvirat_za_dil": null,
   "zvirata_jen_z": "youtube",
   "vylouceni_autori": [],
   "_vylouceni_autori": "sem dej svůj vlastní YouTube kanál (jméno nebo ID), ať nevyhráváš zlatou kost sám sobě",
   "poplatek_za_adopci": 1500,
   "stavby": {
     "kotce": {
-      "nazev": "Kotce",
+      "nazev": "Klece",
       "zaklad": 20000,
       "rust": 1.6,
       "efekt": "kapacita +4 místa za úroveň"

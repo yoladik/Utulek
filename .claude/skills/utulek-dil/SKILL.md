@@ -13,7 +13,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 ## Koncept (rozhodnuto, neměnit bez ptaní)
 - Honza koupil rozpadlý útulek za **1 Kč**. Diváci platí do **kasy**: lajk 10 Kč, komentář 50, sdílení 100, follow/odběr 200.
 - Každý díl končí volbou **A/B** (hlasy ze všech platforem, **všechny mají stejnou váhu** – YouTube se NEpočítá 2×). Uzávěrka **48 h** po zveřejnění.
-- **Zvířata jen z YouTube komentářů** („jaké zvíře bys chtěl být“), max 3 za díl, los. Uživatel to výslovně potvrdil, nechce měnit.
+- **Zvířata jen z YouTube komentářů** („jaké zvíře bys chtěl být“), los. **Bez pevného limitu** – tolik, kolik je volných míst v klecích a kolik unese kasa (`max_novych_zvirat_za_dil: null`). Ve videu 2–3 nováčci se scénkou, zbytek rychlá montáž jmenovek. Uživatel to výslovně potvrdil, nechce měnit.
 - **Zlatá kost je VYPNUTÁ** (`"zlata_kost_zapnuta": false` v `hra/pravidla.json`), možná později.
 - Jméno: **Útulek U Ferdy**, účty **@utulekuferdy** (volné, potvrzeno). Cedule: velké **ÚTULEK**, pod tím **U FERDY**.
 - Vyprávění v **1. osobě** („Čau, já jsem Honza…“), žádný vypravěč (odlišení od TJ Zapadákov).
@@ -28,7 +28,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
   Hlas ElevenLabs **Josef** `RxVyXZsJK1kay0fTKgd2`.
 - **Ferda** – maskot, starý hnědý pes, 14 let, **černá páska přes slepé oko**, šedý čumák, červený obojek, jazyk venku,
   „nejrychlejší pes v okrese“. **V každém dílu něco provede** (ukradne kladivo, usne na střeše, honí starostu…).
-  **Bydlí ve své boudě před útulkem (venku), ne v kleci** – nezabírá místo v kotcích (`"bydli": "bouda"`).
+  **Bydlí ve své boudě před útulkem (venku), ne v kleci** – nezabírá místo v klecích (`"bydli": "bouda"`).
 - **Starosta** – opakovaný gag, je proti. Obtloustlý, šedý oblek, trikolóra (šerpa), pleš s šedým věnečkem, knír,
   zamračený, desky s lejstry. Hlas **Honza Bílek** `kOWmvbNszhdJeaeyEzJB` (má v nahrávce šum → filtr v `hra/hlasy.json`).
 - Zvířata od diváků: jmenovka s @jménem na kleci. V útulku smí být **jen zvířata, která reálně jsou ve stavu hry**
@@ -44,7 +44,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 - Kam se postava dívá, musí dávat smysl (ne „do blba“).
 - Cihly: nepravidelná díra v omítce s maltou a odlomenými hranami, ne obdélníková „samolepka“.
 - Uživatel nechce, aby zvířata působila jako „chudáci zavření v klecích“. Směr vývoje vizuálu: s každou úrovní
-  kotců jsou kotce **větší a hezčí** (prostorné ohrádky s pelíšky, otevřená dvířka přes den) a s úrovní **výběhu**
+  klecí jsou klece **větší a hezčí** (prostorné ohrádky s pelíšky, otevřená dvířka přes den) a s úrovní **výběhu**
   zvířata víc pobíhají venku na výběhu. Rozbité malé klece jsou jen začátek příběhu.
 
 ## Soubory
@@ -64,7 +64,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 2. **Hra:** vytvoř `hra/dily/dil-XX.json` (vzor `hra/dily/priklad-dil-01.json`), spusť
    `python3 nastroje/kasa.py dil hra/dily/dil-XX.json --zkouska`, zkontroluj, pak bez `--zkouska`. Výstup `hra/vystup/dil-XX.json`.
 3. **Scénář** `hra/scenare/dil-XX.md`: rekap kasy → výsledek A/B → oprava (ukázat!) → noví obyvatelé z YT → Ferda gag →
-   starosta → nový problém/pohroma → nová volba A/B. Hovorově („bejt“). Uživatel chce slovo **„kotce“** (ne „klece“) – v dílu 1 ještě zaznělo „klece“, od dílu 2 vždy „kotce“.
+   starosta → nový problém/pohroma → nová volba A/B. Hovorově („bejt“). **NIKDY neříkej/nepiš „kotce“** (nikdo neví, co to je) – divákům vždy **„klece“** (případně „pelíšky“). `kotce` je jen interní klíč v kódu.
 4. **Text pro ElevenLabs** pošli uživateli jako **obyčejné bloky bez čísel a bez pokynů**: jeden blok Honza (celý),
    jeden blok starosta. Mezi alternativní repliky (YT/TT) a před/po nich řádek `.........` (pauza). Uživatel nahrává
    sám v ElevenLabs (model v4, stability 50, similarity 75) a pošle **jeden mp3** (i se starostou na konci).
@@ -96,7 +96,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 - Render v cloudu ~2–3 snímky/s. Plně automatické díly poběží v cloudu (připojení PC vyžaduje potvrzení).
 
 ## Stav
-- **Díl 1** venku 8. 12. 2026 ~16:49 UTC: YouTube `EEVa94cUHRM`. Volba: **A = opravit střechu, B = nové kotce** (ve videu řečeno „klece“).
-  Uzávěrka ~10. 12. 16:50 UTC. Stav hry: kasa 0, stavby budova 1 / kotce 1 / výběh 1 / veterina 0, jen Ferda.
+- **Díl 1** venku 8. 12. 2026 ~16:49 UTC: YouTube `EEVa94cUHRM`. Volba: **A = opravit střechu, B = nové klece**.
+  Uzávěrka ~10. 12. 16:50 UTC. Stav hry: kasa 0, stavby budova 1 / klece 1 / výběh 1 / veterina 0, jen Ferda.
 - Další kroky: díl 2 (statistiky → kasa.py → scénář), automatizace (naplánovaná úloha po uzávěrce),
   případně render na uživatelově PC (Node, ffmpeg, Playwright, Remote Control v aplikaci Claude).

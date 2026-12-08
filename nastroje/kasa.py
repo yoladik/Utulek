@@ -520,7 +520,7 @@ def nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam):
     random.Random(f"zvirata-{cislo}").shuffle(kandidati)
     nastehovani, nesplnena = [], []
     for kand in kandidati:
-        if len(nastehovani) >= pr["max_novych_zvirat_za_dil"]:
+        if pr.get("max_novych_zvirat_za_dil") and len(nastehovani) >= pr["max_novych_zvirat_za_dil"]:
             break
         duvod = zkus_nastehovat(pr, stav, kand, cislo, zaznam, tichy_neuspech=True)
         if duvod is None:
@@ -628,7 +628,7 @@ def cmd_dil(pr, args):
     if nova == "auto":
         nova, nesplnena = nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam)
     else:
-        if len(nova) > pr["max_novych_zvirat_za_dil"]:
+        if pr.get("max_novych_zvirat_za_dil") and len(nova) > pr["max_novych_zvirat_za_dil"]:
             zaznam.append(f"! Max {pr['max_novych_zvirat_za_dil']} nová zvířata za díl, zbytek čeká.")
             nova = nova[:pr["max_novych_zvirat_za_dil"]]
         for z in nova:
