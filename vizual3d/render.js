@@ -27,7 +27,7 @@ function serve() {
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
   await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?${query}`);
-  await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__ready === true, null, { timeout: 20000 });
   const frame = await page.$('#frame');
 
   if (mode === 'still') {

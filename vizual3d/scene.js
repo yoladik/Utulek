@@ -1,5 +1,5 @@
 // Útulek za 1 Kč – scéna VENKU (před útulkem).
-import { THREE, STYL, OBLE, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu } from './kit.js';
+import { THREE, STYL, OBLE, NALADA, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu } from './kit.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -18,7 +18,7 @@ const scene = new THREE.Scene();
 }
 
 // --- světla
-scene.add(new THREE.HemisphereLight('#eaf7ff', OBLE ? '#8fb85a' : '#6c8a4a', STYL === 'toon' ? 1.9 : OBLE ? 1.6 : 1.4));
+scene.add(new THREE.HemisphereLight('#eaf7ff', OBLE ? '#8fb85a' : '#6c8a4a', STYL === 'toon' ? 1.9 : (OBLE ? 1.6 : 1.4) * NALADA.okoli));
 const sun = new THREE.DirectionalLight(OBLE ? '#fff0d0' : '#fff2dc', STYL === 'toon' ? 2.2 : 2.6);
 sun.position.set(8, 16, 10);
 sun.castShadow = true;
@@ -26,7 +26,7 @@ sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 });
 sun.shadow.bias = -0.0006;
 scene.add(sun);
-const fill = new THREE.DirectionalLight('#ffe9d6', 1.1);   // přední světlo na obličeje
+const fill = new THREE.DirectionalLight('#ffe9d6', 1.1 * NALADA.vypln);   // přední světlo na obličeje
 fill.position.set(-2, 6, 20);
 scene.add(fill);
 

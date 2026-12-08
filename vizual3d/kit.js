@@ -17,7 +17,13 @@ const NASTAVENI = {
   toon:   { zaobleni: 0.32, maxR: 0.35, kule: true,  sytost: 0.12, svetlost: 0.04, drsnost: 0.55, plosky: false },
 }[STYL];
 
-export { THREE, STYL, OBLE, NASTAVENI, W, H, params };
+// nálada světla: 'kontrast' (výchozí – o kousek tmavší, víc kontrastu) | 'puvodni'
+const NALADA = {
+  puvodni:  { expozice: 1.05, okoli: 1.0,  vypln: 1.0,  filtr: 'none' },
+  kontrast: { expozice: 0.92, okoli: 0.7,  vypln: 0.65, filtr: 'contrast(1.15) saturate(1.08)' },
+}[params.get('nalada') || 'kontrast'];
+
+export { THREE, STYL, OBLE, NASTAVENI, NALADA, W, H, params };
 
 export function vytvorRenderer() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -27,7 +33,8 @@ export function vytvorRenderer() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = NALADA.expozice;
+  renderer.domElement.style.filter = NALADA.filtr;
   document.getElementById('stage').appendChild(renderer.domElement);
   return renderer;
 }

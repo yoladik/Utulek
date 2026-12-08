@@ -1,5 +1,5 @@
 // Útulek za 1 Kč – scéna UVNITŘ (místnost s kotci, kape střecha).
-import { THREE, STYL, OBLE, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
+import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
   postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, jmenovka } from './kit.js';
 
 export const renderer = vytvorRenderer();
@@ -7,7 +7,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(OBLE ? '#f6e6c8' : '#ead9bb');
 
 // --- světla: teplé rozptýlené + slunce shora + žárovka
-scene.add(new THREE.HemisphereLight('#fff4e2', '#b89a7a', OBLE ? 1.5 : 1.35));
+scene.add(new THREE.HemisphereLight('#fff4e2', '#b89a7a', (OBLE ? 1.5 : 1.35) * NALADA.okoli));
 const sun = new THREE.DirectionalLight('#fff0d4', 2.0);
 sun.position.set(7, 14, 9);
 sun.castShadow = true;
@@ -15,7 +15,7 @@ sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
 sun.shadow.bias = -0.0006;
 scene.add(sun);
-const fill = new THREE.DirectionalLight('#ffe9d6', 0.9);
+const fill = new THREE.DirectionalLight('#ffe9d6', 0.9 * NALADA.vypln);
 fill.position.set(-2, 5, 18);
 scene.add(fill);
 const zarovka = new THREE.PointLight('#ffcf7a', 14, 0, 2);
