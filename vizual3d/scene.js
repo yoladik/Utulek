@@ -10,6 +10,7 @@ const OBLE = STYL !== 'kostky';
 // nastavení stylů: zaoblení hran, kulaté detaily, sytost barev, materiál
 const NASTAVENI = {
   kostky: { zaobleni: 0,    maxR: 0,    kule: false, sytost: 0,    svetlost: 0,    drsnost: 0.85, plosky: true },
+  kostky2:{ zaobleni: 0,    maxR: 0,    kule: false, sytost: 0.06, svetlost: 0.02, drsnost: 0.8,  plosky: true },
   stred1: { zaobleni: 0.12, maxR: 0.12, kule: false, sytost: 0.06, svetlost: 0.02, drsnost: 0.75, plosky: false },
   stred2: { zaobleni: 0.2,  maxR: 0.2,  kule: true,  sytost: 0.08, svetlost: 0.03, drsnost: 0.7,  plosky: false },
   oble:   { zaobleni: 0.32, maxR: 0.35, kule: true,  sytost: 0.12, svetlost: 0.04, drsnost: 0.55, plosky: false },
@@ -77,7 +78,7 @@ function mat(color) {
 }
 const sphereGeo = new THREE.SphereGeometry(0.5, 24, 16);
 function geometrie(w, h, d) {
-  if (!OBLE) return { geo: new THREE.BoxGeometry(w, h, d), scale: null };
+  if (!OBLE || NASTAVENI.zaobleni === 0) return { geo: new THREE.BoxGeometry(w, h, d), scale: null };
   // malé detaily (oči, nos, knoflíky) -> elipsoidy, zbytek -> zaoblené kvádry
   if (NASTAVENI.kule && Math.max(w, h, d) <= 0.3) return { geo: sphereGeo, scale: [w, h, Math.max(d, 0.02)] };
   const r = Math.min(NASTAVENI.maxR, Math.min(w, h, d) * NASTAVENI.zaobleni);
