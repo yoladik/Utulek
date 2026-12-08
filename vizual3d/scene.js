@@ -101,8 +101,10 @@ scene.add(fill);
   const cedule = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.05, 0.12), [
     mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
     new THREE.MeshStandardMaterial({ map: textTexture([
-      { text: params.get('cedule1') || 'ÚTULEK', size: +(params.get('cedule1size') || 112), y: 78 },
-      { text: params.get('cedule2') || 'ZA KORUNU', size: 62, y: 158, color: '#a0522d' }]), roughness: 0.9 }),
+      { text: params.get('cedule1') || 'ÚTULEK', size: +(params.get('cedule1size') || 100), y: +(params.get('cedule1y') || 86),
+        color: params.get('cedule1barva') || undefined },
+      { text: params.get('cedule2') || 'ZA KORUNU', size: +(params.get('cedule2size') || 58), y: +(params.get('cedule2y') || 160),
+        color: params.get('cedule2barva') || '#a0522d' }]), roughness: 0.9 }),
     mat('#8a5a2b')]);
   cedule.position.set(0, 2.45, 2.12); cedule.rotation.z = -0.05; cedule.castShadow = true;
   b.add(cedule);
@@ -191,6 +193,7 @@ for (const [x, y, z, s] of [[-8, 13, -20, 1.4], [7, 15, -24, 1.8], [0, 18, -30, 
 
 const H_ = postavHonzu(scene, 0.9, 0, 3.0, -0.25);
 const F_ = postavFerdu(scene, -1.1, 0, 4.1, 0.45);
+if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false; }
 const honza = H_.root, honzaRukaP = H_.rukaP, honzaHlava = H_.hlava;
 const ferdaOcas = F_.ocas, ferdaHlava = F_.hlava;
 
