@@ -85,16 +85,45 @@ box(scene, 0.06, 1.2, 0.04, '#7a8f86', 0.4, 3.6, -4.97, 0, 0, 0.5, { obrys: fals
 box(scene, 0.06, 0.8, 0.04, '#7a8f86', 0.75, 3.05, -4.97, 0, 0, -0.4, { obrys: false });
 if (ROZBITE) {
   const r3 = mulberry(5);
-  const cihly = (cx, cy, w, h, zz, naLeve = false) => {      // odpadlá omítka – vidět cihly
-    box(scene, naLeve ? 0.04 : w + 0.12, naLeve ? h + 0.12 : h + 0.12, naLeve ? w + 0.12 : 0.04, '#d6cdb6', naLeve ? -5.97 : cx, cy, naLeve ? cx : zz, 0, 0, 0, { obrys: false });
-    for (let yy = -h / 2 + 0.09; yy < h / 2; yy += 0.18) {
-      const off = Math.round((yy + h / 2) / 0.18) % 2 ? 0.17 : 0;
-      for (let xx = -w / 2 + 0.17 + off; xx < w / 2 - 0.1; xx += 0.34) {
-        const c = r3() < 0.3 ? '#9a4b33' : '#b5603f';
-        if (naLeve) box(scene, 0.05, 0.14, 0.3, c, -5.95, cy + yy, cx + xx, 0, 0, 0, { obrys: false, stin: false });
-        else box(scene, 0.3, 0.14, 0.05, c, cx + xx, cy + yy, zz + 0.02, 0, 0, 0, { obrys: false, stin: false });
+  // odpadlá omítka: nepravidelný okraj (ne obdélník), tmavá malta vzadu, cihly s hloubkou a různými odstíny,
+  // kolem okraje odlomené kusy omítky, které trčí ze zdi
+  const cihly = (cx, cy, w, h, zz, naLeve = false) => {
+    const P = (u, v, sx, sy, sz, c, d = 0, rz = 0) => naLeve
+      ? box(scene, d || sz, sy, sx, c, -6.0 + (d ? 0 : 0) + sz * 0 + 0.0 + (0.15 + v * 0) , 0, 0)  // (nepoužito)
+      : null;
+    const tvar = (x, y) => {                        // nepravidelná „díra“: elipsa s rozeklaným okrajem
+      const a = Math.atan2(y / h, x / w);
+      const r = 0.5 + 0.08 * Math.sin(a * 5 + cx) + 0.06 * Math.sin(a * 9 + cy * 3);
+      return Math.hypot(x / w, y / h) < r;
+    };
+    const put = (x, y, sx, sy, d, c, extra = {}) => {      // x,y v rovině zdi; d = jak moc trčí
+      if (naLeve) box(scene, d, sy, sx, c, -6.0 + d / 2, cy + y, cx + x, 0, 0, 0, { obrys: false, ...extra });
+      else box(scene, sx, sy, d, c, cx + x, cy + y, zz + d / 2, 0, 0, 0, { obrys: false, ...extra });
+    };
+    const zakl = naLeve ? -6.0 : zz;
+    // malta (tmavší, zapuštěná)
+    for (let y = -h / 2; y < h / 2; y += 0.09) for (let x = -w / 2; x < w / 2; x += 0.09)
+      if (tvar(x, y)) put(x, y, 0.1, 0.1, 0.035, '#8c8172', { stin: false });
+    // cihly
+    const vyska = 0.15, delka = 0.32;
+    for (let y = -h / 2 + vyska / 2, rada = 0; y < h / 2; y += vyska + 0.03, rada++) {
+      for (let x = -w / 2 + (rada % 2 ? delka / 2 : 0); x < w / 2; x += delka + 0.03) {
+        if (!tvar(x, y)) continue;
+        const r = r3();
+        if (r < 0.06) continue;                                                    // vypadlá cihla
+        const c = ['#a65a3f', '#9c5038', '#b06548', '#8f4a35', '#a8604a'][Math.floor(r3() * 5)];
+        put(x + (r3() - 0.5) * 0.02, y + (r3() - 0.5) * 0.015, delka, vyska, 0.06 + r3() * 0.02, c, { stin: false });
       }
     }
+    // odlomené kusy omítky po obvodu (trčí víc než cihly)
+    for (let k = 0; k < 60; k++) {
+      const a = (k / 60) * Math.PI * 2 + r3() * 0.1;
+      const r = 0.5 + 0.08 * Math.sin(a * 5 + cx) + 0.06 * Math.sin(a * 9 + cy * 3);
+      const x = Math.cos(a) * r * w, y = Math.sin(a) * r * h;
+      put(x, y, 0.05 + r3() * 0.08, 0.04 + r3() * 0.07, 0.045, '#7d7466', { stin: false });                    // stín okraje
+      put(x + Math.cos(a) * 0.04, y + Math.sin(a) * 0.04, 0.06 + r3() * 0.09, 0.05 + r3() * 0.08, 0.03, '#9fb9ab', { stin: false });   // hrana omítky
+    }
+    void zakl; void P;
   };
   cihly(4.4, 3.5, 1.5, 0.9, -4.97); cihly(-0.6, 1.5, 1.1, 0.7, -4.97); cihly(-4.6, 2.3, 1.2, 0.8, -4.97); cihly(-2.2, 1.7, 1.2, 0.9, 0, true);
   // díra ve zdi
@@ -303,9 +332,11 @@ function planPose(t) {
     const kr = th !== null ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - th + 0.3) / 1.2)) * Math.PI)) : 0;
     H_.rukaP.rotation.z = -2.95 + 0.9 * kr; H_.rukaL.rotation.z = -0.08 - 0.9 * kr;
     H_.hlava.rotation.z += 0.15 * kr;
-    const e = 1 - Math.pow(1 - Math.min(1, u / 5.5), 2);
-    camera.position.set(-2.2 + 4.8 * e, 10.8 - 0.6 * e, 15.5 - 1.2 * e);
-    look.set(-1.3 + 3.3 * e, 0.2, -1.6);
+    // pomalý průjezd po rozbitém útulku, na konci („…je tady Ferda“) kamera sjede k Honzovi a Ferdovi
+    const e = 1 - Math.pow(1 - Math.min(1, u / 4.5), 2);
+    const tf = casSlova('ferda'), f = tf !== null ? ease((t - tf + 1.2) / 1.0) : 0;
+    camera.position.set(-2.2 + 4.8 * e - 2.4 * f, 10.8 - 0.6 * e - 3.2 * f, 15.5 - 1.2 * e - 3.0 * f);
+    look.set(-1.3 + 3.3 * e - 2.2 * f, 0.2 + 0.9 * f, -1.6 + 3.4 * f);
     camera.lookAt(look);
   } else if (AKCE === 'cenik') {
     // Áčko – zvedne levou ruku, Béčko – pravou
@@ -405,6 +436,10 @@ function demoPose(t) {
   bobik.hlava.rotation.y = p > 0 ? 0.5 : 0;
 }
 
-export function render(t) { pose(t); renderer.render(scene, camera); }
+export function render(t) {
+  pose(t);
+  if (params.get('kamera')) { const k = params.get('kamera').split(',').map(Number); camera.position.set(k[0], k[1], k[2]); camera.lookAt(k[3], k[4], k[5]); }
+  renderer.render(scene, camera);
+}
 window.__render = render;
 window.__ready = true;
