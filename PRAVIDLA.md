@@ -25,7 +25,7 @@ Ceny jsou **herní**, jen orientačně podle reality. Kdyby se ve videu uváděl
 ## 2. Hlasování A / B
 
 - Na konci každého dílu jsou dvě karty, **A** a **B**. Každá je stavba nebo projekt z ceníku.
-- **Hlas z YouTube se počítá dvakrát** (lidi se tak táhnou na YouTube). Ostatní platformy mají váhu 1.
+- **Každý hlas má stejnou váhu** na všech platformách (YouTube, TikTok, Instagram, Facebook).
 - Jeden účet má jeden hlas a platí jeho první hlasovací komentář.
 - **Co se počítá jako hlas:** komentář, který **začíná** „A“ nebo „B“ (např. „A“, „B 🐶“, „A jsem morče!“), nebo „áčko“ / „béčko“.
   Malé „a“ na začátku věty („a to je dobrý video“) se nepočítá, protože je to spojka. Samotné „a“ se počítá.

@@ -12,7 +12,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 
 ## Koncept (rozhodnuto, neměnit bez ptaní)
 - Honza koupil rozpadlý útulek za **1 Kč**. Diváci platí do **kasy**: lajk 10 Kč, komentář 50, sdílení 100, follow/odběr 200.
-- Každý díl končí volbou **A/B** (hlasy ze všech platforem, **YouTube ×2**). Uzávěrka **48 h** po zveřejnění.
+- Každý díl končí volbou **A/B** (hlasy ze všech platforem, **všechny mají stejnou váhu** – YouTube se NEpočítá 2×). Uzávěrka **48 h** po zveřejnění.
 - **Zvířata jen z YouTube komentářů** („jaké zvíře bys chtěl být“), max 3 za díl, los. Uživatel to výslovně potvrdil, nechce měnit.
 - **Zlatá kost je VYPNUTÁ** (`"zlata_kost_zapnuta": false` v `hra/pravidla.json`), možná později.
 - Jméno: **Útulek U Ferdy**, účty **@utulekuferdy** (volné, potvrzeno). Cedule: velké **ÚTULEK**, pod tím **U FERDY**.
@@ -64,7 +64,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 2. **Hra:** vytvoř `hra/dily/dil-XX.json` (vzor `hra/dily/priklad-dil-01.json`), spusť
    `python3 nastroje/kasa.py dil hra/dily/dil-XX.json --zkouska`, zkontroluj, pak bez `--zkouska`. Výstup `hra/vystup/dil-XX.json`.
 3. **Scénář** `hra/scenare/dil-XX.md`: rekap kasy → výsledek A/B → oprava (ukázat!) → noví obyvatelé z YT → Ferda gag →
-   starosta → nový problém/pohroma → nová volba A/B. Hovorově („klece“, ne „kotce“; „bejt“, „nový klece“).
+   starosta → nový problém/pohroma → nová volba A/B. Hovorově („bejt“). Uživatel chce slovo **„kotce“** (ne „klece“) – v dílu 1 ještě zaznělo „klece“, od dílu 2 vždy „kotce“.
 4. **Text pro ElevenLabs** pošli uživateli jako **obyčejné bloky bez čísel a bez pokynů**: jeden blok Honza (celý),
    jeden blok starosta. Mezi alternativní repliky (YT/TT) a před/po nich řádek `.........` (pauza). Uživatel nahrává
    sám v ElevenLabs (model v4, stability 50, similarity 75) a pošle **jeden mp3** (i se starostou na konci).
@@ -96,7 +96,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
 - Render v cloudu ~2–3 snímky/s. Plně automatické díly poběží v cloudu (připojení PC vyžaduje potvrzení).
 
 ## Stav
-- **Díl 1** venku 8. 12. 2026 ~16:49 UTC: YouTube `EEVa94cUHRM`. Volba: **A = opravit střechu, B = nové klece**.
-  Uzávěrka ~10. 12. 16:50 UTC. Stav hry: kasa 0, stavby budova 1 / klece 1 / výběh 1 / veterina 0, jen Ferda.
+- **Díl 1** venku 8. 12. 2026 ~16:49 UTC: YouTube `EEVa94cUHRM`. Volba: **A = opravit střechu, B = nové kotce** (ve videu řečeno „klece“).
+  Uzávěrka ~10. 12. 16:50 UTC. Stav hry: kasa 0, stavby budova 1 / kotce 1 / výběh 1 / veterina 0, jen Ferda.
 - Další kroky: díl 2 (statistiky → kasa.py → scénář), automatizace (naplánovaná úloha po uzávěrce),
   případně render na uživatelově PC (Node, ffmpeg, Playwright, Remote Control v aplikaci Claude).
