@@ -264,7 +264,8 @@ function planPose(t) {
     camera.lookAt(look);
   } else if (AKCE === 'ferda') {
     // štěk: Ferda zvedne hlavu a poskočí
-    const stek = u > 0.1 && u < 0.7 ? Math.max(0, Math.sin((u - 0.1) * Math.PI / 0.3)) : 0;
+    const hop = (a) => (u > a && u < a + 0.35 ? Math.sin((u - a) * Math.PI / 0.35) : 0);   // štěk: dvě „haf“ podle zvuku
+    const stek = Math.max(hop(0.1), hop(0.98));
     F_.hlava.rotation.x = -0.35 * stek;
     F_.root.position.y = 0.12 * stek;
     // „nejrychlejší pes v okrese“: Ferda udělá rychlé kolečko

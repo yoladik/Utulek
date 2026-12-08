@@ -42,6 +42,8 @@ def efekt(typ):
     if typ == "whoosh":
         x = t(0.35); n = np.random.default_rng(3).normal(0, 1, len(x))
         n = np.convolve(n, np.ones(40) / 40, "same"); return n * np.sin(np.pi * x / 0.35) ** 2 * 0.6
+    soubor = os.path.join(KOREN, "hra/audio/efekty", typ + ".mp3")    # skutečná nahrávka efektu má přednost
+    if os.path.exists(soubor): return nacti_wav(soubor)
     if typ == "stek":                                    # dvojité „haf“ (zástupný, dá se nahradit nahrávkou)
         out = np.zeros(int(0.55 * SR)); rng = np.random.default_rng(7)
         for zac in (0.0, 0.26):
@@ -49,6 +51,13 @@ def efekt(typ):
             hlas = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + rng.normal(0, 0.25, len(x))
             hlas = np.convolve(hlas, np.ones(12) / 12, "same") * np.minimum(1, x * 60) * np.exp(-x * 9)
             a = int(zac * SR); out[a:a + len(x)] += hlas * 0.8
+        return out
+    if typ == "razitko":                                 # bouchnutí razítka
+        x = t(0.3); return (np.sin(2 * np.pi * (60 + 90 * np.exp(-x * 30)) * x) * np.exp(-x * 14) + np.random.default_rng(5).normal(0, 0.4, len(x)) * np.exp(-x * 60)) * 0.8
+    if typ == "trpyt":                                   # třpyt (zvonečky nahoru)
+        out = np.zeros(int(0.7 * SR))
+        for i, f in enumerate([2093, 2637, 3136, 4186]):
+            x = t(0.35); a = int(i * 0.07 * SR); out[a:a + len(x)] += np.sin(2 * np.pi * f * x) * np.exp(-x * 14) * 0.18
         return out
     if typ == "fanfara":
         out = np.zeros(int(1.0 * SR))
@@ -58,6 +67,41 @@ def efekt(typ):
             a = int(i * 0.12 * SR); out[a:a + len(s)] += s[:len(out) - a]
         return out
     raise ValueError(typ)
+
+
+def _norm(w):
+    import unicodedata, re
+    w = unicodedata.normalize("NFKD", w.lower()); w = "".join(c for c in w if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", w)
+
+
+def zarovnej(sk, ws, od, do):
+    """Časy (t0, t1) pro slova scénáře: shodná slova vezmou čas z přepisu, ostatní se dopočítají mezi sousedy."""
+    import difflib
+    casy = [None] * len(sk)
+    if ws:
+        sm = difflib.SequenceMatcher(None, [_norm(x) for x in sk], [_norm(w["w"]) for w in ws], autojunk=False)
+        for a, b, n in sm.get_matching_blocks():
+            for k in range(n): casy[a + k] = (ws[b + k]["s"], ws[b + k]["e"])
+        # téměř shodná slova (překlepy přepisu: pez/pes, Ferdový/Ferdovi)
+        for i, c in enumerate(casy):
+            if c is None:
+                kand = [w for w in ws if difflib.SequenceMatcher(None, _norm(sk[i]), _norm(w["w"])).ratio() > 0.6]
+                lo = max([x[1] for x in casy[:i] if x] or [od]); hi = min([x[0] for x in casy[i + 1:] if x] or [do])
+                kand = [w for w in kand if lo - 0.05 <= w["s"] <= hi + 0.05]
+                if kand: casy[i] = (kand[0]["s"], kand[0]["e"])
+    # dopočítat zbytek lineárně mezi známými body
+    i = 0
+    while i < len(sk):
+        if casy[i] is not None: i += 1; continue
+        j = i
+        while j < len(sk) and casy[j] is None: j += 1
+        a = casy[i - 1][1] if i > 0 else (ws[0]["s"] if ws else od)
+        b = casy[j][0] if j < len(sk) else (ws[-1]["e"] if ws else do)
+        n = j - i
+        for k in range(n): casy[i + k] = (a + (b - a) * k / n, a + (b - a) * (k + 1) / n)
+        i = j
+    return casy
 
 
 # ------------------------------------------------------------------ hlavní
@@ -90,13 +134,9 @@ def zpracuj(cfg_cesta, verze):
         r = rep[o["id"]]
         ws = [w for w in w_slova if r["od"] - 0.05 <= (w["s"] + w["e"]) / 2 <= r["do"] + 0.05]
         sk = r["text"].replace("…", "… ").split()
+        casy = zarovnej(sk, ws, r["od"], r["do"])
         for i, slovo in enumerate(sk):
-            if ws:
-                a = ws[min(len(ws) - 1, int(i * len(ws) / len(sk)))]
-                b = ws[min(len(ws) - 1, int((i + 1) * len(ws) / len(sk)) - 1)] if i + 1 < len(sk) else ws[-1]
-                t0, t1 = a["s"], max(a["e"], b["e"] if i + 1 < len(sk) else ws[-1]["e"])
-            else:
-                t0 = r["od"] + (r["do"] - r["od"]) * i / len(sk); t1 = t0 + (r["do"] - r["od"]) / len(sk)
+            t0, t1 = casy[i]
             slova.append({"t0": round(o["od"] + t0 - r["od"], 3), "t1": round(o["od"] + t1 - r["od"], 3), "text": slovo,
                           "kdo": r["kdo"], "replika": o["id"]})
     for i in range(len(slova) - 1):                               # žádné překryvy
@@ -147,6 +187,11 @@ def zpracuj(cfg_cesta, verze):
             h["ta"] = slovo_cas(h["replika"], h["slovo_a"]) or o["od"]; h["tb"] = slovo_cas(h["replika"], h["slovo_b"]) or o["od"] + 1
             h["do"] = round(o["do"] + 0.3, 3)
             zvuky += [{"t": h["ta"], "typ": "pop"}, {"t": h["tb"], "typ": "pop"}]
+        elif h["typ"] == "mince":
+            o = rep_osa(h["replika"]); h["t"] = slovo_cas(h["replika"], h["slovo"]) or o["od"] + 1
+            h["do"] = round(h["t"] + 2.0, 3)
+            zvuky += [{"t": h["t"], "typ": "whoosh"}, {"t": h["t"] + 0.42, "typ": "cink"}, {"t": h["t"] + 0.5, "typ": "trpyt"},
+                      {"t": h["t"] + 0.85, "typ": "razitko"}]
         elif h["typ"] == "konec":
             o = next(o for o in osa if o["typ"] == "pauza" and o["konec"]); h["od"] = round(o["od"], 3); h["do"] = round(delka, 3)
             zvuky.append({"t": h["od"], "typ": "fanfara"})
@@ -164,7 +209,7 @@ def zpracuj(cfg_cesta, verze):
     hudba = hudba[:len(mix)] if len(hudba) >= len(mix) else np.pad(hudba, (0, len(mix) - len(hudba)))
     mix += hudba * zvuk_cfg["hlasitost_pod_hlasem"]
     for z in zvuky:
-        e = efekt(z["typ"]) * (0.9 if z["typ"] == "stek" else 0.6)
+        e = efekt(z["typ"]) * (0.9 if z["typ"] in ("stek", "razitko") else 0.6)
         a = int(z["t"] * SR); b = min(len(mix), a + len(e)); mix[a:b] += e[:b - a]
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     adr = os.path.join(KOREN, f"hra/audio/dil-{dil:02d}"); os.makedirs(adr, exist_ok=True)

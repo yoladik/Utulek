@@ -26,7 +26,7 @@ async function renderPlan(planName, out) {
   const stopa = path.join(ROOT, '..', plan.stopa);
   const srv = await serve();
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-i', stopa,
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-ss', String(+(process.env.OD || 0)), '-i', stopa,
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now(); let k = 0;
   const od = +(process.env.OD || 0), doo = +(process.env.DO || 1e9);   // volitelně jen výřez (sekundy)

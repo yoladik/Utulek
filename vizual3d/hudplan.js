@@ -24,6 +24,17 @@ css.textContent = `
         box-shadow: 0 14px 0 rgba(0,0,0,.28); border: 8px solid #fff; transform-origin: center; }
   .ab .pismeno { font: 250px/1 Anton, sans-serif; margin-top: 30px; -webkit-text-stroke: 12px #1b1b1b; paint-order: stroke fill; }
   .ab .co { font: 70px/1.05 Anton, sans-serif; margin-top: 10px; -webkit-text-stroke: 8px #1b1b1b; paint-order: stroke fill; }
+  .mince { position: absolute; left: 350px; top: 250px; width: 380px; height: 380px; border-radius: 50%;
+           background: radial-gradient(circle at 35% 30%, #fff6b8 0%, #ffd23f 35%, #e9a91a 70%, #b97d0c 100%);
+           border: 14px solid #a86f08; box-shadow: inset 0 0 0 10px #f5c542, 0 16px 0 rgba(0,0,0,.3);
+           display: grid; place-items: center; color: #8a5a00; text-align: center; }
+  .mince .c { font: 230px/0.8 Anton, sans-serif; text-shadow: 0 4px 0 #fff2a8; }
+  .mince .k { font: 70px/1 Anton, sans-serif; margin-top: -10px; }
+  .paprsky { position: absolute; left: 190px; top: 90px; width: 700px; height: 700px; border-radius: 50%;
+             background: repeating-conic-gradient(rgba(255,240,150,.85) 0deg 10deg, rgba(255,240,150,0) 10deg 22deg);
+             -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); }
+  .razitko { position: absolute; left: 0; right: 0; top: 560px; margin: 0 auto; width: 640px; text-align: center; padding: 6px 0 14px;
+             font: 120px/1 Anton, sans-serif; color: #e5302b; border: 14px solid #e5302b; border-radius: 26px; background: rgba(255,255,255,.85); }
   .zatmeni { position: absolute; inset: 0; background: rgba(15, 18, 25, .55); }
   .konec-text { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font: 112px/1.05 Anton, sans-serif; color: #fff;
                 -webkit-text-stroke: 14px #1b1b1b; paint-order: stroke fill; }
@@ -87,6 +98,29 @@ for (const h of PLAN ? PLAN.hud : []) {
         d.style.opacity = q < 0 || z >= 1 ? 0 : 1;
         d.style.transform = `scale(${(pruzina(clamp(q / 0.4)) * (1 - z)).toFixed(3)}) rotate(${i % 2 ? 2 : -2}deg)`;
       });
+    });
+  } else if (h.typ === 'mince') {
+    const pap = el('paprsky'), m = el('mince', `<div><div class="c">${h.text}</div><div class="k">Kč</div></div>`), raz = el('razitko', h.razitko);
+    prvky.push(t => {
+      const q = t - h.t, z = clamp((t - h.do + 0.35) / 0.35);
+      const vid = q >= 0 && z < 1;
+      [pap, m, raz].forEach(e => { e.style.display = vid ? 'block' : 'none'; });
+      if (!vid) return;
+      // pád s odrazem + točení kolem svislé osy, pak lehké vznášení
+      const p = clamp(q / 0.42);
+      let y = -700 * (1 - p) * (1 - p);
+      if (q > 0.42) y = -Math.abs(Math.sin((q - 0.42) * 9)) * 60 * Math.exp(-(q - 0.42) * 6) + Math.sin(q * 3) * 6;
+      const spin = q < 0.9 ? Math.cos(q * 20) : 1;
+      m.style.transform = `translateY(${y.toFixed(0)}px) scaleX(${(0.15 + 0.85 * Math.abs(spin)).toFixed(3)}) scale(${(1 - 0.6 * z).toFixed(3)})`;
+      m.style.opacity = 1 - z;
+      // paprsky se roztočí po dopadu
+      const r = clamp((q - 0.42) / 0.3);
+      pap.style.opacity = (r * (1 - z)).toFixed(3);
+      pap.style.transform = `rotate(${(q * 40).toFixed(1)}deg) scale(${(0.5 + 0.5 * pruzina(r)).toFixed(3)})`;
+      // razítko PRODÁNO! bouchne
+      const s = q - 0.8;
+      raz.style.opacity = s < 0 ? 0 : 1 - z;
+      raz.style.transform = `scale(${(s < 0 ? 3 : 1 + 2 * Math.max(0, 1 - s / 0.12) ** 2).toFixed(3)}) rotate(-10deg) translateY(${(z * -80).toFixed(0)}px)`;
     });
   } else if (h.typ === 'ab' || h.typ === 'konec') {
     const zat = h.typ === 'konec' ? el('zatmeni') : null;
