@@ -359,3 +359,104 @@ export function jmenovka(parent, text, x, y, z, { w = 1.3, h = 0.36, size = 72, 
   parent.add(m);
   return m;
 }
+
+// ---------------------------------------------------------------- mluvení
+// Otevření pusy 0..1. Když je k dispozici obálka hlasu (window.__hlas = pole hlasitostí 0..1 po 1/30 s,
+// spočítaná z nahrávky ElevenLabs), řídí se jí; jinak „umělé“ slabiky (~6 za sekundu) s pauzami.
+export function otevreniPusy(t, od = 0, ido = Infinity) {
+  if (t < od || t > ido) return 0;
+  const hlas = window.__hlas;
+  if (hlas && hlas.length) return Math.min(1, hlas[Math.min(hlas.length - 1, Math.floor(t * 30))] || 0);
+  const s = Math.sin(t * 38) * 0.5 + 0.5, s2 = Math.sin(t * 23.7 + 1) * 0.5 + 0.5;
+  const pauza = Math.sin(t * 2.9) > 0.82 ? 0.1 : 1;           // krátké nádechy mezi větami
+  return Math.min(1, (0.25 + 0.75 * s * s2) * pauza);
+}
+export function nastavPusu(pusa, o) { pusa.scale.y = 1 + o * 2.6; pusa.scale.x = 1 - o * 0.15; }
+
+// ---------------------------------------------------------------- konfety
+// Deterministické konfety: vystřelí z bodu v čase start. vrací {render(t)}
+export function konfety(parent, x, y, z, start, { pocet = 70, seed = 7 } = {}) {
+  const rnd = mulberry(seed);
+  const barvy = ['#ffd23f', '#e5484d', '#46c25a', '#3f8fe6', '#f0872a', '#ff7ac8', '#ffffff'];
+  const g = new THREE.Group(); parent.add(g);
+  const kusy = [];
+  for (let i = 0; i < pocet; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.02),
+      new THREE.MeshStandardMaterial({ color: barvy[i % barvy.length], roughness: 0.6, side: THREE.DoubleSide }));
+    const uhel = rnd() * Math.PI * 2, sila = 2.5 + rnd() * 3.5;
+    kusy.push({ m, vx: Math.cos(uhel) * sila * 0.6, vz: Math.sin(uhel) * sila * 0.4 + 1.2, vy: 4.5 + rnd() * 4, rx: rnd() * 12, rz: rnd() * 12 });
+    g.add(m);
+  }
+  return {
+    render(t) {
+      const p = t - start;
+      g.visible = p >= 0 && p < 4;
+      if (!g.visible) return;
+      for (const k of kusy) {
+        const tt = Math.min(p, 3.5);
+        const tah = 1 - Math.exp(-tt * 1.6);                      // odpor vzduchu
+        k.m.position.set(x + k.vx * tah / 1.6, Math.max(0.03, y + k.vy * tah / 1.6 - 2.2 * tt * tt * 0.5), z + k.vz * tah / 1.6);
+        k.m.rotation.set(k.rx * p, 0, k.rz * p);
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------- STAROSTA
+// Obtloustlý pan starosta: šedý oblek, trikolóra přes rameno, pleš s věnečkem, knír, desky s lejstry.
+export function postavStarostu(parent, x, y, z, ry) {
+  const kuze = '#f0bd96', oblek = '#5b6470', oblekTm = '#4a525d';
+  const s = group(parent, x, y, z, ry);
+  box(s, 0.38, 0.85, 0.42, oblekTm, -0.24, 0.52, 0);              // nohy
+  box(s, 0.38, 0.85, 0.42, oblekTm, 0.24, 0.52, 0);
+  box(s, 0.42, 0.16, 0.56, '#1d1d1d', -0.24, 0.08, 0.06);           // polobotky
+  box(s, 0.42, 0.16, 0.56, '#1d1d1d', 0.24, 0.08, 0.06);
+  box(s, 1.25, 1.15, 0.85, oblek, 0, 1.5, 0);                       // pupkáč v saku
+  box(s, 0.3, 0.75, 0.05, '#ffffff', 0, 1.65, 0.43);                // košile
+  box(s, 0.12, 0.6, 0.05, '#b3261e', 0, 1.6, 0.46);                 // kravata
+  // trikolóra (bílá-modrá-červená šerpa) šikmo přes trup
+  box(s, 1.45, 0.11, 0.9, '#ffffff', 0, 1.62, 0.0, 0, 0, 0.62);
+  box(s, 1.45, 0.11, 0.9, '#2b5fbf', 0.05, 1.53, 0.0, 0, 0, 0.62);
+  box(s, 1.45, 0.11, 0.9, '#d3302b', 0.1, 1.44, 0.0, 0, 0, 0.62);
+  box(s, 0.2, 0.2, 0.06, '#f6c744', -0.3, 1.25, 0.47);              // odznak
+  const rukaL = group(s, -0.75, 1.95, 0);
+  box(rukaL, 0.32, 0.85, 0.36, oblek, 0, -0.38, 0);
+  box(rukaL, 0.26, 0.24, 0.28, kuze, 0, -0.88, 0);
+  const rukaP = group(s, 0.75, 1.95, 0);                            // drží desky
+  box(rukaP, 0.32, 0.85, 0.36, oblek, 0, -0.38, 0);
+  box(rukaP, 0.26, 0.24, 0.28, kuze, 0, -0.88, 0);
+  const desky = group(rukaP, 0, -0.85, 0.3);
+  box(desky, 0.7, 0.9, 0.05, '#7a4f2a', 0, 0.2, 0);
+  box(desky, 0.58, 0.7, 0.02, '#fbfaf4', 0, 0.17, 0.035);
+  for (let i = 0; i < 4; i++) box(desky, 0.42, 0.04, 0.01, '#9aa4ad', 0, 0.38 - i * 0.12, 0.05, 0, 0, 0, { obrys: false });
+  box(desky, 0.2, 0.08, 0.06, '#c9ced4', 0, 0.62, 0.02);
+  rukaP.rotation.x = -0.9;
+  // hlava
+  const hl = group(s, 0, 2.1, 0);
+  box(hl, 1.0, 0.95, 0.88, kuze, 0, 0.48, 0);
+  box(hl, 1.04, 0.36, 0.3, '#9a9a9a', 0, 0.62, -0.32);                // věneček šedých vlasů (vzadu + po stranách)
+  box(hl, 0.12, 0.3, 0.55, '#9a9a9a', -0.5, 0.66, 0.02);
+  box(hl, 0.12, 0.3, 0.55, '#9a9a9a', 0.5, 0.66, 0.02);
+  box(hl, 0.96, 0.4, 0.92, kuze, 0, 0.78, 0.0);                     // pleš navrch
+  box(hl, 0.16, 0.24, 0.2, kuze, -0.55, 0.48, 0);
+  box(hl, 0.16, 0.24, 0.2, kuze, 0.55, 0.48, 0);
+  const vicka = [];
+  for (const sx of [-0.22, 0.22]) {
+    box(hl, 0.2, 0.18, 0.04, '#ffffff', sx, 0.6, 0.45);
+    box(hl, 0.1, 0.1, 0.04, '#1d1d1d', sx, 0.58, 0.47);
+    const vg = group(hl, sx, 0.7, 0.485);
+    box(vg, 0.23, 0.2, 0.03, kuze, 0, -0.1, 0, 0, 0, 0, { obrys: false, stin: false });
+    vg.scale.y = 0.35;                                               // přivřené, podezíravé oči
+    vicka.push(vg);
+    box(hl, 0.28, 0.07, 0.05, '#8a8a8a', sx, 0.76, 0.45, 0, 0, sx > 0 ? 0.25 : -0.25);  // zamračené obočí
+  }
+  box(hl, 0.2, 0.18, 0.14, '#e9a07c', 0, 0.42, 0.48);               // velký nos
+  box(hl, 0.5, 0.1, 0.08, '#8a8a8a', 0, 0.28, 0.47);                // knír
+  box(hl, 0.14, 0.1, 0.06, '#8a8a8a', -0.26, 0.23, 0.47, 0, 0, 0.5);
+  box(hl, 0.14, 0.1, 0.06, '#8a8a8a', 0.26, 0.23, 0.47, 0, 0, -0.5);
+  const pusa = group(hl, 0, 0.16, 0.45);
+  box(pusa, 0.28, 0.07, 0.04, '#7a2e22', 0, 0, 0);
+  box(hl, 0.16, 0.1, 0.03, '#ef8f86', -0.36, 0.34, 0.44);
+  box(hl, 0.16, 0.1, 0.03, '#ef8f86', 0.36, 0.34, 0.44);
+  return { root: s, rukaL, rukaP, hlava: hl, vicka, pusa, desky };
+}

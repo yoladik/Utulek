@@ -1,5 +1,7 @@
 // Útulek za 1 Kč – scéna VENKU (před útulkem).
-import { THREE, STYL, OBLE, NALADA, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu } from './kit.js';
+import { THREE, STYL, OBLE, NALADA, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu,
+  mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, postavStarostu } from './kit.js';
+import { titulky, pruzina } from './hud.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -199,7 +201,44 @@ camera.position.set(4.5, 8.5, 25);
 camera.lookAt(look);
 
 // animace (t v sekundách) – deterministická kvůli renderu po snímcích
+// --- GAG: starosta (?demo=starosta) – přijde, zamračí se, „TO NEPROJDE!“
+const STAROSTA = params.get('demo') === 'starosta';
+const S_ = STAROSTA ? postavStarostu(scene, -9, 0, 3.4, 0.9) : null;
+const TIT_STAROSTA = [
+  [0, 'KONEČNĚ TO <span class="hl">OPRAVÍME!</span>'],
+  [2.3, 'STAROSTA: <span class="hl">TO NEPROJDE!</span>'],
+  [4.3, 'ZASE <span class="hl">ON…</span>'],
+];
+function starostaPose(t) {
+  const prichod = Math.min(1, Math.max(0, (t - 0.9) / 1.3));
+  const e = 1 - Math.pow(1 - prichod, 2);
+  S_.root.position.x = -9 + 6.6 * e;
+  S_.root.position.y = prichod > 0 && prichod < 1 ? Math.abs(Math.sin(t * 11)) * 0.12 : 0;   // cupitá
+  S_.root.rotation.z = prichod > 0 && prichod < 1 ? Math.sin(t * 11) * 0.06 : 0;
+  const mluvi = t > 2.3 && t < 4.0;
+  nastavPusu(S_.pusa, mluvi ? otevreniPusy(t) : 0);
+  S_.hlava.rotation.y = mluvi ? Math.sin(t * 9) * 0.35 : 0;                // vrtí hlavou
+  S_.rukaL.rotation.z = mluvi ? -0.9 - Math.abs(Math.sin(t * 8)) * 0.5 : 0;   // hrozí prstem
+  S_.rukaP.rotation.x = -0.9 - (mluvi ? 0.5 * pruzina(Math.min(1, (t - 2.3) / 0.4)) : 0);   // ukazuje lejstra
+  // Honza: mluví, pak ztuhne a otočí se; Ferda se otočí a štěkne
+  nastavPusu(H_.pusa, t < 1.9 ? otevreniPusy(t, 0.1) : (t > 4.3 ? 0.5 : 0.15));
+  const otoc = pruzina(Math.min(1, Math.max(0, (t - 1.6) / 0.6)));
+  honzaHlava.rotation.y = -0.9 * otoc;
+  honzaRukaP.rotation.z = t < 1.6 ? -0.45 + Math.sin(t * 9) * 0.3 : (t > 4.3 ? -0.15 : -0.6);
+  H_.rukaL.rotation.z = t > 4.3 ? -2.6 : -0.08;                           // facepalm-ish: obě ruce nahoru
+  ferdaHlava.rotation.y = -0.7 * otoc;
+  F_.root.position.y = t > 2.4 && t < 3.6 ? Math.max(0, Math.sin(t * 16)) * 0.12 : 0;
+  titulky(t, TIT_STAROSTA);
+  const zoom = Math.min(1, t / 4);
+  const k = 1 - Math.pow(1 - zoom, 3);
+  camera.position.set(4.5 - 3.3 * k, 8.5 - 2.5 * k, 25 - 5 * k);
+  camera.lookAt(look.x - 0.9 * k, look.y, look.z);
+}
+
 export function pose(t) {
+  nastavMrknuti(H_.vicka, mrknuti(t));
+  if (STAROSTA) { ferdaOcas.rotation.y = Math.sin(t * 16) * 0.7; return starostaPose(t); }
+  nastavPusu(H_.pusa, params.get('mluvi') ? otevreniPusy(t) : 0);
   honzaRukaP.rotation.z = -0.45 + Math.sin(t * 9) * 0.3;
   honzaHlava.rotation.z = Math.sin(t * 3) * 0.05;
   honza.position.y = Math.abs(Math.sin(t * 4.5)) * 0.04;

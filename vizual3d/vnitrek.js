@@ -1,6 +1,8 @@
 // Útulek za 1 Kč – scéna UVNITŘ (místnost s kotci, kape střecha).
 import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
-  postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, jmenovka } from './kit.js';
+  postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, jmenovka,
+  params, mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, konfety } from './kit.js';
+import { titulky, Penize, Banner, pruzina } from './hud.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -88,7 +90,7 @@ const bobik = postavPsa(scene, -3.5, 0.14, -3.9, 0.25, { telo: '#f2ede4', tmava:
 const micka = postavKocku(scene, -1.2, 0.18, -4.0, 0.2);
 const kuky = postavKralika(scene, 3.6, 0.14, -3.85, -0.3);
 // volný kotec: papírek „TADY MŮŽEŠ BYDLET TY“
-jmenovka(scene, 'TADY MŮŽEŠ BYDLET TY!', 1.3, 0.75, -3.15, { w: 1.7, h: 0.42, size: 46, bg: '#ffffff', fg: '#2a6f5b', rz: -0.06 });
+const papirek = jmenovka(scene, 'TADY MŮŽEŠ BYDLET TY!', 1.3, 0.75, -3.15, { w: 1.7, h: 0.42, size: 46, bg: '#ffffff', fg: '#2a6f5b', rz: -0.06 });
 
 // morče @pepa_23 v malé kleci na stolku vpravo
 {
@@ -140,14 +142,52 @@ banka.position.y = -1.55; lampa.add(banka);
 const H_ = postavHonzu(scene, 0.7, 0, 2.6, -0.2);
 const F_ = postavFerdu(scene, -0.9, 0, 3.3, 0.4);
 
+// --- DEMO (?demo=1): Honza mluví → peníze letí do kasy → nový obyvatel s jmenovkou diváka
+const DEMO = params.get('demo') === '1';
+const NOVY = params.get('novy') || '@novak_petr';
+const T_PENIZE = 2.8, T_ZVIRE = 6.4;
+let novacek, novaCedule, puf, konf, penize, banner;
+if (DEMO) {
+  novacek = postavPsa(scene, 1.3, 0.14, -3.85, 0.15, { telo: '#c98a4b', tmava: '#7a4a22', cumak: '#f1d3ad' });
+  novacek.root.scale.setScalar(0.001);
+  const k = kotce[2].k;
+  novaCedule = jmenovka(k, NOVY, 0, 1.9 + 0.32, 1.7 / 2 + 0.06, { w: 1.6, size: 64, bg: '#ffd23f', fg: '#4a2c14' });
+  novaCedule.scale.setScalar(0.001);
+  // obláček „puf“ – pár bílých kostek kolem kotce
+  puf = group(scene, 1.3, 0.8, -3.4);
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2;
+    box(puf, 0.5, 0.5, 0.5, '#ffffff', Math.cos(a) * 0.8, Math.sin(a) * 0.5 + 0.2, 0.1, a, a, 0, { obrys: false, stin: false });
+  }
+  puf.visible = false;
+  konf = konfety(scene, 1.3, 1.6, -2.6, T_ZVIRE + 0.15);
+  penize = new Penize({ start: T_PENIZE, od: 1, zdroje: [
+    { text: 'LAJKY', castka: 2340, barva: '#e5484d', x: 330, y: 360, rot: -4, minci: 7 },
+    { text: 'KOMENTY', castka: 1650, barva: '#3f8fe6', x: 740, y: 500, rot: 3, minci: 6 },
+    { text: 'SDÍLENÍ', castka: 900, barva: '#46c25a', x: 320, y: 640, rot: -2, minci: 5 },
+    { text: 'SLEDUJÍCÍ', castka: 2600, barva: '#8a4fe0', x: 730, y: 780, rot: 4, minci: 7 },
+  ] });
+  banner = new Banner('NOVÝ OBYVATEL!', T_ZVIRE + 0.1, 9.6);
+}
+const TITULKY = [
+  [0, 'MINULÝ DÍL JSTE <span class="hl">POSLALI…</span>'],
+  [T_PENIZE + 0.2, 'TOLIK <span class="hl">PENĚZ?!</span>'],
+  [T_ZVIRE + 0.2, 'VÍTEJ, <span class="hl">' + NOVY.toUpperCase() + '</span>!'],
+];
+
 // --- kamera: „domeček pro panenky“ pohled zepředu, pomalý průjezd zleva doprava
 export const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
 const look = new THREE.Vector3(0, 1.6, -1.2);
 
 export function pose(t) {
-  H_.rukaP.rotation.z = -0.45 + Math.sin(t * 9) * 0.3;
-  H_.hlava.rotation.z = Math.sin(t * 3) * 0.05;
-  H_.root.position.y = Math.abs(Math.sin(t * 4.5)) * 0.04;
+  nastavMrknuti(H_.vicka, mrknuti(t));
+  if (DEMO) demoPose(t);
+  else {
+    H_.rukaP.rotation.z = -0.45 + Math.sin(t * 9) * 0.3;
+    H_.hlava.rotation.z = Math.sin(t * 3) * 0.05;
+    H_.root.position.y = Math.abs(Math.sin(t * 4.5)) * 0.04;
+    nastavPusu(H_.pusa, params.get('mluvi') ? otevreniPusy(t) : 0);
+  }
   F_.ocas.rotation.y = Math.sin(t * 16) * 0.7;
   F_.hlava.rotation.z = Math.sin(t * 2.2) * 0.12;
   // Bobík skáče radostí, Micka spí (dýchá), Kuky hýbe hlavou
@@ -168,7 +208,44 @@ export function pose(t) {
   const e = 1 - Math.pow(1 - Math.min(1, t / 5), 2);
   camera.position.set(-2.2 + 4.8 * e, 10.8 - 0.6 * e, 15.5 - 1.2 * e);
   look.set(-1.3 + 3.3 * e, 0.2, -1.6);
+  if (DEMO) {                                 // najetí ke kotci nováčka
+    const z = Math.pow(Math.min(1, Math.max(0, (t - T_ZVIRE + 0.6) / 1.2)), 2) * (3 - 2 * Math.min(1, Math.max(0, (t - T_ZVIRE + 0.6) / 1.2)));
+    camera.position.lerp(new THREE.Vector3(2.2, 6.4, 8.5), z * 0.5);
+    look.lerp(new THREE.Vector3(1.3, 0.6, -3.6), z * 0.5);
+  }
   camera.lookAt(look);
+}
+
+function demoPose(t) {
+  // Honza: mluví 0–2.8 s, pak se raduje z peněz (skáče, ruce nahoru), u nováčka tleská
+  const mluvi = otevreniPusy(t, 0.2, 2.6) + otevreniPusy(t, 6.9, 9.0) * 0.9;
+  nastavPusu(H_.pusa, Math.min(1, mluvi));
+  const radost = t > T_PENIZE + 0.5 && t < T_ZVIRE ? 1 : 0;
+  H_.rukaP.rotation.z = radost ? -0.25 + Math.sin(t * 14) * 0.15 : -0.45 + Math.sin(t * 7) * 0.25;
+  H_.rukaL.rotation.z = radost ? -2.85 - Math.sin(t * 14) * 0.15 : -0.08;
+  H_.root.position.y = radost ? Math.abs(Math.sin(t * 9)) * 0.35 : Math.abs(Math.sin(t * 4.5)) * 0.04;
+  H_.hlava.rotation.z = Math.sin(t * 3) * 0.05;
+  H_.hlava.rotation.y = t > T_ZVIRE ? -0.5 * pruzina(Math.min(1, (t - T_ZVIRE) / 0.6)) : 0;   // otočí se ke kotci
+  // peníze + titulky
+  penize.render(t);
+  titulky(t, TITULKY);
+  banner.render(t);
+  // nováček: puf → objeví se s překmitem, VOLNO! se překlopí na jmenovku diváka
+  const p = t - T_ZVIRE;
+  puf.visible = p > 0 && p < 0.6;
+  if (puf.visible) { const s = 0.4 + p * 2.2; puf.scale.setScalar(s); puf.children.forEach(c => c.scale.setScalar(Math.max(0.01, 1 - p / 0.6))); }
+  const s = pruzina(Math.min(1, Math.max(0, (p - 0.1) / 0.6)));
+  novacek.root.scale.setScalar(Math.max(0.001, s));
+  novacek.root.position.y = 0.14 + (p > 0.7 ? Math.max(0, Math.sin((p - 0.7) * 8)) * 0.22 : 0);
+  novacek.ocas.rotation.y = Math.sin(t * 20) * 0.9;
+  const ced = kotce[2].cedule;
+  ced.rotation.x = Math.min(Math.PI / 2, Math.max(0, (p - 0.2) / 0.25) * Math.PI / 2);
+  ced.visible = ced.rotation.x < Math.PI / 2 - 0.01;
+  novaCedule.scale.setScalar(Math.max(0.001, pruzina(Math.min(1, Math.max(0, (p - 0.45) / 0.5)))));
+  papirek.visible = p < 0.3;
+  konf.render(t);
+  // ostatní zvířata nováčka vítají
+  bobik.hlava.rotation.y = p > 0 ? 0.5 : 0;
 }
 
 export function render(t) { pose(t); renderer.render(scene, camera); }
