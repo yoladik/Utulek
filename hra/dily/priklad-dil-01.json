@@ -1,6 +1,6 @@
 {
   "dil": 1,
-  "_poznamka": "Výsledky dílu 1 po 48 h uzávěrce. Statistiky opiš z aplikací, hlasy buď spočítej ze souborů, nebo zapiš ručně do 'hlasy'.",
+  "_poznamka": "Výsledky dílu po 48 h uzávěrce. Statistiky opiš z aplikací (později automaticky). Zvířata a zlatá kost se losují z komentářů na YouTube ('auto'), dají se i zadat ručně.",
   "statistiky": {
     "tiktok": {
       "lajky": 4200,
@@ -59,18 +59,6 @@
   ],
   "pohromy": [],
   "adopce": [],
-  "nova_zvirata": [
-    {
-      "jmeno": "@pepa_23",
-      "druh": "morce"
-    },
-    {
-      "jmeno": "@anet",
-      "druh": "kocka"
-    },
-    {
-      "jmeno": "@dan",
-      "druh": "lev"
-    }
-  ]
+  "nova_zvirata": "auto",
+  "zlata_kost": "auto"
 }

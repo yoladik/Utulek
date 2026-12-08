@@ -1,6 +1,5 @@
 {
   "_info": "Herní pravidla Útulku za 1 Kč. Popis viz PRAVIDLA.md. Ceny jsou herní, orientačně podle reality.",
-
   "cenik": {
     "lajky": 10,
     "komentare": 50,
@@ -9,81 +8,449 @@
   },
   "nasobic_prijmu": 1.0,
   "uzaverka_hodin": 48,
-
   "vahy_hlasu": {
     "youtube": 2,
     "tiktok": 1,
     "instagram": 1,
     "facebook": 1
   },
-
   "fixni_provoz_za_dil": 2000,
   "max_novych_zvirat_za_dil": 3,
+  "zvirata_jen_z": "youtube",
+  "vylouceni_autori": [],
+  "_vylouceni_autori": "sem dej svůj vlastní YouTube kanál (jméno nebo ID), ať nevyhráváš zlatou kost sám sobě",
   "poplatek_za_adopci": 1500,
-
   "stavby": {
-    "kotce":    {"nazev": "Kotce",    "zaklad": 20000, "rust": 1.6, "efekt": "kapacita +4 místa za úroveň"},
-    "vybeh":    {"nazev": "Výběh",    "zaklad": 15000, "rust": 1.6, "efekt": "větší zvířata potřebují vyšší úroveň výběhu"},
-    "veterina": {"nazev": "Veterina", "zaklad": 30000, "rust": 1.6, "efekt": "provoz zvířat -3 % za úroveň, nemoci levnější"},
-    "budova":   {"nazev": "Budova",   "zaklad": 25000, "rust": 1.6, "efekt": "bouřky a vytopení levnější o 8 % za úroveň"}
+    "kotce": {
+      "nazev": "Kotce",
+      "zaklad": 20000,
+      "rust": 1.6,
+      "efekt": "kapacita +4 místa za úroveň"
+    },
+    "vybeh": {
+      "nazev": "Výběh",
+      "zaklad": 15000,
+      "rust": 1.6,
+      "efekt": "větší zvířata potřebují vyšší úroveň výběhu"
+    },
+    "veterina": {
+      "nazev": "Veterina",
+      "zaklad": 30000,
+      "rust": 1.6,
+      "efekt": "provoz zvířat -3 % za úroveň, nemoci levnější"
+    },
+    "budova": {
+      "nazev": "Budova",
+      "zaklad": 25000,
+      "rust": 1.6,
+      "efekt": "bouřky a vytopení levnější o 8 % za úroveň"
+    }
   },
   "kapacita_za_uroven_kotcu": 4,
   "sleva_provozu_za_uroven_veteriny": 0.03,
   "uroven_bez_pozemku_max": 5,
-
   "projekty": {
-    "sousedni_pozemek": {"nazev": "Sousední pozemek",  "cena": 2500000,  "kapacita": 0,  "efekt": "odemyká úrovně 6–10 všech staveb"},
-    "voliera":          {"nazev": "Voliéra",           "cena": 180000,   "kapacita": 15, "efekt": "ubytování pro ptáky"},
-    "terarium":         {"nazev": "Terárium",          "cena": 120000,   "kapacita": 10, "efekt": "ubytování pro plazy"},
-    "akvarium":         {"nazev": "Akvárium",          "cena": 250000,   "kapacita": 40, "efekt": "ubytování pro ryby"},
-    "staj":             {"nazev": "Stáj",              "cena": 400000,   "kapacita": 8,  "efekt": "ubytování pro hospodářská zvířata a koně"},
-    "kocici_kavarna":   {"nazev": "Kočičí kavárna",    "cena": 1500000,  "kapacita": 0,  "prijem_za_dil": 3000, "efekt": "+3 000 Kč do kasy každý díl"},
-    "pavilon_opic":     {"nazev": "Pavilon opic",      "cena": 5000000,  "kapacita": 8,  "efekt": "ubytování pro opice"},
-    "bazen_tucnaku":    {"nazev": "Bazén tučňáků",     "cena": 9000000,  "kapacita": 10, "efekt": "ubytování pro tučňáky"},
-    "pavilon_selem":    {"nazev": "Pavilon šelem",     "cena": 12000000, "kapacita": 3,  "efekt": "ubytování pro lvy"},
-    "zirafi_vybeh":     {"nazev": "Žirafí výběh",      "cena": 20000000, "kapacita": 3,  "efekt": "ubytování pro žirafy"},
-    "pavilon_slonu":    {"nazev": "Pavilon slonů",     "cena": 40000000, "kapacita": 2,  "efekt": "ubytování pro slony"}
+    "sousedni_pozemek": {
+      "nazev": "Sousední pozemek",
+      "cena": 2500000,
+      "kapacita": 0,
+      "efekt": "odemyká úrovně 6–10 všech staveb"
+    },
+    "voliera": {
+      "nazev": "Voliéra",
+      "cena": 180000,
+      "kapacita": 15,
+      "efekt": "ubytování pro ptáky"
+    },
+    "terarium": {
+      "nazev": "Terárium",
+      "cena": 120000,
+      "kapacita": 10,
+      "efekt": "ubytování pro plazy"
+    },
+    "akvarium": {
+      "nazev": "Akvárium",
+      "cena": 250000,
+      "kapacita": 40,
+      "efekt": "ubytování pro ryby"
+    },
+    "staj": {
+      "nazev": "Stáj",
+      "cena": 400000,
+      "kapacita": 8,
+      "efekt": "ubytování pro hospodářská zvířata a koně"
+    },
+    "kocici_kavarna": {
+      "nazev": "Kočičí kavárna",
+      "cena": 1500000,
+      "kapacita": 0,
+      "prijem_za_dil": 3000,
+      "efekt": "+3 000 Kč do kasy každý díl"
+    },
+    "pavilon_opic": {
+      "nazev": "Pavilon opic",
+      "cena": 5000000,
+      "kapacita": 8,
+      "efekt": "ubytování pro opice"
+    },
+    "bazen_tucnaku": {
+      "nazev": "Bazén tučňáků",
+      "cena": 9000000,
+      "kapacita": 10,
+      "efekt": "ubytování pro tučňáky"
+    },
+    "pavilon_selem": {
+      "nazev": "Pavilon šelem",
+      "cena": 12000000,
+      "kapacita": 3,
+      "efekt": "ubytování pro lvy"
+    },
+    "zirafi_vybeh": {
+      "nazev": "Žirafí výběh",
+      "cena": 20000000,
+      "kapacita": 3,
+      "efekt": "ubytování pro žirafy"
+    },
+    "pavilon_slonu": {
+      "nazev": "Pavilon slonů",
+      "cena": 40000000,
+      "kapacita": 2,
+      "efekt": "ubytování pro slony"
+    }
   },
-
   "druhy": {
-    "pes":      {"nazev": "pes",      "ubytovani": "kotce",          "mista": 1,    "provoz": 500,   "vstup": 1500,   "slova": ["pes", "psa", "pejsek", "pejska", "psem", "psik", "stene", "stenatko"]},
-    "kocka":    {"nazev": "kočka",    "ubytovani": "kotce",          "mista": 0.5,  "provoz": 350,   "vstup": 1500,   "slova": ["kocka", "kocku", "kocicka", "kocicku", "kocour", "kocourek", "kote", "kotatko"]},
-    "kralik":   {"nazev": "králík",   "ubytovani": "kotce",          "mista": 0.25, "provoz": 120,   "vstup": 800,    "slova": ["kralik", "kralika", "kralicek", "kralicka"]},
-    "morce":    {"nazev": "morče",    "ubytovani": "kotce",          "mista": 0.25, "provoz": 80,    "vstup": 600,    "slova": ["morce", "morcatko", "morcetem"]},
-    "krecek":   {"nazev": "křeček",   "ubytovani": "kotce",          "mista": 0.1,  "provoz": 40,    "vstup": 400,    "slova": ["krecek", "krecka", "krecik"]},
-    "fretka":   {"nazev": "fretka",   "ubytovani": "kotce",          "mista": 0.25, "provoz": 150,   "vstup": 800,    "slova": ["fretka", "fretku", "fretkou"]},
-    "papousek": {"nazev": "papoušek", "ubytovani": "voliera",        "mista": 1,    "provoz": 150,   "vstup": 1000,   "slova": ["papousek", "papouska", "andulka", "andulku", "korela", "korelu"]},
-    "had":      {"nazev": "had",      "ubytovani": "terarium",       "mista": 1,    "provoz": 100,   "vstup": 1000,   "slova": ["had", "hada", "hadem", "krajta", "krajtu", "uzovka", "uzovku"]},
-    "zelva":    {"nazev": "želva",    "ubytovani": "terarium",       "mista": 1,    "provoz": 80,    "vstup": 800,    "slova": ["zelva", "zelvu", "zelvicka", "zelvicku"]},
-    "ryba":     {"nazev": "ryba",     "ubytovani": "akvarium",       "mista": 1,    "provoz": 15,    "vstup": 200,    "slova": ["ryba", "rybu", "rybicka", "rybicku", "kapr", "kapra", "zlata rybka"]},
-    "koza":     {"nazev": "koza",     "ubytovani": "staj",           "mista": 1,    "provoz": 300,   "vstup": 2000,   "slova": ["koza", "kozu", "kozel", "kozla", "kozicka", "kuzle"]},
-    "prase":    {"nazev": "prase",    "ubytovani": "staj",           "mista": 1,    "provoz": 600,   "vstup": 2500,   "slova": ["prase", "prasatko", "prasetem", "cuncik", "cuncika"]},
-    "osel":     {"nazev": "osel",     "ubytovani": "staj",           "mista": 1,    "provoz": 1200,  "vstup": 5000,   "slova": ["osel", "osla", "oslik", "oslika"]},
-    "kun":      {"nazev": "kůň",      "ubytovani": "staj",           "mista": 2,    "provoz": 2500,  "vstup": 10000,  "vybeh_min": 4, "slova": ["kun", "kone", "konik", "konika", "ponik", "ponika"]},
-    "opice":    {"nazev": "opice",    "ubytovani": "pavilon_opic",   "mista": 1,    "provoz": 4000,  "vstup": 30000,  "slova": ["opice", "opici", "opicka", "opicku", "simpanz", "gorila", "gorilu"]},
-    "tucnak":   {"nazev": "tučňák",   "ubytovani": "bazen_tucnaku",  "mista": 1,    "provoz": 3000,  "vstup": 40000,  "slova": ["tucnak", "tucnaka", "tucnacek", "tucnacka"]},
-    "lev":      {"nazev": "lev",      "ubytovani": "pavilon_selem",  "mista": 1,    "provoz": 20000, "vstup": 150000, "vybeh_min": 6, "slova": ["lev", "lva", "lvice", "lvici", "lvicek", "lvicka"]},
-    "zirafa":   {"nazev": "žirafa",   "ubytovani": "zirafi_vybeh",   "mista": 1,    "provoz": 25000, "vstup": 200000, "vybeh_min": 7, "slova": ["zirafa", "zirafu", "zirafka", "zirafku"]},
-    "slon":     {"nazev": "slon",     "ubytovani": "pavilon_slonu",  "mista": 1,    "provoz": 50000, "vstup": 500000, "vybeh_min": 8, "slova": ["slon", "slona", "slonik", "slonika", "slonice"]}
+    "pes": {
+      "nazev": "pes",
+      "ubytovani": "kotce",
+      "mista": 1,
+      "provoz": 500,
+      "vstup": 1500,
+      "slova": [
+        "pes",
+        "psa",
+        "pejsek",
+        "pejska",
+        "psem",
+        "psik",
+        "stene",
+        "stenatko"
+      ]
+    },
+    "kocka": {
+      "nazev": "kočka",
+      "ubytovani": "kotce",
+      "mista": 0.5,
+      "provoz": 350,
+      "vstup": 1500,
+      "slova": [
+        "kocka",
+        "kocku",
+        "kocicka",
+        "kocicku",
+        "kocour",
+        "kocourek",
+        "kote",
+        "kotatko"
+      ]
+    },
+    "kralik": {
+      "nazev": "králík",
+      "ubytovani": "kotce",
+      "mista": 0.25,
+      "provoz": 120,
+      "vstup": 800,
+      "slova": [
+        "kralik",
+        "kralika",
+        "kralicek",
+        "kralicka"
+      ]
+    },
+    "morce": {
+      "nazev": "morče",
+      "ubytovani": "kotce",
+      "mista": 0.25,
+      "provoz": 80,
+      "vstup": 600,
+      "slova": [
+        "morce",
+        "morcatko",
+        "morcetem"
+      ]
+    },
+    "krecek": {
+      "nazev": "křeček",
+      "ubytovani": "kotce",
+      "mista": 0.1,
+      "provoz": 40,
+      "vstup": 400,
+      "slova": [
+        "krecek",
+        "krecka",
+        "krecik"
+      ]
+    },
+    "fretka": {
+      "nazev": "fretka",
+      "ubytovani": "kotce",
+      "mista": 0.25,
+      "provoz": 150,
+      "vstup": 800,
+      "slova": [
+        "fretka",
+        "fretku",
+        "fretkou"
+      ]
+    },
+    "papousek": {
+      "nazev": "papoušek",
+      "ubytovani": "voliera",
+      "mista": 1,
+      "provoz": 150,
+      "vstup": 1000,
+      "slova": [
+        "papousek",
+        "papouska",
+        "andulka",
+        "andulku",
+        "korela",
+        "korelu"
+      ]
+    },
+    "had": {
+      "nazev": "had",
+      "ubytovani": "terarium",
+      "mista": 1,
+      "provoz": 100,
+      "vstup": 1000,
+      "slova": [
+        "had",
+        "hada",
+        "hadem",
+        "krajta",
+        "krajtu",
+        "uzovka",
+        "uzovku"
+      ]
+    },
+    "zelva": {
+      "nazev": "želva",
+      "ubytovani": "terarium",
+      "mista": 1,
+      "provoz": 80,
+      "vstup": 800,
+      "slova": [
+        "zelva",
+        "zelvu",
+        "zelvicka",
+        "zelvicku"
+      ]
+    },
+    "ryba": {
+      "nazev": "ryba",
+      "ubytovani": "akvarium",
+      "mista": 1,
+      "provoz": 15,
+      "vstup": 200,
+      "slova": [
+        "ryba",
+        "rybu",
+        "rybicka",
+        "rybicku",
+        "kapr",
+        "kapra",
+        "zlata rybka"
+      ]
+    },
+    "koza": {
+      "nazev": "koza",
+      "ubytovani": "staj",
+      "mista": 1,
+      "provoz": 300,
+      "vstup": 2000,
+      "slova": [
+        "koza",
+        "kozu",
+        "kozel",
+        "kozla",
+        "kozicka",
+        "kuzle"
+      ]
+    },
+    "prase": {
+      "nazev": "prase",
+      "ubytovani": "staj",
+      "mista": 1,
+      "provoz": 600,
+      "vstup": 2500,
+      "slova": [
+        "prase",
+        "prasatko",
+        "prasetem",
+        "cuncik",
+        "cuncika"
+      ]
+    },
+    "osel": {
+      "nazev": "osel",
+      "ubytovani": "staj",
+      "mista": 1,
+      "provoz": 1200,
+      "vstup": 5000,
+      "slova": [
+        "osel",
+        "osla",
+        "oslik",
+        "oslika"
+      ]
+    },
+    "kun": {
+      "nazev": "kůň",
+      "ubytovani": "staj",
+      "mista": 2,
+      "provoz": 2500,
+      "vstup": 10000,
+      "vybeh_min": 4,
+      "slova": [
+        "kun",
+        "kone",
+        "konik",
+        "konika",
+        "ponik",
+        "ponika"
+      ]
+    },
+    "opice": {
+      "nazev": "opice",
+      "ubytovani": "pavilon_opic",
+      "mista": 1,
+      "provoz": 4000,
+      "vstup": 30000,
+      "slova": [
+        "opice",
+        "opici",
+        "opicka",
+        "opicku",
+        "simpanz",
+        "gorila",
+        "gorilu"
+      ]
+    },
+    "tucnak": {
+      "nazev": "tučňák",
+      "ubytovani": "bazen_tucnaku",
+      "mista": 1,
+      "provoz": 3000,
+      "vstup": 40000,
+      "slova": [
+        "tucnak",
+        "tucnaka",
+        "tucnacek",
+        "tucnacka"
+      ]
+    },
+    "lev": {
+      "nazev": "lev",
+      "ubytovani": "pavilon_selem",
+      "mista": 1,
+      "provoz": 20000,
+      "vstup": 150000,
+      "vybeh_min": 6,
+      "slova": [
+        "lev",
+        "lva",
+        "lvice",
+        "lvici",
+        "lvicek",
+        "lvicka"
+      ]
+    },
+    "zirafa": {
+      "nazev": "žirafa",
+      "ubytovani": "zirafi_vybeh",
+      "mista": 1,
+      "provoz": 25000,
+      "vstup": 200000,
+      "vybeh_min": 7,
+      "slova": [
+        "zirafa",
+        "zirafu",
+        "zirafka",
+        "zirafku"
+      ]
+    },
+    "slon": {
+      "nazev": "slon",
+      "ubytovani": "pavilon_slonu",
+      "mista": 1,
+      "provoz": 50000,
+      "vstup": 500000,
+      "vybeh_min": 8,
+      "slova": [
+        "slon",
+        "slona",
+        "slonik",
+        "slonika",
+        "slonice"
+      ]
+    }
   },
-
   "pohromy": {
-    "bourka":   {"nazev": "Bouřka strhla plot",          "cena": 30000, "zmirnuje": "budova",   "sleva_za_uroven": 0.08},
-    "vytopeni": {"nazev": "Vytopení",                    "cena": 45000, "zmirnuje": "budova",   "sleva_za_uroven": 0.08},
-    "nemoc":    {"nazev": "Nemoc v útulku",              "cena_za_zvire": 1500, "zmirnuje": "veterina", "sleva_za_uroven": 0.08},
-    "kontrola": {"nazev": "Kontrola a pokuta",           "cena": 20000},
-    "kabel":    {"nazev": "Pes překousal kabel",         "cena": 8000},
-    "krtci":    {"nazev": "Krtci zničili výběh",         "cena": 12000, "zmirnuje": "vybeh",    "sleva_za_uroven": 0.08},
-    "zlodej":   {"nazev": "Zloděj vybral část kasy",     "procento_kasy": 0.10}
+    "bourka": {
+      "nazev": "Bouřka strhla plot",
+      "cena": 30000,
+      "zmirnuje": "budova",
+      "sleva_za_uroven": 0.08
+    },
+    "vytopeni": {
+      "nazev": "Vytopení",
+      "cena": 45000,
+      "zmirnuje": "budova",
+      "sleva_za_uroven": 0.08
+    },
+    "nemoc": {
+      "nazev": "Nemoc v útulku",
+      "cena_za_zvire": 1500,
+      "zmirnuje": "veterina",
+      "sleva_za_uroven": 0.08
+    },
+    "kontrola": {
+      "nazev": "Kontrola a pokuta",
+      "cena": 20000
+    },
+    "kabel": {
+      "nazev": "Pes překousal kabel",
+      "cena": 8000
+    },
+    "krtci": {
+      "nazev": "Krtci zničili výběh",
+      "cena": 12000,
+      "zmirnuje": "vybeh",
+      "sleva_za_uroven": 0.08
+    },
+    "zlodej": {
+      "nazev": "Zloděj vybral část kasy",
+      "procento_kasy": 0.1
+    }
   },
   "sance_na_pohromu": 0.3,
-
   "start": {
     "kasa": 0,
-    "stavby": {"kotce": 1, "vybeh": 1, "veterina": 0, "budova": 1},
+    "stavby": {
+      "kotce": 1,
+      "vybeh": 1,
+      "veterina": 0,
+      "budova": 1
+    },
     "projekty": [],
     "zvirata": [
-      {"jmeno": "Ferda", "druh": "pes", "od_dilu": 0, "poznamka": "14 let, slepý na jedno oko, nejrychlejší pes v okrese", "neadoptovatelny": true}
+      {
+        "jmeno": "Ferda",
+        "druh": "pes",
+        "od_dilu": 0,
+        "poznamka": "14 let, slepý na jedno oko, nejrychlejší pes v okrese",
+        "neadoptovatelny": true
+      }
     ]
   }
 }

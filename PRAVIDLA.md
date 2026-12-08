@@ -90,14 +90,21 @@ Exotika je cíl „z útulku ZOO“. Když se série rozjede a peněz bude hodn�
 
 ## 6. Zvířata z komentářů („jaké zvíře bys byl ty?“)
 
-- Diváci píšou, jaké zvíře by byli. Skript z komentářů vytáhne kandidáty (např. „jsem morče“ → morče).
-- **Každý díl se nastěhují max. 3 nová zvířata** a jmenují se podle přezdívky diváka (např. morče @pepa_23).
+> 🎬 Ve videu: *„Chceš bydlet v útulku? Napiš **na YouTube**, jaké zvíře bys byl!“*
+
+- **Zvířata se berou jen z komentářů na YouTube.** Kasa a hlasování A/B jdou ze všech platforem,
+  ale „nastěhovat se“ jde jen přes YouTube. Kdo se chce vidět ve videu, přijde na YouTube.
+  (Navíc TikTok a Instagram jména autorů komentářů automaticky nedávají.)
+- Skript z komentářů vytáhne přání (např. „jsem morče“ → morče). Každý divák má jedno přání (první komentář se zvířetem).
+- **Každý díl se nastěhují max. 3 nová zvířata.** Vybírají se **losem** ze všech přání do uzávěrky
+  a jmenují se podle přezdívky diváka (např. morče @pepa_23). Kdo už v útulku bydlí, znovu se nelosuje.
 - Zvíře se nastěhuje jen když:
   1. má kde bydlet (pes, kočka, králík, morče, křeček, fretka jdou do kotců, ostatní potřebují projekt),
   2. je volné místo,
   3. výběh má potřebnou úroveň,
   4. v kase jsou peníze na **vstupní prohlídku** (čip, očkování).
-- Když to nejde, je to dobrý háček do videa: „@dan chce být lev… ale na Pavilon šelem potřebujeme 12 milionů.“
+- Když to nejde, los jde na dalšího. Nesplněná přání jsou dobrý háček do videa:
+  „@dan chce být lev… ale na Pavilon šelem potřebujeme 12 milionů.“
 
 | Zvíře | Vstup | Provoz za díl | Potřebuje |
 |---|---|---|---|
@@ -117,6 +124,19 @@ Exotika je cíl „z útulku ZOO“. Když se série rozjede a peněz bude hodn�
 | lev | 150 000 Kč | 20 000 Kč | pavilon šelem, výběh 6 |
 | žirafa | 200 000 Kč | 25 000 Kč | žirafí výběh, výběh 7 |
 | slon | 500 000 Kč | 50 000 Kč | pavilon slonů, výběh 8 |
+
+## 6b. 🦴 Zlatá kost
+
+> 🎬 Ve videu: *„A zlatou kost tento díl vyhrává… @pepa_23!“*
+
+- Každý díl se vylosuje **jeden komentující z YouTube** (kdokoli, kdo do uzávěrky napsal komentář, i bez přání).
+- Co výherce dostane:
+  - **Už bydlí v útulku** → jeho zvíře je **hvězdou dílu**: vlastní scénka a dárek (nový pelíšek, hračka…).
+  - **Nebydlí, ale napsal přání** → **nastěhuje se přednostně a zdarma** (nezapočítává se do limitu 3 zvířat).
+  - **Jeho zvíře zatím nejde** (třeba žirafa bez žirafího výběhu) → pozdrav ve videu a slib („jednou tu budeš!“).
+  - **Nenapsal přání** → pozdrav ve videu: „Napiš, jaké zvíře bys byl, a příště se nastěhuješ!“
+- Losuje se spravedlivě a opakovatelně (stejný díl = stejný výsledek). Dá se i zadat ručně.
+- Svůj vlastní kanál dej do `vylouceni_autori` v pravidlech, ať nevyhráváš sám sobě.
 
 ## 7. Provoz: peníze, které každý díl zmizí
 
@@ -153,7 +173,7 @@ Zhruba každý třetí díl (`python3 nastroje/kasa.py pohroma`), nebo kdykoli t
 4. Provoz
 5. Pohromy
 6. Adopce
-7. Nastěhování nových zvířat
+7. Zlatá kost a nastěhování nových zvířat (jen z YouTube)
 8. Platby staveb (v pořadí, dokud jsou peníze)
 
 ---
@@ -178,7 +198,8 @@ python3 nastroje/kasa.py dil hra/dily/dil-01.json --znovu     # opravit už zapo
 2. Opiš statistiky z TikTok Studia, YouTube Studia a Meta Business Suite (lajky, komentáře, sdílení, noví sledující **za díl**).
 3. Hlasy: komentáře ulož do souborů v `hra/komentare/` (`.txt` po řádcích, `.csv` se sloupci `autor,text`, nebo `.json`)
    a odkaž je v `"soubory"`, nebo počty zapiš rovnou do `"hlasy"`.
-4. Doplň `nova_zvirata`, případně `nakupy`, `pohromy`, `adopce`.
+4. Zvířata a zlatá kost se losují samy z komentářů na YouTube (`"nova_zvirata": "auto"`, `"zlata_kost": "auto"`).
+   Doplň případně `nakupy`, `pohromy`, `adopce`.
 5. `python3 nastroje/kasa.py dil hra/dily/dil-XX.json`. Výsledek se uloží do `hra/vystup/dil-XX.json`
    (kasa, procenta hlasování, ukazatele). Z toho se kreslí HUD v dalším dílu.
 

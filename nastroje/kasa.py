@@ -182,17 +182,19 @@ def nacti_komentare(cesta):
         if isinstance(data, dict):
             data = data.get("komentare", [])
         for k in data:
-            kom.append({"autor": k.get("autor") or k.get("author"), "text": k.get("text", ""),
+            autor = k.get("autor") or k.get("author")
+            kom.append({"autor": autor, "jmeno": k.get("jmeno") or autor, "text": k.get("text", ""),
                         "cas": k.get("cas")})
     elif cesta.suffix.lower() == ".csv":
         with open(cesta, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
                 r = {k.lower().strip(): v for k, v in r.items() if k}
-                kom.append({"autor": r.get("autor") or r.get("author"),
+                autor = r.get("autor") or r.get("author")
+                kom.append({"autor": autor, "jmeno": r.get("jmeno") or autor,
                             "text": r.get("text") or r.get("komentar") or r.get("comment") or ""})
     else:
         with open(cesta, encoding="utf-8") as f:
-            kom = [{"autor": None, "text": radek.strip()} for radek in f if radek.strip()]
+            kom = [{"autor": None, "jmeno": None, "text": radek.strip()} for radek in f if radek.strip()]
     return kom
 
 
@@ -212,7 +214,7 @@ def spocitej_komentare(pr, komentare):
                     videni.add(k["autor"])
         z = najdi_zvire(pr, k["text"])
         if z:
-            prani.append({"autor": k["autor"], "druh": z, "text": k["text"]})
+            prani.append({"autor": k["autor"], "jmeno": k.get("jmeno") or k["autor"], "druh": z, "text": k["text"]})
     return hlasy, prani
 
 
@@ -397,31 +399,137 @@ def pridej_do_fronty(pr, stav, id_, zaznam):
     zaznam.append(f"+ Do stavby: {f['nazev']} za {kc(f['cena'])}")
 
 
-def zkus_nastehovat(pr, stav, z, cislo_dilu, zaznam):
+def zkus_nastehovat(pr, stav, z, cislo_dilu, zaznam, zdarma=False, tichy_neuspech=False):
+    """Vrátí None při úspěchu, jinak důvod neúspěchu (text)."""
     druh = z["druh"]
     if druh not in pr["druhy"]:
-        zaznam.append(f"! Neznámý druh '{druh}' u {z['jmeno']}.")
-        return
-    d = pr["druhy"][druh]
-    if d["ubytovani"] != "kotce" and d["ubytovani"] not in stav["projekty"]:
-        zaznam.append(f"✗ {z['jmeno']} ({d['nazev']}) – chybí {nazev_polozky(pr, d['ubytovani'])}.")
-        return
-    if stav["stavby"]["vybeh"] < d.get("vybeh_min", 0):
-        zaznam.append(f"✗ {z['jmeno']} ({d['nazev']}) – potřebuje Výběh aspoň {d['vybeh_min']}/10.")
-        return
-    volno = kapacity(pr, stav).get(d["ubytovani"], 0) - obsazeno(pr, stav).get(d["ubytovani"], 0)
-    if volno < d["mista"]:
-        zaznam.append(f"✗ {z['jmeno']} ({d['nazev']}) – v {nazev_polozky(pr, d['ubytovani'])} není místo.")
-        return
-    if stav["kasa"] < d["vstup"]:
-        zaznam.append(f"✗ {z['jmeno']} ({d['nazev']}) – na vstupní prohlídku ({kc(d['vstup'])}) nejsou peníze.")
-        return
-    stav["kasa"] -= d["vstup"]
+        duvod = f"neznámý druh '{druh}'"
+    else:
+        d = pr["druhy"][druh]
+        volno = kapacity(pr, stav).get(d["ubytovani"], 0) - obsazeno(pr, stav).get(d["ubytovani"], 0)
+        if d["ubytovani"] != "kotce" and d["ubytovani"] not in stav["projekty"]:
+            duvod = f"chybí {nazev_polozky(pr, d['ubytovani'])}"
+        elif stav["stavby"]["vybeh"] < d.get("vybeh_min", 0):
+            duvod = f"potřebuje Výběh aspoň {d['vybeh_min']}/10"
+        elif volno < d["mista"]:
+            duvod = f"v {nazev_polozky(pr, d['ubytovani'])} není místo"
+        elif not zdarma and stav["kasa"] < d["vstup"]:
+            duvod = f"na vstupní prohlídku ({kc(d['vstup'])}) nejsou peníze"
+        else:
+            duvod = None
+    nazev = pr["druhy"].get(druh, {}).get("nazev", druh)
+    if duvod:
+        if not tichy_neuspech:
+            zaznam.append(f"✗ {z['jmeno']} ({nazev}) – {duvod}.")
+        return duvod
+    if not zdarma:
+        stav["kasa"] -= d["vstup"]
     novy = {"jmeno": z["jmeno"], "druh": druh, "od_dilu": cislo_dilu}
-    if z.get("poznamka"):
-        novy["poznamka"] = z["poznamka"]
+    for k in ("autor", "poznamka"):
+        if z.get(k):
+            novy[k] = z[k]
     stav["zvirata"].append(novy)
-    zaznam.append(f"✓ Nastěhoval se {z['jmeno']} ({d['nazev']}), vstupní prohlídka {kc(d['vstup'])}")
+    cena = "zdarma (zlatá kost)" if zdarma else f"vstupní prohlídka {kc(d['vstup'])}"
+    zaznam.append(f"✓ Nastěhoval se {z['jmeno']} ({nazev}), {cena}")
+    return None
+
+
+def je_v_utulku(stav, autor, jmeno):
+    return next((z for z in stav["zvirata"]
+                 if (autor and z.get("autor") == autor) or (jmeno and z["jmeno"] == jmeno)), None)
+
+
+def komentare_platformy(dil, plat_cil):
+    kom = []
+    for plat, soubory in dil.get("hlasovani", {}).get("soubory", {}).items():
+        if platforma(plat) != plat_cil:
+            continue
+        for s in ([soubory] if isinstance(soubory, str) else soubory):
+            kom += nacti_komentare(KOREN / s)
+    return kom
+
+
+def autori_komentaru(pr, kom):
+    """{autor: {"jmeno", "texty"}} – jen komentáře se známým autorem, bez vyloučených."""
+    vylouceni = set(pr.get("vylouceni_autori", []))
+    autori = {}
+    for k in kom:
+        a = k.get("autor")
+        if not a or a in vylouceni or (k.get("jmeno") in vylouceni):
+            continue
+        autori.setdefault(a, {"jmeno": k.get("jmeno") or a, "texty": []})["texty"].append(k["text"])
+    return autori
+
+
+def vyres_zlatou_kost(pr, stav, dil, yt_kom, cislo, zaznam):
+    nastaveni = dil.get("zlata_kost", "auto")
+    if nastaveni is False:
+        return None
+    autori = autori_komentaru(pr, yt_kom)
+    if nastaveni != "auto":
+        vyherce = next((a for a, v in autori.items() if nastaveni in (a, v["jmeno"])), None)
+        if vyherce is None:
+            autori[nastaveni] = {"jmeno": nastaveni, "texty": []}
+            vyherce = nastaveni
+    else:
+        if not autori:
+            return None
+        vyherce = random.Random(f"zlata-kost-{cislo}").choice(sorted(autori))
+    info = autori[vyherce]
+    vysledek = {"autor": vyherce, "jmeno": info["jmeno"], "dil": cislo}
+    zvire = je_v_utulku(stav, vyherce, info["jmeno"])
+    if zvire:
+        zvire["zlate_kosti"] = zvire.get("zlate_kosti", 0) + 1
+        vysledek.update(typ="hvezda_dilu", druh=zvire["druh"])
+        zaznam.append(f"🦴 Zlatá kost: {info['jmeno']} – jeho {pr['druhy'][zvire['druh']]['nazev']} je hvězdou dílu "
+                      f"(vlastní scénka + dárek)")
+    else:
+        prani = next((d for d in (najdi_zvire(pr, t) for t in info["texty"]) if d), None)
+        if prani:
+            duvod = zkus_nastehovat(pr, stav, {"jmeno": info["jmeno"], "autor": vyherce, "druh": prani},
+                                    cislo, zaznam, zdarma=True, tichy_neuspech=True)
+            if duvod is None:
+                vysledek.update(typ="nastehovani", druh=prani)
+                zaznam.append(f"🦴 Zlatá kost: {info['jmeno']} se nastěhoval přednostně a zdarma")
+            else:
+                vysledek.update(typ="pozdrav", druh=prani, duvod=duvod)
+                zaznam.append(f"🦴 Zlatá kost: {info['jmeno']} chce být {pr['druhy'][prani]['nazev']}, ale {duvod} "
+                              f"– pozdrav ve videu + slib")
+        else:
+            vysledek.update(typ="pozdrav")
+            zaznam.append(f"🦴 Zlatá kost: {info['jmeno']} – pozdrav ve videu "
+                          f"(„napiš, jaké zvíře bys byl, a nastěhuješ se!“)")
+    stav.setdefault("zlate_kosti", []).append(vysledek)
+    return vysledek
+
+
+def nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam):
+    """Losuje z přání na YouTube, dokud nenastěhuje max. počet. Vrací (nastěhovaní, nesplněná přání)."""
+    kandidati, videni = [], set()
+    for k in yt_kom:
+        druh = najdi_zvire(pr, k["text"])
+        a = k.get("autor")
+        if not druh or not a or a in videni or a in set(pr.get("vylouceni_autori", [])):
+            continue
+        videni.add(a)
+        if je_v_utulku(stav, a, k.get("jmeno")):
+            continue
+        kandidati.append({"jmeno": k.get("jmeno") or a, "autor": a, "druh": druh, "text": k["text"]})
+    random.Random(f"zvirata-{cislo}").shuffle(kandidati)
+    nastehovani, nesplnena = [], []
+    for kand in kandidati:
+        if len(nastehovani) >= pr["max_novych_zvirat_za_dil"]:
+            break
+        duvod = zkus_nastehovat(pr, stav, kand, cislo, zaznam, tichy_neuspech=True)
+        if duvod is None:
+            nastehovani.append(kand)
+        else:
+            nesplnena.append(dict(kand, duvod=duvod))
+    for n in nesplnena[:3]:
+        zaznam.append(f"✗ {n['jmeno']} chce být {pr['druhy'][n['druh']]['nazev']} – {n['duvod']} (háček do videa)")
+    if len(nesplnena) > 3:
+        zaznam.append(f"  … a dalších {len(nesplnena) - 3} nesplněných přání")
+    return nastehovani, nesplnena
 
 
 def zaplat_frontu(pr, stav, zaznam):
@@ -509,13 +617,23 @@ def cmd_dil(pr, args):
             stav["kasa"] += pr["poplatek_za_adopci"]
             zaznam.append(f"🏠 {jmeno} našel domov (+{kc(pr['poplatek_za_adopci'])})")
 
-    # 6) nová zvířata
-    nova = dil.get("nova_zvirata", [])
-    if len(nova) > pr["max_novych_zvirat_za_dil"]:
-        zaznam.append(f"! Max {pr['max_novych_zvirat_za_dil']} nová zvířata za díl, zbytek čeká.")
-        nova = nova[:pr["max_novych_zvirat_za_dil"]]
-    for z in nova:
-        zkus_nastehovat(pr, stav, z, cislo, zaznam)
+    # 6) zlatá kost a nová zvířata – jen z komentářů na YouTube
+    zdroj = pr.get("zvirata_jen_z", "youtube")
+    yt_kom = komentare_platformy(dil, zdroj)
+    zlata_kost = vyres_zlatou_kost(pr, stav, dil, yt_kom, cislo, zaznam)
+    nova = dil.get("nova_zvirata", "auto")
+    nesplnena = []
+    if nova == "auto":
+        nova, nesplnena = nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam)
+    else:
+        if len(nova) > pr["max_novych_zvirat_za_dil"]:
+            zaznam.append(f"! Max {pr['max_novych_zvirat_za_dil']} nová zvířata za díl, zbytek čeká.")
+            nova = nova[:pr["max_novych_zvirat_za_dil"]]
+        for z in nova:
+            if platforma(z.get("platforma", zdroj)) != zdroj:
+                zaznam.append(f"✗ {z['jmeno']} – zvířata se berou jen z {zdroj}.")
+                continue
+            zkus_nastehovat(pr, stav, z, cislo, zaznam)
 
     # 7) stavby z fronty
     zaplat_frontu(pr, stav, zaznam)
@@ -534,6 +652,9 @@ def cmd_dil(pr, args):
         "kasa_po": stav["kasa"],
         "hlasovani": hl,
         "udalosti": zaznam,
+        "zlata_kost": zlata_kost,
+        "nova_zvirata": nova,
+        "nesplnena_prani": nesplnena[:10],
         "ukazatele": ukazatele(pr, stav),
         "pocet_zvirat": len(stav["zvirata"]),
         "rozestaveno": stav["fronta"],
