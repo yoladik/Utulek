@@ -50,7 +50,7 @@
     }).join('');
   }
   await document.fonts.load('40px Anton');
-  await import('./scene.js');
+  await import(q.get('scena') === 'vnitrek' ? './vnitrek.js' : './scene.js');
 </script>
 </body>
 </html>

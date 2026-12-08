@@ -1,32 +1,7 @@
-// Útulek za 1 Kč – testovací low-poly (voxel) scéna. Vše je postavené z kvádrů v kódu, žádné cizí modely.
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+// Útulek za 1 Kč – scéna VENKU (před útulkem).
+import { THREE, STYL, OBLE, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu } from './kit.js';
 
-const W = 1080, H = 1920;
-const params = new URLSearchParams(location.search);
-// styl: kostky (původní test) | oble (měkké, pastelové) | toon (kreslené s obrysy)
-const STYL = params.get('styl') || 'kostky';
-const OBLE = STYL !== 'kostky';
-// nastavení stylů: zaoblení hran, kulaté detaily, sytost barev, materiál
-const NASTAVENI = {
-  kostky: { zaobleni: 0,    maxR: 0,    kule: false, sytost: 0,    svetlost: 0,    drsnost: 0.85, plosky: true },
-  kostky2:{ zaobleni: 0,    maxR: 0,    kule: false, sytost: 0.06, svetlost: 0.02, drsnost: 0.8,  plosky: true },
-  stred1: { zaobleni: 0.12, maxR: 0.12, kule: false, sytost: 0.06, svetlost: 0.02, drsnost: 0.75, plosky: false },
-  stred2: { zaobleni: 0.2,  maxR: 0.2,  kule: true,  sytost: 0.08, svetlost: 0.03, drsnost: 0.7,  plosky: false },
-  oble:   { zaobleni: 0.32, maxR: 0.35, kule: true,  sytost: 0.12, svetlost: 0.04, drsnost: 0.55, plosky: false },
-  toon:   { zaobleni: 0.32, maxR: 0.35, kule: true,  sytost: 0.12, svetlost: 0.04, drsnost: 0.55, plosky: false },
-}[STYL];
-
-export const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(1);
-renderer.setSize(W, H);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-document.getElementById('stage').appendChild(renderer.domElement);
-
+export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
 
 // --- obloha (gradient) + mlha
@@ -55,70 +30,6 @@ const fill = new THREE.DirectionalLight('#ffe9d6', 1.1);   // přední světlo n
 fill.position.set(-2, 6, 20);
 scene.add(fill);
 
-// --- pomocníci
-const mats = {};
-const toonGradient = (() => {
-  const d = new Uint8Array([90, 170, 255]);
-  const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat);
-  t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
-})();
-const outlineMat = new THREE.MeshBasicMaterial({ color: '#2b1d16', side: THREE.BackSide });
-function veselejsi(color) {
-  const c = new THREE.Color(color);
-  c.offsetHSL(0, NASTAVENI.sytost, NASTAVENI.svetlost);
-  return c;
-}
-function mat(color) {
-  if (!mats[color]) {
-    const c = veselejsi(color);
-    mats[color] = STYL === 'toon' ? new THREE.MeshToonMaterial({ color: c, gradientMap: toonGradient })
-      : new THREE.MeshStandardMaterial({ color: c, roughness: NASTAVENI.drsnost, flatShading: NASTAVENI.plosky });
-  }
-  return mats[color];
-}
-const sphereGeo = new THREE.SphereGeometry(0.5, 24, 16);
-function geometrie(w, h, d) {
-  if (!OBLE || NASTAVENI.zaobleni === 0) return { geo: new THREE.BoxGeometry(w, h, d), scale: null };
-  // malé detaily (oči, nos, knoflíky) -> elipsoidy, zbytek -> zaoblené kvádry
-  if (NASTAVENI.kule && Math.max(w, h, d) <= 0.3) return { geo: sphereGeo, scale: [w, h, Math.max(d, 0.02)] };
-  const r = Math.min(NASTAVENI.maxR, Math.min(w, h, d) * NASTAVENI.zaobleni);
-  return { geo: new RoundedBoxGeometry(w, h, d, 3, r), scale: null };
-}
-function box(parent, w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0, opts = {}) {
-  const { geo, scale } = geometrie(w, h, d);
-  const m = new THREE.Mesh(geo, opts.material || mat(color));
-  if (scale) m.scale.set(...scale);
-  m.position.set(x, y, z); m.rotation.set(rx, ry, rz);
-  m.castShadow = opts.stin !== false; m.receiveShadow = true;
-  if (STYL === 'toon' && opts.obrys !== false && Math.max(w, h, d) > 0.3) {
-    const o = new THREE.Mesh(geo, outlineMat);
-    const t = 0.035;
-    const [sw, sh, sd] = scale || [w, h, d];
-    o.scale.set((sw + 2 * t) / sw, (sh + 2 * t) / sh, (sd + 2 * t) / sd);
-    if (scale) o.scale.set(1 + 2 * t / sw, 1 + 2 * t / sh, 1 + 2 * t / sd);
-    o.castShadow = false;
-    m.add(o);
-  }
-  parent.add(m);
-  return m;
-}
-function group(parent, x = 0, y = 0, z = 0, ry = 0) {
-  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g); return g;
-}
-function textTexture(lines, { w = 512, h = 192, bg = '#f4e7c6', fg = '#5a3a1a', font = 'Anton' } = {}) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d');
-  g.fillStyle = bg; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#8a5a2b'; g.lineWidth = 14; g.strokeRect(7, 7, w - 14, h - 14);
-  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-  lines.forEach((l, i) => {
-    g.font = `${l.size}px ${font}`;
-    g.fillStyle = l.color || fg;
-    g.fillText(l.text, w / 2, l.y);
-  });
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return t;
-}
 
 // --- terén
 {
@@ -259,90 +170,6 @@ for (const [x, y, z, s] of [[-8, 13, -20, 1.4], [7, 15, -24, 1.8], [0, 18, -30, 
 }
 
 // --- HONZA (hlavní hrdina): oranžová mikina, kšiltovka
-export const honza = group(scene, 0.9, 0, 3.0, -0.25);
-let honzaRukaP, honzaHlava;
-{
-  const h = honza;
-  // nohy
-  box(h, 0.36, 0.95, 0.4, '#3d5a8a', -0.22, 0.6, 0);
-  box(h, 0.36, 0.95, 0.4, '#3d5a8a', 0.22, 0.6, 0);
-  box(h, 0.4, 0.18, 0.55, '#f4f4f4', -0.22, 0.09, 0.06);
-  box(h, 0.4, 0.18, 0.55, '#f4f4f4', 0.22, 0.09, 0.06);
-  // trup – mikina
-  box(h, 1.0, 1.05, 0.6, '#f0872a', 0, 1.6, 0);
-  box(h, 0.6, 0.28, 0.05, '#d8701a', 0, 1.35, 0.31);               // klokanka
-  box(h, 0.06, 0.3, 0.04, '#ffffff', -0.12, 1.98, 0.32);           // tkaničky
-  box(h, 0.06, 0.3, 0.04, '#ffffff', 0.12, 1.98, 0.32);
-  // levá ruka dolů
-  box(h, 0.3, 0.9, 0.34, '#f0872a', -0.65, 1.62, 0, 0, 0, 0.08);
-  box(h, 0.26, 0.24, 0.28, '#f2c29b', -0.69, 1.08, 0);
-  // pravá ruka nahoře (mává)
-  honzaRukaP = group(h, 0.6, 2.0, 0);
-  box(honzaRukaP, 0.3, 0.9, 0.34, '#f0872a', 0.05, 0.42, 0);
-  box(honzaRukaP, 0.28, 0.28, 0.3, '#f2c29b', 0.07, 0.98, 0);
-  honzaRukaP.rotation.z = -0.45;
-  // hlava
-  honzaHlava = group(h, 0, 2.15, 0);
-  const hl = honzaHlava;
-  box(hl, 0.95, 0.9, 0.85, '#f2c29b', 0, 0.5, 0);
-  box(hl, 0.16, 0.22, 0.2, '#f2c29b', -0.52, 0.48, 0);              // uši
-  box(hl, 0.16, 0.22, 0.2, '#f2c29b', 0.52, 0.48, 0);
-  // oči
-  for (const sx of [-0.22, 0.22]) {
-    box(hl, 0.24, 0.26, 0.04, '#ffffff', sx, 0.58, 0.43);
-    box(hl, 0.12, 0.14, 0.04, '#1d1d1d', sx + 0.03, 0.56, 0.455);
-    box(hl, 0.05, 0.05, 0.02, '#ffffff', sx + 0.06, 0.6, 0.475);
-  }
-  box(hl, 0.12, 0.12, 0.1, '#e8a983', 0, 0.42, 0.46);               // nos
-  box(hl, 0.4, 0.1, 0.04, '#7a2e22', 0, 0.24, 0.43);                // pusa (úsměv)
-  box(hl, 0.26, 0.06, 0.04, '#e86a6a', 0, 0.2, 0.435);
-  box(hl, 0.16, 0.1, 0.03, '#f29a90', -0.36, 0.34, 0.43);           // tvářičky
-  box(hl, 0.16, 0.1, 0.03, '#f29a90', 0.36, 0.34, 0.43);
-  // kšiltovka (otočená trochu bokem) + vlasy
-  box(hl, 1.0, 0.28, 0.9, '#2e6fd0', 0, 1.0, -0.02);
-  box(hl, 0.7, 0.08, 0.45, '#2459ad', 0.12, 0.88, 0.6, 0, 0.25, 0);
-  box(hl, 0.2, 0.12, 0.2, '#f6c744', 0, 1.18, 0);
-  box(hl, 0.98, 0.25, 0.2, '#6b4226', 0, 0.86, -0.38);
-  box(hl, 0.2, 0.3, 0.3, '#6b4226', -0.45, 0.8, 0.15);
-  box(hl, 0.2, 0.3, 0.3, '#6b4226', 0.45, 0.8, 0.15);
-}
-
-// --- FERDA: starý pes s páskou přes oko, šedý čumák
-export const ferda = group(scene, -1.1, 0, 4.1, 0.45);
-let ferdaOcas, ferdaHlava;
-{
-  const f = ferda;
-  const hneda = '#b9824e', tmava = '#7a4f2a', seda = '#d9d2c5';
-  box(f, 0.7, 0.62, 1.25, hneda, 0, 0.78, 0);
-  box(f, 0.5, 0.2, 0.9, '#c9965f', 0, 0.48, 0.05);                   // bříško
-  for (const [x, z] of [[-0.22, 0.42], [0.22, 0.42], [-0.22, -0.42], [0.22, -0.42]]) {
-    box(f, 0.2, 0.55, 0.22, hneda, x, 0.27, z);
-    box(f, 0.22, 0.1, 0.28, seda, x, 0.05, z + 0.03);
-  }
-  box(f, 0.45, 0.25, 0.2, tmava, 0.1, 1.05, -0.2);                    // flek na zádech
-  ferdaOcas = group(f, 0, 0.95, -0.62);
-  box(ferdaOcas, 0.14, 0.14, 0.55, hneda, 0, 0.18, -0.15, -0.9, 0, 0);
-  ferdaHlava = group(f, 0, 1.08, 0.62);
-  const fh = ferdaHlava;
-  box(fh, 0.72, 0.66, 0.62, hneda, 0, 0.2, 0.05);
-  box(fh, 0.46, 0.34, 0.4, seda, 0, 0.05, 0.48);                      // šedý čumák
-  box(fh, 0.2, 0.14, 0.1, '#1d1d1d', 0, 0.17, 0.7);                   // nos
-  box(fh, 0.18, 0.06, 0.04, '#7a2e22', 0, -0.06, 0.69);               // tlamička
-  box(fh, 0.12, 0.14, 0.06, '#e86a6a', 0.05, -0.14, 0.66);            // jazýček
-  // oko (zdravé) + šedé obočí
-  box(fh, 0.17, 0.19, 0.04, '#ffffff', 0.17, 0.33, 0.37);
-  box(fh, 0.09, 0.11, 0.04, '#1d1d1d', 0.18, 0.31, 0.39);
-  box(fh, 0.22, 0.06, 0.05, seda, 0.17, 0.46, 0.37, 0, 0, -0.2);
-  // páska přes druhé oko
-  box(fh, 0.26, 0.24, 0.05, '#1d1d1d', -0.17, 0.32, 0.38);
-  box(fh, 0.76, 0.05, 0.66, '#1d1d1d', 0, 0.4, 0.05, 0, 0, 0.35);
-  // svěšené uši
-  box(fh, 0.14, 0.45, 0.26, tmava, -0.42, 0.18, 0, 0, 0, 0.25);
-  box(fh, 0.14, 0.45, 0.26, tmava, 0.42, 0.18, 0, 0, 0, -0.25);
-  // obojek se známkou
-  box(f, 0.62, 0.12, 0.2, '#d23c3c', 0, 0.95, 0.62);
-  box(f, 0.12, 0.12, 0.05, '#f6c744', 0, 0.85, 0.73);
-}
 
 // --- bouda s nápisem
 {
@@ -359,6 +186,11 @@ let ferdaOcas, ferdaHlava;
   box(k, 0.5, 0.1, 0.12, '#f3efe4', 0, 0, 0);
   for (const [x, z] of [[-0.27, -0.07], [-0.27, 0.07], [0.27, -0.07], [0.27, 0.07]]) box(k, 0.12, 0.12, 0.12, '#f3efe4', x, 0, z);
 }
+
+const H_ = postavHonzu(scene, 0.9, 0, 3.0, -0.25);
+const F_ = postavFerdu(scene, -1.1, 0, 4.1, 0.45);
+const honza = H_.root, honzaRukaP = H_.rukaP, honzaHlava = H_.hlava;
+const ferdaOcas = F_.ocas, ferdaHlava = F_.hlava;
 
 // --- kamera
 export const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 200);
@@ -380,10 +212,6 @@ export function pose(t) {
 }
 
 export function render(t) { pose(t); renderer.render(scene, camera); }
-
-function mulberry(a) {
-  return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-}
 
 window.__render = render;
 window.__ready = true;
