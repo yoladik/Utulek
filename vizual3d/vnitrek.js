@@ -221,11 +221,18 @@ function demoPose(t) {
   const mluvi = otevreniPusy(t, 0.2, 2.6) + otevreniPusy(t, 6.9, 9.0) * 0.9;
   nastavPusu(H_.pusa, Math.min(1, mluvi));
   const radost = t > T_PENIZE + 0.5 && t < T_ZVIRE ? 1 : 0;
-  H_.rukaP.rotation.z = radost ? -0.25 + Math.sin(t * 14) * 0.15 : -0.45 + Math.sin(t * 7) * 0.25;
+  // v klidu: ruce dole, jen dýchá; gesto rukou jen když mluví, skáče jen při penězích
+  const gesto = mluvi > 0 ? Math.sin(t * 3.2) * 0.12 : 0;
+  H_.rukaP.rotation.z = radost ? -0.25 + Math.sin(t * 14) * 0.15 : (t > T_ZVIRE + 0.3 ? -0.75 : -2.95 + gesto);   // u nováčka ukáže rukou ke kotci
+  H_.rukaP.rotation.x = t > T_ZVIRE + 0.3 && !radost ? -0.35 : 0;
   H_.rukaL.rotation.z = radost ? -2.85 - Math.sin(t * 14) * 0.15 : -0.08;
-  H_.root.position.y = radost ? Math.abs(Math.sin(t * 9)) * 0.35 : Math.abs(Math.sin(t * 4.5)) * 0.04;
-  H_.hlava.rotation.z = Math.sin(t * 3) * 0.05;
-  H_.hlava.rotation.y = t > T_ZVIRE ? -0.5 * pruzina(Math.min(1, (t - T_ZVIRE) / 0.6)) : 0;   // otočí se ke kotci
+  H_.root.position.y = radost ? Math.abs(Math.sin(t * 9)) * 0.35 : 0;
+  H_.root.scale.y = 1 + Math.sin(t * 2.2) * 0.008;                                   // dech
+  H_.hlava.rotation.z = mluvi > 0 ? Math.sin(t * 2.5) * 0.04 : 0;
+  // u nováčka: pootočí hlavu doprava dozadu ke kotci, ale obličej zůstane vidět
+  const k = t > T_ZVIRE ? pruzina(Math.min(1, (t - T_ZVIRE) / 0.6)) : 0;
+  H_.hlava.rotation.y = 0.55 * k;
+  H_.hlava.rotation.x = -0.12 * k;
   // peníze + titulky
   penize.render(t);
   titulky(t, TITULKY);

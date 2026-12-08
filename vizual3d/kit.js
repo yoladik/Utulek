@@ -129,7 +129,7 @@ export const HONZA_VARIANTY = {
   N: { nazev: 'N – Montérky', mikina: '#2e6fd0', klokanka: '#2a5fb5', kalhoty: '#2e6fd0', boty: '#3a2a20', vlasy: '#6b4226', cepice: 'ksiltovka', cepiceBarva: '#f0872a', tuzka: true, opasek: true, montérky: true },
 };
 
-export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.A) {
+export function postavHonzu(parent, x, y, z, ry, vzhled = HONZA_VARIANTY.I) {   // zvolený vzhled: I
   const v = { kuze: '#f2c29b', ...vzhled };
   const honza = group(parent, x, y, z, ry);
   const h = honza;
