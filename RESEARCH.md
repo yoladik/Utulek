@@ -40,3 +40,17 @@ To je „motion comic“ / limitovaná animace, ne plná animace. Dá se to děl
 - https://www.revid.ai/interactive-story-series
 - https://www.kapwing.com/resources/how-to-create-a-character-reference-sheet-with-ai/
 - https://getimg.ai/blog/how-to-create-consistent-characters-with-ai
+
+## Monetizace podle platformy (pro tvůrce z ČR, česky, stav 12/2026)
+
+| Platforma | Přímé peníze za zhlédnutí z ČR? | Poznámka |
+|---|---|---|
+| **YouTube Shorts** | **ANO** – YPP je v ČR dostupný (oficiální seznam zemí) | Shorts RPM cca $0.03–0.10 / 1000 zhlédnutí; podmínka 1000 odběratelů + 10M zhlédnutí Shorts za 90 dní (pravidla se od 2027 zpřísňují pro nové). Dlouhá videa (sestřihy dílů) mají RPM řádově vyšší. |
+| **TikTok** | **NE** – Creator Rewards jen v 8 zemích (US, UK, DE, FR, JP, KR, BR, MX) | Nejlepší pro růst a komentáře. Peníze jen přes LIVE dárky (1000 sledujících, 18+) a spolupráce. |
+| **Facebook Reels** | **NEJASNÉ** – ČR podle třetích stran v seznamu zemí, ale čeština podle nich mezi podporovanými jazyky není; program je jen na pozvání | Ověřit v Meta Business Suite → Monetizace. |
+| **Instagram Reels** | **NE** – žádné výplaty za zhlédnutí v Evropě | Dobré pro dosah a spolupráce se značkami. |
+
+Hlavní příjem u české série: **spolupráce se značkami** (krmiva, chovatelské potřeby, e-shopy pro zvířata), merch (plyšák Ferdy), později sestřihy na YouTube.
+Riziko: Meta (FB/IG) omezuje dosah „engagement bait“ (výzvy typu „dej like, napiš“).
+
+Zdroje: https://support.google.com/youtube/answer/7101720 · https://vidiq.com/blog/post/youtube-shorts-monetization/ · https://www.tubefilter.com/2026/08/10/youtube-partner-program-ad-eligibility-requirements-shorts/ · https://monetizednow.com/creator-rewards-countries · https://ttcalculator.net/learn/creator-fund-countries/ · https://www.clip-short.com/guides/facebook-content-monetization · https://influencermarketinghub.com/instagram-reels-monetization/
