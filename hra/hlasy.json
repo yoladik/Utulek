@@ -7,7 +7,9 @@
     },
     "starosta": {
       "voice_id": "kOWmvbNszhdJeaeyEzJB",
-      "nazev": "Honza Bílek"
+      "nazev": "Honza Bílek",
+      "filtr": "highpass=f=80,afftdn=nr=40:nf=-30:tn=1,agate=threshold=0.04:ratio=8:range=0.03:attack=3:release=150",
+      "poznamka": "nahrávka klonu má šum v pozadí – ffmpeg filtr ho v pauzách odstraní"
     }
   }
 }
