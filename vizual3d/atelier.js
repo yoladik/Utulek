@@ -29,11 +29,50 @@ const honza = postavHonzu(scene, 0.35, 0, 0.2, -0.25, varianta);
 honza.rukaP.rotation.z = -0.35;
 const ferda = params.get('ferda') ? postavFerdu(scene, -1.1, 0, 0.9, 0.5) : null;
 
+// --- PROFILOVKA (?pfp=1..5): jen Ferda zblízka, různé pozadí a doplňky
+const PFP = +(params.get('pfp') || 0);
+let pfpFerda = null;
+if (PFP) {
+  honza.root.visible = false; if (ferda) ferda.root.visible = false;
+  podstavec.visible = false;
+  const barvy = { 1: '#f0872a', 2: '#2e6fd0', 3: '#46c25a', 4: '#2fae8f', 5: '#e5484d' };
+  scene.background = new THREE.Color(barvy[PFP]);
+  pfpFerda = postavFerdu(scene, 0, 0, 0, 0);
+  const hl = pfpFerda.hlava;
+  if (PFP === 2) {                                   // Honzův modrý kulich
+    box(hl, 0.8, 0.3, 0.72, '#2e6fd0', 0, 0.62, 0.05);
+    box(hl, 0.82, 0.1, 0.74, '#ffffff', 0, 0.48, 0.05);
+    box(hl, 0.22, 0.2, 0.22, '#ffffff', 0, 0.85, 0.05);
+  }
+  if (PFP === 3) {                                   // zlatá koruna v tlamě
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 32), new THREE.MeshStandardMaterial({ color: '#ffcf33', metalness: 0.3, roughness: 0.35, emissive: '#6a4a00', emissiveIntensity: 0.4 }));
+    m.rotation.x = Math.PI / 2; m.position.set(0.12, -0.1, 0.8); hl.add(m);
+    box(hl, 0.14, 0.04, 0.02, '#b97d0c', 0.12, -0.1, 0.83, 0, 0, 0, { obrys: false });
+  }
+  if (PFP === 4) {                                   // stavební helma (opravuje útulek)
+    box(hl, 0.82, 0.26, 0.74, '#f5c542', 0, 0.62, 0.05);
+    box(hl, 0.95, 0.06, 0.85, '#f5c542', 0, 0.5, 0.08);
+    box(hl, 0.12, 0.1, 0.76, '#f5c542', 0, 0.78, 0.05);
+  }
+  if (PFP === 5) {                                   // červený šátek místo obojku
+    box(pfpFerda.root, 0.72, 0.16, 0.24, '#ffffff', 0, 0.95, 0.62);
+    box(pfpFerda.root, 0.4, 0.3, 0.06, '#e5484d', 0, 0.78, 0.76, 0, 0, Math.PI / 4);
+  }
+}
+
 export const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
 camera.position.set(1.2, 2.6, 10.5);
 camera.lookAt(0, 1.75, 0);
 
 export function render(t) {
+  if (PFP) {
+    pfpFerda.hlava.rotation.z = 0.1;
+    document.querySelectorAll('.hud, #caption').forEach(e => { e.style.display = 'none'; });
+    camera.fov = 30; camera.updateProjectionMatrix();
+    camera.position.set(1.0, 2.0, 6.4); camera.lookAt(0, 1.38, 0.5);
+    renderer.render(scene, camera);
+    return;
+  }
   nastavMrknuti(honza.vicka, mrknuti(t));
   honza.pusa.scale.y = 1 + Math.max(0, Math.sin(t * 12)) * (params.get('mluvi') ? 2.2 : 0);
   if (ferda) ferda.ocas.rotation.y = Math.sin(t * 16) * 0.7;
