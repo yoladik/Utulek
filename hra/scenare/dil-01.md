@@ -1,6 +1,6 @@
 # Díl 1 – „Útulek za korunu“ (cca 60 s)
 
-Hlasování: **A = opravit střechu** · **B = nové kotce**
+Hlasování: **A = opravit střechu** · **B = nové klece**
 V závorce je, jak to říct. Pauza = „…“. Čísla se nečtou.
 
 ## HONZA
@@ -8,7 +8,7 @@ V závorce je, jak to říct. Pauza = „…“. Čísla se nečtou.
 Čau, já jsem Honza. A tohle… je můj útulek. Koupil jsem ho za jednu korunu.
 
 02 *(rozpačitě, rozhlíží se)*
-Jo, má to háček. Střecha teče, kotce se rozpadaj a jedinej obyvatel je tady Ferda.
+Jo, má to háček. Střecha teče, klece se rozpadaj a jedinej obyvatel je tady Ferda.
 
 *(Ferda štěkne – zvuk dodám já)*
 
@@ -24,7 +24,7 @@ Mladej muži! Za korunu jsem vám to prodal, ale jestli to do měsíce neopraví
 A tady přicházíte vy. Každej lajk je deset korun do kasy. Komentář padesát, sdílení stovka a sledování dvě stě.
 
 06 *(jasně, ať je to slyšet)*
-V komentářích hlasujte. Áčko: opravíme střechu. Béčko: postavíme nový kotce. Napište jenom A, nebo B.
+V komentářích hlasujte. Áčko: opravíme střechu. Béčko: postavíme nový klece. Napište jenom A, nebo B.
 
 07 *(tajemně, pak s úsměvem)*
 A na YouTube napište, jaký zvíře byste tady chtěli bejt. Možná se příště nastěhujete právě vy!
