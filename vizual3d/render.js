@@ -19,15 +19,52 @@ function serve() {
   });
 }
 
+// Celý díl podle střihového plánu: každý záběr ve vlastní stránce, snímky do jednoho ffmpeg + zvuková stopa
+async function renderPlan(planName, out) {
+  const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'plan', planName + '.json')));
+  const fps = plan.fps, n = Math.round(plan.delka * fps);
+  const stopa = path.join(ROOT, '..', plan.stopa);
+  const srv = await serve();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-i', stopa,
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const t0 = Date.now(); let k = 0;
+  const od = +(process.env.OD || 0), doo = +(process.env.DO || 1e9);   // volitelně jen výřez (sekundy)
+  for (let z = 0; z < plan.zabery.length; z++) {
+    const zab = plan.zabery[z];
+    const k1 = Math.round(Math.min(zab.do, doo) * fps);
+    if (k >= k1) continue;
+    k = Math.max(k, Math.round(Math.max(zab.od, od) * fps));
+    if (k >= k1) continue;
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
+    page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
+    await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?plan=${planName}&zaber=${z}`);
+    await page.waitForFunction(() => window.__hotovo === true, null, { timeout: 20000 });
+    const frame = await page.$('#frame');
+    for (; k < k1 && k < n; k++) {
+      await page.evaluate(t => window.__render(t), k / fps);
+      ff.stdin.write(await frame.screenshot({ type: 'jpeg', quality: 92 }));
+    }
+    console.log(`záběr ${z + 1}/${plan.zabery.length} (${zab.scena}/${zab.akce}) hotov, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    await page.close();
+  }
+  ff.stdin.end();
+  await new Promise(r => ff.on('close', r));
+  await browser.close(); srv.close();
+  console.log(`hotovo: ${out}`);
+}
+
 (async () => {
   const [mode, out, arg3, query = ''] = process.argv.slice(2);
+  if (mode === 'plan') return renderPlan(out, arg3);   // node render.js plan dil-01-yt out.mp4
   const srv = await serve();
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
   await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?${query}`);
-  await page.waitForFunction(() => window.__ready === true, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__hotovo === true, null, { timeout: 20000 });
   const frame = await page.$('#frame');
 
   if (mode === 'still') {

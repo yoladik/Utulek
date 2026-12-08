@@ -2,6 +2,7 @@
 import { THREE, STYL, OBLE, NALADA, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu,
   mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, postavStarostu } from './kit.js';
 import { titulky, pruzina } from './hud.js';
+import { PLAN, ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -206,7 +207,8 @@ camera.lookAt(look);
 // animace (t v sekundách) – deterministická kvůli renderu po snímcích
 // --- GAG: starosta (?demo=starosta) – přijde, zamračí se, „TO NEPROJDE!“
 const STAROSTA = params.get('demo') === 'starosta';
-const S_ = STAROSTA ? postavStarostu(scene, -9, 0, 3.4, 0.9) : null;
+const AKCE = ZABER ? ZABER.akce : null;
+const S_ = STAROSTA || AKCE === 'starosta' ? postavStarostu(scene, -9, 0, 3.4, 0.9) : null;
 const TIT_STAROSTA = [
   [0, 'KONEČNĚ TO <span class="hl">OPRAVÍME!</span>'],
   [2.3, 'STAROSTA: <span class="hl">TO NEPROJDE!</span>'],
@@ -238,8 +240,81 @@ function starostaPose(t) {
   camera.lookAt(look.x - 0.9 * k, look.y, look.z);
 }
 
+// ---------------------------------------------------------------- akce podle střihového plánu
+const HONZA_RY = -0.25;
+function honzaKlid(t) {                            // ruce dole, jen dýchá; když mluví, lehce gestikuluje
+  const m = mluvi(t) === 'honza';
+  nastavPusu(H_.pusa, m ? otevreniPusy(t) : 0);
+  H_.rukaP.rotation.set(m ? -0.25 * Math.abs(Math.sin(t * 2.6)) : 0, 0, -2.95);
+  H_.rukaL.rotation.set(m ? -0.2 * Math.abs(Math.sin(t * 2.1 + 1)) : 0, 0, -0.08);
+  H_.hlava.rotation.set(0, 0, m ? Math.sin(t * 2.4) * 0.05 : 0);
+  H_.root.scale.y = 1 + Math.sin(t * 2.2) * 0.008;
+  H_.root.position.y = 0;
+}
+function planPose(t) {
+  const u = lok(t), D = delkaZaberu();
+  honzaKlid(t);
+  F_.ocas.rotation.y = Math.sin(t * 16) * 0.7;
+  F_.hlava.rotation.set(0, 0, Math.sin(t * 2.2) * 0.1);
+  if (AKCE === 'intro') {
+    if (u < 1.8) H_.rukaP.rotation.set(0, 0, -0.45 + Math.sin(t * 9) * 0.3);           // mávání
+    else H_.rukaP.rotation.z = -0.45 - 2.5 * ease((u - 1.8) / 0.4);
+    const e = 1 - Math.pow(1 - Math.min(1, u / 4.5), 3);
+    camera.position.set(4.5 - 2.5 * e, 8.5 - 2.5 * e, 25 - 6 * e);
+    camera.lookAt(look);
+  } else if (AKCE === 'ferda') {
+    // štěk: Ferda zvedne hlavu a poskočí
+    const stek = u > 0.1 && u < 0.7 ? Math.max(0, Math.sin((u - 0.1) * Math.PI / 0.3)) : 0;
+    F_.hlava.rotation.x = -0.35 * stek;
+    F_.root.position.y = 0.12 * stek;
+    // „nejrychlejší pes v okrese“: Ferda udělá rychlé kolečko
+    const tz = casSlova('nejrychlejší');
+    const z = tz !== null && t > tz ? Math.min(1, (t - tz) / 0.3) : 0;
+    const a = tz !== null && t > tz ? (t - tz) * 9 : 0;
+    F_.root.position.x = -1.1 + z * (Math.cos(a) - 1) * 1.1;
+    F_.root.position.z = 4.1 + z * Math.sin(a) * 0.8;
+    F_.root.rotation.y = z ? 0.45 + a + Math.PI / 2 * z : 0.45;
+    F_.root.rotation.z = z ? -0.2 : 0;
+    H_.hlava.rotation.y = -0.5;
+    camera.position.set(2.2 - 0.3 * ease(u / D), 4.0, 16 - 1.2 * ease(u / D));
+    camera.lookAt(-0.2, 1.3, 3.4);
+  } else if (AKCE === 'starosta') {
+    const p = Math.min(1, u / 1.3), e = 1 - Math.pow(1 - p, 2);
+    S_.root.position.x = -9 + 6.6 * e;
+    S_.root.position.y = p < 1 ? Math.abs(Math.sin(t * 11)) * 0.12 : 0;
+    S_.root.rotation.z = p < 1 ? Math.sin(t * 11) * 0.06 : 0;
+    const ms = mluvi(t) === 'starosta';
+    nastavPusu(S_.pusa, ms ? otevreniPusy(t) : 0);
+    S_.hlava.rotation.y = ms ? Math.sin(t * 7) * 0.3 : 0;
+    S_.rukaL.rotation.z = ms ? -0.9 - Math.abs(Math.sin(t * 8)) * 0.5 : 0;
+    S_.rukaP.rotation.x = -0.9 - (ms ? 0.5 * pruzina(Math.min(1, u / 0.8)) : 0);
+    nastavMrknuti(S_.vicka, 0.35 + 0.65 * mrknuti(t, 1.3));
+    const otoc = pruzina(Math.min(1, Math.max(0, (u - 0.4) / 0.6)));
+    H_.hlava.rotation.y = -0.9 * otoc;
+    F_.hlava.rotation.y = -0.7 * otoc;
+    if (u > D - 1.2) nastavPusu(H_.pusa, 0.35);                                        // Honza polkne
+    F_.root.position.y = ms && Math.sin(t * 3) > 0.6 ? Math.max(0, Math.sin(t * 16)) * 0.1 : 0;   // Ferda vrčí a poskakuje
+    const k = ease(u / D);
+    camera.position.set(0.6 - 0.4 * k, 5.6 - 0.4 * k, 17.5 - 1.5 * k);
+    camera.lookAt(-1.0, 1.4, 0.2);
+  } else if (AKCE === 'odchod') {
+    H_.hlava.rotation.y = u < 1.9 ? -0.5 : 0;                                         // „Tak jo, Ferdo…“
+    const ot = ease((u - 1.9) / 0.5), jde = Math.max(0, u - 2.3);
+    H_.root.rotation.y = HONZA_RY + (Math.PI + 0.25) * ot;
+    F_.root.rotation.y = 0.45 + (Math.PI - 0.45) * ease((u - 2.1) / 0.5);
+    H_.root.position.z = 3.0 - jde * 1.1; H_.root.position.x = 0.9 - jde * 0.35;
+    F_.root.position.z = 4.1 - Math.max(0, u - 2.5) * 1.25; F_.root.position.x = -1.1 + Math.max(0, u - 2.5) * 0.2;
+    if (jde > 0) { H_.root.position.y = Math.abs(Math.sin(t * 7)) * 0.08; H_.root.rotation.z = Math.sin(t * 7) * 0.04; }
+    if (u > 2.5) F_.root.position.y = Math.abs(Math.sin(t * 12)) * 0.08;
+    const k = ease(u / D);
+    camera.position.set(2.2 + 1.0 * k, 6.2 + 1.2 * k, 19 + 3 * k);
+    camera.lookAt(-0.3, 1.2, -0.8);
+  }
+}
+
 export function pose(t) {
   nastavMrknuti(H_.vicka, mrknuti(t));
+  if (AKCE) return planPose(t);
   if (STAROSTA) { ferdaOcas.rotation.y = Math.sin(t * 16) * 0.7; return starostaPose(t); }
   nastavPusu(H_.pusa, params.get('mluvi') ? otevreniPusy(t) : 0);
   honzaRukaP.rotation.z = -0.45 + Math.sin(t * 9) * 0.3;

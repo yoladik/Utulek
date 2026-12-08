@@ -40,7 +40,13 @@
 <script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
 <script type="module">
   const q = new URLSearchParams(location.search);
-  document.getElementById('caption').innerHTML = q.get('caption') || 'TOHLE JE <span class="hl">HONZA</span>';
+  // střihový plán dílu: ?plan=dil-01-yt&zaber=N
+  if (q.get('plan')) {
+    window.__plan = await (await fetch(`plan/${q.get('plan')}.json`)).json();
+    window.__hlas = window.__plan.hlas;
+    document.querySelector('#dil').lastChild.textContent = 'DÍL ' + window.__plan.dil;
+  }
+  document.getElementById('caption').innerHTML = window.__plan ? '' : (q.get('caption') || 'TOHLE JE <span class="hl">HONZA</span>');
   if (q.get('panel')) {
     const data = JSON.parse(q.get('panel'));
     document.getElementById('panel').style.display = 'block';
@@ -50,7 +56,14 @@
     }).join('');
   }
   await document.fonts.load('40px Anton');
-  await import({ vnitrek: './vnitrek.js', atelier: './atelier.js' }[q.get('scena')] || './scene.js');
+  const scena = window.__plan ? window.__plan.zabery[+(q.get('zaber') || 0)].scena : q.get('scena');
+  await import({ vnitrek: './vnitrek.js', atelier: './atelier.js' }[scena] || './scene.js');
+  if (window.__plan) {
+    const { hud } = await import('./hudplan.js');
+    const r = window.__render;
+    window.__render = t => { r(t); hud(t); };
+  }
+  window.__hotovo = true;
 </script>
 </body>
 </html>

@@ -3,6 +3,7 @@ import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textT
   postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, jmenovka,
   params, mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, konfety } from './kit.js';
 import { titulky, Penize, Banner, pruzina } from './hud.js';
+import { ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -90,7 +91,7 @@ const bobik = postavPsa(scene, -3.5, 0.14, -3.9, 0.25, { telo: '#f2ede4', tmava:
 const micka = postavKocku(scene, -1.2, 0.18, -4.0, 0.2);
 const kuky = postavKralika(scene, 3.6, 0.14, -3.85, -0.3);
 // volný kotec: papírek „TADY MŮŽEŠ BYDLET TY“
-const papirek = jmenovka(scene, 'TADY MŮŽEŠ BYDLET TY!', 1.3, 0.75, -3.15, { w: 1.7, h: 0.42, size: 46, bg: '#ffffff', fg: '#2a6f5b', rz: -0.06 });
+const papirek = jmenovka(scene, 'TADY MŮŽEŠ BYDLET TY!', 1.3, 0.62, -2.98, { w: 1.7, h: 0.42, size: 46, bg: '#ffffff', fg: '#2a6f5b', rz: -0.06 });
 
 // morče @pepa_23 v malé kleci na stolku vpravo
 {
@@ -179,9 +180,49 @@ const TITULKY = [
 export const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
 const look = new THREE.Vector3(0, 1.6, -1.2);
 
+const AKCE = ZABER ? ZABER.akce : null;
+function planPose(t) {
+  const u = lok(t), D = delkaZaberu();
+  const m = mluvi(t) === 'honza';
+  nastavPusu(H_.pusa, m ? otevreniPusy(t) : 0);
+  H_.rukaP.rotation.set(m ? -0.25 * Math.abs(Math.sin(t * 2.6)) : 0, 0, -2.95);
+  H_.rukaL.rotation.set(m ? -0.2 * Math.abs(Math.sin(t * 2.1 + 1)) : 0, 0, -0.08);
+  H_.hlava.rotation.set(0, 0, m ? Math.sin(t * 2.4) * 0.05 : 0);
+  H_.root.position.y = 0; H_.root.scale.y = 1 + Math.sin(t * 2.2) * 0.008;
+  if (AKCE === 'rozpad') {
+    // „Jo, má to háček“ – pokrčí rameny (obě ruce do stran)
+    const th = casSlova('háček');
+    const kr = th !== null ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - th + 0.3) / 1.2)) * Math.PI)) : 0;
+    H_.rukaP.rotation.z = -2.95 + 0.9 * kr; H_.rukaL.rotation.z = -0.08 - 0.9 * kr;
+    H_.hlava.rotation.z += 0.15 * kr;
+    const e = 1 - Math.pow(1 - Math.min(1, u / 5.5), 2);
+    camera.position.set(-2.2 + 4.8 * e, 10.8 - 0.6 * e, 15.5 - 1.2 * e);
+    look.set(-1.3 + 3.3 * e, 0.2, -1.6);
+    camera.lookAt(look);
+  } else if (AKCE === 'cenik') {
+    // Áčko – zvedne levou ruku, Béčko – pravou
+    const ta = casSlova('áčko'), tb = casSlova('béčko');
+    const ra = ta !== null && t > ta && t < ta + 1.6 ? ease((t - ta) / 0.3) : 0;
+    const rb = tb !== null && t > tb && t < tb + 1.6 ? ease((t - tb) / 0.3) : 0;
+    H_.rukaL.rotation.z = -0.08 - 2.75 * ra;
+    H_.rukaP.rotation.z = -2.95 + 2.6 * rb;
+    const k = ease(u / D);
+    camera.position.set(0.9, 4.6 - 0.2 * k, 13.0 - 1.2 * k);
+    camera.lookAt(0.6, 3.4, 1.2);
+  } else if (AKCE === 'volny') {
+    const k = ease(u / 1.6);
+    H_.rukaP.rotation.set(-0.35 * k, 0, -2.95 + 2.2 * k);
+    H_.hlava.rotation.y = 0.55 * k; H_.hlava.rotation.x = -0.12 * k;
+    const z = ease(u / D);
+    camera.position.set(3.4 - 0.4 * z, 5.6 - 0.8 * z, 12.0 - 2.2 * z);
+    camera.lookAt(1.1, 1.3, -2.4);
+  }
+}
+
 export function pose(t) {
   nastavMrknuti(H_.vicka, mrknuti(t));
-  if (DEMO) demoPose(t);
+  if (AKCE) planPose(t);
+  else if (DEMO) demoPose(t);
   else {
     H_.rukaP.rotation.z = -0.45 + Math.sin(t * 9) * 0.3;
     H_.hlava.rotation.z = Math.sin(t * 3) * 0.05;
@@ -204,6 +245,7 @@ export function pose(t) {
   const blik = (Math.sin(t * 23) > 0.93 || Math.sin(t * 7.3) > 0.97) ? 0.25 : 1;
   zarovka.intensity = 14 * blik;
   banka.material.emissiveIntensity = 2 * blik;
+  if (AKCE) return;
   // kamera
   const e = 1 - Math.pow(1 - Math.min(1, t / 5), 2);
   camera.position.set(-2.2 + 4.8 * e, 10.8 - 0.6 * e, 15.5 - 1.2 * e);
