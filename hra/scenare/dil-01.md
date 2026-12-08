@@ -26,8 +26,11 @@ A tady přicházíte vy. Každej lajk je deset korun do kasy. Komentář padesá
 06 *(jasně, ať je to slyšet)*
 V komentářích hlasujte. Áčko: opravíme střechu. Béčko: postavíme nový klece. Napište jenom A, nebo B.
 
-07 *(tajemně, pak s úsměvem)*
-A na YouTube napište, jaký zvíře byste tady chtěli bejt. Možná se příště nastěhujete právě vy!
+07-YT *(tajemně, pak s úsměvem)* – jen YouTube verze
+A do komentářů napište, jaký zvíře byste tady chtěli bejt. Možná se příště nastěhujete právě vy!
+
+07-TT *(tajemně, pak s úsměvem)* – TikTok / Instagram / Facebook verze
+A jestli tu chcete bydlet jako zvíře… mrkněte do profilu, jak na to!
 
 08 *(klidně, k Ferdovi, s výdechem)*
 Tak jo, Ferdo… jdeme na to.
@@ -37,3 +40,8 @@ Co se děje na obraze:
 01 venku před útulkem · 02 děravá střecha, rozbité kotce · 03 Ferda vrtí ocasem ·
 04 přicupitá starosta s deskami · 05 naskakuje ceník a kasa · 06 karty A/B ·
 07 volný kotec „TADY MŮŽEŠ BYDLET TY!“ · 08 Honza a Ferda jdou k útulku
+
+## Dvě verze
+- **YouTube:** replika 07-YT.
+- **TikTok / Instagram / Facebook:** replika 07-TT – nahlas nezaznít slovo „YouTube“ (menší dosah).
+  Do bia: odkaz na YouTube + „zvířata se losují z YT komentářů 🐾“. Do připnutého komentáře totéž.
