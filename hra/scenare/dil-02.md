@@ -17,7 +17,7 @@ Nová volba: **A = nové klece** (Klece 2/10 za 32 000 Kč, +4 místa) · **B = 
 06 *(představuje, rychle)* Kočičky od Lenky a od Kammi, králík od Klaudie, pejsek od Martina… a pes Patrik ze Slovenska!
 07 *(překvapeně)* A dokonce fenek! Valene, vítej!
 08 *(spokojeně)* Za zbytek peněz jsem koupil granule a nový pelíšky.
-09 *(s úsměvem, bezradně)* Tygr, opice, papoušek, orel a kapybara… na ty zatím nemáme. Pavilon šelem stojí dvanáct milionů.
+09 *(s úsměvem, bezradně)* Tygr, opice, papoušek, orel a kapybara… na ty zatím nemáme… to by stálo o dost víc peněz.
 *(Ferda přinese kladivo starostovi a položí mu ho k nohám)*
 
 ## STAROSTA
@@ -32,5 +32,5 @@ Nová volba: **A = nové klece** (Klece 2/10 za 32 000 Kč, +4 místa) · **B = 
 ---
 Obraz: 01 kasa naskakuje (mince) · 02–04 Honza na střeše, záplaty na dírách, Ferda s kladivem v tlamě, uvnitř už nekape (kýbl suchý) ·
 05–07 nováčci v klecích, jmenovky s @jmény naskakují (montáž), Patrik a fenek vlastní mini scénka ·
-08 pelíšky, misky s granulemi · 09 bubliny s tygrem/opicí/… a cenovka 12 000 000 Kč · Ferda přinese kladivo starostovi ·
+08 pelíšky, misky s granulemi · 09 bubliny s tygrem/opicí/… a cenovka „???“ · Ferda přinese kladivo starostovi ·
 10 starosta s deskami a kladivem u nohou · 11 karty A/B, plné klece („PLNO“) · 13 Ferda zavrtí ocasem s kladivem.
