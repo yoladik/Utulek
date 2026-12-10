@@ -51,6 +51,45 @@
   "nakupy": [],
   "pohromy": [],
   "adopce": [],
-  "nova_zvirata": "auto",
-  "zlata_kost": false
+  "nova_zvirata": [
+    {
+      "jmeno": "@lenkaslezakova3136",
+      "autor": "@lenkaslezakova3136",
+      "druh": "kocka",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@studio_kammi4573",
+      "autor": "@studio_kammi4573",
+      "druh": "kocka",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@KlaudiaBestSMP",
+      "autor": "@KlaudiaBestSMP",
+      "druh": "kralik",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Martin-n6x4p",
+      "autor": "@Martin-n6x4p",
+      "druh": "pes",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@LOSThamster11",
+      "autor": "@LOSThamster11",
+      "druh": "pes",
+      "platforma": "youtube",
+      "prezdivka": "Patrik"
+    },
+    {
+      "jmeno": "@ValenCzech",
+      "autor": "@ValenCzech",
+      "druh": "liska",
+      "platforma": "youtube"
+    }
+  ],
+  "zlata_kost": false,
+  "_vyber_zvirat": "Ručně podle uživatele: pes Patrik místo štěňat (@ElenaSamkova-r3g)."
 }

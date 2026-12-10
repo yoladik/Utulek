@@ -1,0 +1,118 @@
+{
+  "dil": 1,
+  "kasa_pred": 0,
+  "prijem": 31880.0,
+  "prijem_po_platformach": {
+    "youtube": 11420.0,
+    "instagram": 20100.0,
+    "tiktok": 360.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 2500.0,
+  "pohromy": 0,
+  "kasa_po": 0.0,
+  "hlasovani": {
+    "po_platformach": {
+      "instagram": {
+        "A": 21,
+        "B": 2
+      },
+      "youtube": {
+        "A": 18,
+        "B": 0
+      }
+    },
+    "vazene": {
+      "A": 39,
+      "B": 2
+    },
+    "procenta": {
+      "A": 95,
+      "B": 5
+    },
+    "vitez": "A",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "budova",
+        "popis": "opravit střechu"
+      },
+      "B": {
+        "id": "kotce",
+        "popis": "nové klece"
+      }
+    },
+    "volba_id": "budova"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo A (opravit střechu) – většinou, 95 % : 5 %",
+    "+ Do stavby: Budova 2/10 za 40 000 Kč",
+    "✓ Nastěhoval se @lenkaslezakova3136 (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @studio_kammi4573 (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @KlaudiaBestSMP (králík), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @Martin-n6x4p (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @LOSThamster11 (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @ValenCzech (liška), vstupní prohlídka 1 500 Kč",
+    "… Budova 2/10: zaplaceno 21 080 Kč z 40 000 Kč (chybí 18 920 Kč)"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "@lenkaslezakova3136",
+      "autor": "@lenkaslezakova3136",
+      "druh": "kocka",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@studio_kammi4573",
+      "autor": "@studio_kammi4573",
+      "druh": "kocka",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@KlaudiaBestSMP",
+      "autor": "@KlaudiaBestSMP",
+      "druh": "kralik",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Martin-n6x4p",
+      "autor": "@Martin-n6x4p",
+      "druh": "pes",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@LOSThamster11",
+      "autor": "@LOSThamster11",
+      "druh": "pes",
+      "platforma": "youtube",
+      "prezdivka": "Patrik"
+    },
+    {
+      "jmeno": "@ValenCzech",
+      "autor": "@ValenCzech",
+      "druh": "liska",
+      "platforma": "youtube"
+    }
+  ],
+  "nesplnena_prani": [],
+  "ukazatele": {
+    "Klece": 1,
+    "Výběh": 1,
+    "Veterina": 0,
+    "Budova": 1,
+    "Obyvatelé": 9
+  },
+  "pocet_zvirat": 7,
+  "rozestaveno": [
+    {
+      "id": "budova",
+      "typ": "stavba",
+      "uroven": 2,
+      "nazev": "Budova 2/10",
+      "cena": 40000,
+      "zaplaceno": 21080.0
+    }
+  ]
+}
