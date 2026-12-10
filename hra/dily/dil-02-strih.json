@@ -87,6 +87,14 @@
       "do": 70.25,
       "kdo": "starosta",
       "text": "Mladej muži! Šest zvířat… a tenhle pes mi furt nosí kladivo! Vy tu chcete mít zoo?!"
+    },
+    "cenik": {
+      "od": 20.0,
+      "do": 26.65,
+      "kdo": "honza",
+      "nahravka": "hra/audio/dil-01/raw.mp3",
+      "prepis": "hra/audio/dil-01/prepis.json",
+      "text": "Každej lajk je deset korun do kasy. Komentář padesát, sdílení stovka a sledování dvě stě."
     }
   },
   "verze": {
@@ -101,17 +109,21 @@
       "08",
       "09",
       {
-        "pauza": 1.2
+        "pauza": 0.45
       },
       "10",
       {
-        "pauza": 0.4
+        "pauza": 0.25
+      },
+      "cenik",
+      {
+        "pauza": 0.15
       },
       "11",
       "12yt",
       "13",
       {
-        "pauza": 3.2,
+        "pauza": 2.6,
         "konec": true
       }
     ],
@@ -126,17 +138,21 @@
       "08",
       "09",
       {
-        "pauza": 1.2
+        "pauza": 0.45
       },
       "10",
       {
-        "pauza": 0.4
+        "pauza": 0.25
+      },
+      "cenik",
+      {
+        "pauza": 0.15
       },
       "11",
       "12tt",
       "13",
       {
-        "pauza": 3.2,
+        "pauza": 2.6,
         "konec": true
       }
     ]
@@ -198,6 +214,11 @@
       "scena": "venku",
       "akce": "starosta",
       "zacit_driv": 1.2
+    },
+    {
+      "od_repliky": "cenik",
+      "scena": "vnitrek",
+      "akce": "cenik"
     },
     {
       "od_repliky": "11",
@@ -405,6 +426,40 @@
       "slovo": "granule",
       "castka": 2000,
       "popis": "granule a pelíšky"
+    },
+    {
+      "typ": "cenik",
+      "replika": "cenik",
+      "polozky": [
+        {
+          "slovo": "lajk",
+          "ikona": "❤️",
+          "text": "LAJK",
+          "castka": 10,
+          "barva": "#e5484d"
+        },
+        {
+          "slovo": "komentář",
+          "ikona": "💬",
+          "text": "KOMENTÁŘ",
+          "castka": 50,
+          "barva": "#3f8fe6"
+        },
+        {
+          "slovo": "sdílení",
+          "ikona": "🔁",
+          "text": "SDÍLENÍ",
+          "castka": 100,
+          "barva": "#46c25a"
+        },
+        {
+          "slovo": "sledování",
+          "ikona": "➕",
+          "text": "SLEDOVÁNÍ",
+          "castka": 200,
+          "barva": "#8a4fe0"
+        }
+      ]
     }
   ],
   "volba": {

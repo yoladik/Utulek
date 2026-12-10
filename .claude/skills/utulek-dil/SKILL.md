@@ -81,6 +81,12 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
     TT/IG = stejný text bez slova YouTube („odkaz v profilu“), na TT `#fyp` místo `#reels`. Po zveřejnění připnout
     komentář „Hlasujte A nebo B 👇“. Ulož `zverejneno` (video ID, čas) do `dil-XX-strih.json`.
 
+## Ceník v každém dílu
+Uživatel chce v **každém dílu** připomenout ceník (lajk 10 · komentář 50 · sdílení 100 · sledování 200). Používá se
+**hlas z dílu 1** (replika `cenik`: `"nahravka": "hra/audio/dil-01/raw.mp3", "prepis": "hra/audio/dil-01/prepis.json", "od": 20.0, "do": 26.65`)
++ HUD `cenik` (karty), záběr `vnitrek/cenik`, zařadit **těsně před hlasování**. Vzor: `hra/dily/dil-02-strih.json`.
+Kasa ve videu se odečítá **průběžně** (HUD `odecet` u slova, se štítkem „−X Kč popis“), ne najednou.
+
 ## Střihový plán (dil-XX-strih.json) – co umí
 - `repliky`: id → {od, do (v raw nahrávce), kdo: honza|starosta, text (přesně jak má být v titulcích)}.
 - `verze`: yt/tt = pořadí replik a pauz (`{"pauza": 1.3, "zvuk": "stek"}`, `{"pauza": 3.2, "konec": true}`).

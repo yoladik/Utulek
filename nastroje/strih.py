@@ -111,6 +111,13 @@ def zpracuj(cfg_cesta, verze):
     raw = os.path.join(KOREN, cfg["nahravka"])
     prepis = json.load(open(os.path.join(KOREN, cfg["prepis"])))
     w_slova = [w for s in prepis for w in s["words"]]
+    _cizi = {}                                   # replika může být z jiné nahrávky (např. ceník z dílu 1)
+    def zdroj(r):
+        if not r.get("nahravka"): return raw, w_slova
+        if r["nahravka"] not in _cizi:
+            pr = json.load(open(os.path.join(KOREN, r["prepis"])))
+            _cizi[r["nahravka"]] = (os.path.join(KOREN, r["nahravka"]), [w for s in pr for w in s["words"]])
+        return _cizi[r["nahravka"]]
     rep = cfg["repliky"]
 
     # 1) časová osa: repliky a pauzy za sebou
@@ -118,7 +125,7 @@ def zpracuj(cfg_cesta, verze):
     for prvek in cfg["verze"][verze]:
         if isinstance(prvek, str):
             r = rep[prvek]
-            zvuk = fade(nacti_wav(raw, r["od"], r["do"]))
+            zvuk = fade(nacti_wav(zdroj(r)[0], r["od"], r["do"]))
             osa.append({"typ": "replika", "id": prvek, "kdo": r["kdo"], "od": t, "do": t + len(zvuk) / SR, "raw_od": r["od"]})
             kusy.append(zvuk); t += len(zvuk) / SR
         else:
@@ -132,7 +139,7 @@ def zpracuj(cfg_cesta, verze):
     for o in osa:
         if o["typ"] != "replika": continue
         r = rep[o["id"]]
-        ws = [w for w in w_slova if r["od"] - 0.05 <= (w["s"] + w["e"]) / 2 <= r["do"] + 0.05]
+        ws = [w for w in zdroj(r)[1] if r["od"] - 0.05 <= (w["s"] + w["e"]) / 2 <= r["do"] + 0.05]
         sk = r["text"].replace("…", "… ").split()
         casy = zarovnej(sk, ws, r["od"], r["do"])
         for i, slovo in enumerate(sk):
