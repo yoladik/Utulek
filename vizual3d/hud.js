@@ -98,7 +98,8 @@ export class Penize {
       }
     }
     const hotovo = t >= this.konec;
-    kasaCislo.textContent = kc(this.od + (hotovo ? this.celkem : pripsano));
+    this.posledni = this.od + (hotovo ? this.celkem : pripsano);      // aktuální stav (odečty řeší hudplan)
+    kasaCislo.textContent = kc(this.posledni);
     const odDopadu = t - posledniDopad;
     const puls = odDopadu >= 0 && odDopadu < 0.25 ? 0.12 * (1 - odDopadu / 0.25) : 0;
     kasaPill.style.transform = `scale(${(1 + puls).toFixed(3)})`;

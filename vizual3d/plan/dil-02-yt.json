@@ -3459,13 +3459,6 @@
    "do": 20.24
   },
   {
-   "typ": "odecet",
-   "replika": "08",
-   "slovo": "granule",
-   "na": 1080,
-   "t": 30.72
-  },
-  {
    "typ": "prani",
    "replika": "09",
    "polozky": [
@@ -3534,6 +3527,78 @@
    "b": "NOVÁ<br>PODLAHA",
    "od": 67.93,
    "do": 71.13
+  },
+  {
+   "typ": "odecet",
+   "replika": "01",
+   "od": 4.3,
+   "castka": 2500,
+   "popis": "krmení a provoz",
+   "t": 4.3
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "dali",
+   "castka": 18000,
+   "popis": "oprava střechy",
+   "t": 13.12
+  },
+  {
+   "typ": "odecet",
+   "replika": "06",
+   "slovo": "lenky",
+   "castka": 1500,
+   "popis": "veterina – kočka",
+   "t": 20.4
+  },
+  {
+   "typ": "odecet",
+   "replika": "06",
+   "slovo": "kammi",
+   "castka": 1500,
+   "popis": "veterina – kočka",
+   "t": 21.1
+  },
+  {
+   "typ": "odecet",
+   "replika": "06",
+   "slovo": "klaudie",
+   "castka": 800,
+   "popis": "veterina – králík",
+   "t": 22.3
+  },
+  {
+   "typ": "odecet",
+   "replika": "06",
+   "slovo": "martina",
+   "castka": 1500,
+   "popis": "veterina – pes",
+   "t": 23.58
+  },
+  {
+   "typ": "odecet",
+   "replika": "06",
+   "slovo": "patrik",
+   "castka": 1500,
+   "popis": "veterina – pes",
+   "t": 24.86
+  },
+  {
+   "typ": "odecet",
+   "replika": "07",
+   "slovo": "fenek",
+   "castka": 1500,
+   "popis": "veterina – fenek",
+   "t": 26.88
+  },
+  {
+   "typ": "odecet",
+   "replika": "08",
+   "slovo": "granule",
+   "castka": 2000,
+   "popis": "granule a pelíšky",
+   "t": 30.72
   }
  ],
  "zvuky": [
@@ -3590,6 +3655,10 @@
    "typ": "cink"
   },
   {
+   "t": 4.3,
+   "typ": "cink"
+  },
+  {
    "t": 6.8,
    "typ": "pop"
   },
@@ -3602,8 +3671,36 @@
    "typ": "trpyt"
   },
   {
+   "t": 13.12,
+   "typ": "cink"
+  },
+  {
    "t": 18.64,
    "typ": "whoosh"
+  },
+  {
+   "t": 20.4,
+   "typ": "cink"
+  },
+  {
+   "t": 21.1,
+   "typ": "cink"
+  },
+  {
+   "t": 22.3,
+   "typ": "cink"
+  },
+  {
+   "t": 23.58,
+   "typ": "cink"
+  },
+  {
+   "t": 24.86,
+   "typ": "cink"
+  },
+  {
+   "t": 26.88,
+   "typ": "cink"
   },
   {
    "t": 30.72,

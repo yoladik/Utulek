@@ -45,6 +45,9 @@ css.textContent = `
              border-radius: 60px; font: 46px Anton, sans-serif; color: #1b1b1b; box-shadow: 0 10px 0 rgba(0,0,0,.25); white-space: nowrap; }
   .bublina i { font-style: normal; font-size: 80px; line-height: 1; }
   .bublina::after { content: ''; position: absolute; bottom: -26px; left: 60px; border: 18px solid transparent; border-top: 22px solid #1b1b1b; }
+  .vydaj { position: absolute; right: 50px; top: 175px; padding: 8px 24px; border-radius: 40px; background: #e5484d; color: #fff;
+           font: 50px Anton, sans-serif; text-align: right; box-shadow: 0 6px 0 rgba(0,0,0,.25); transform-origin: right top; }
+  .vydaj small { display: block; font: 26px Anton, sans-serif; opacity: .9; }
   .zatmeni { position: absolute; inset: 0; background: rgba(15, 18, 25, .55); }
   .konec-text { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font: 112px/1.05 Anton, sans-serif; color: #fff;
                 -webkit-text-stroke: 14px #1b1b1b; paint-order: stroke fill; }
@@ -81,6 +84,8 @@ function titulky(t) {
 
 // --- prvky podle plánu
 const prvky = [];
+let kasaPenize = null;
+const odecty = [];
 for (const h of PLAN ? PLAN.hud : []) {
   if (h.typ === 'banner') {
     const d = el('hacek', h.text);
@@ -143,15 +148,17 @@ for (const h of PLAN ? PLAN.hud : []) {
     });
   } else if (h.typ === 'penize') {
     const pen = new Penize({ start: h.start, od: h.zacatek || 0, zdroje: h.zdroje });
+    kasaPenize = pen;
     prvky.push(t => pen.render(t));
-  } else if (h.typ === 'odecet') {
-    const kasa = document.querySelector('.kasa-cislo');
+  } else if (h.typ === 'odecet') {                 // průběžné výdaje: kasa klesne + vyletí červený štítek „−X Kč popis“
+    const d = el('vydaj', `−${kc(h.castka)}<small>${h.popis || ''}</small>`);
+    const blizko = odecty.filter(o => Math.abs(o.t - h.t) < 1.6).length;      // štítky blízko sebe pod sebou
+    d.style.top = (175 + (blizko % 3) * 125) + 'px';
+    odecty.push({ t: h.t, castka: h.castka });
     prvky.push(t => {
-      if (t < h.t) return;
-      const q = clamp((t - h.t) / 0.9), od = parseInt(kasa.dataset.plna || kasa.textContent.replace(/\D/g, '')) || 0;
-      if (!kasa.dataset.plna) kasa.dataset.plna = od;
-      kasa.textContent = kc(od + (h.na - od) * q);
-      kasa.style.color = q < 1 ? '#ff8a80' : '';
+      const q = t - h.t;
+      d.style.opacity = q < 0 || q > 1.6 ? 0 : Math.min(1, (1.6 - q) / 0.4);
+      d.style.transform = `translateY(${(Math.max(0, q) * 60).toFixed(0)}px) scale(${pruzina(clamp(q / 0.3)).toFixed(3)})`;
     });
   } else if (h.typ === 'vyhra') {
     const d = el('vyhra', `<div class="pismeno">${h.pismeno}</div><div class="co">${h.text}</div>`);
@@ -216,4 +223,11 @@ export function hud(t) {
   const konec = PLAN && PLAN.hud.find(h => h.typ === 'konec');
   if (konec && t >= konec.od) caption.style.opacity = 0;
   for (const f of prvky) f(t);
+  if (kasaPenize && odecty.length) {                 // kasa = připsané mince − dosavadní výdaje (plynule)
+    const kasa = document.querySelector('.kasa-cislo');
+    const minus = odecty.reduce((a, o) => a + o.castka * clamp((t - o.t) / 0.6), 0);
+    kasa.textContent = kc(kasaPenize.posledni - minus);
+    const akt = odecty.some(o => t >= o.t && t < o.t + 0.6);
+    kasa.style.color = akt ? '#ff8a80' : '';
+  }
 }

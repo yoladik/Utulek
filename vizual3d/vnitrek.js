@@ -460,13 +460,13 @@ function planPose(t) {
       const k = ease((t - c.t + 0.4) / 0.6);
       camX = camX + (c.x - camX) * k; if (c.fenek) zblizka = k;
     }
-    H_.root.position.set(camX + 2.5, 0, -1.2); H_.root.rotation.y = -0.7;
-    H_.rukaP.rotation.set(0, 0, -0.5 + Math.sin(t * 8) * 0.25);                   // mává nováčkům
-    F_.root.position.set(camX - 1.7, 0, -0.6); F_.root.rotation.y = 0.7;
+    // Honza a Ferda stojí v klidu na místě u stolku vpravo – nejezdí s kamerou; při fenkovi jsou v záběru
+    H_.root.visible = false; F_.root.visible = false;                          // záběr patří jen nováčkům
     camera.position.set(camX + 0.6, 3.6 - 0.6 * zblizka, 8.2 - 2.2 * zblizka);
     camera.lookAt(camX, 1.3 - 0.2 * zblizka, -3.6);
   } else if (AKCE === 'granule') {                 // Honza nese pytel granulí, v klecích nové pelíšky
     H_.root.position.set(-1.2, 0, -0.6); H_.root.rotation.y = 0.2;
+    F_.root.position.set(-2.6, 0, -0.4); F_.root.rotation.y = 0.5;
     H_.rukaP.rotation.set(-0.7, 0, -2.95); H_.rukaL.rotation.set(-0.7, 0, -0.08);
     if (!obyvatele.pytel) {
       const tx = textTexture([{ text: 'GRANULE', size: 84, y: 96 }], { w: 400, h: 192, bg: '#d9b77a', fg: '#7a3d14' });
@@ -474,8 +474,8 @@ function planPose(t) {
       m.position.set(0, 0.95, 0.55); H_.root.add(m); obyvatele.pytel = m;
     }
     const k = ease(u / D);
-    camera.position.set(0.4 + 0.6 * k, 3.4, 7.6 - 0.8 * k);
-    camera.lookAt(-0.6, 1.4, -2.6);
+    camera.position.set(1.0 + 0.4 * k, 4.3, 9.6 - 0.8 * k);
+    camera.lookAt(-0.8, 1.3, -2.8);
   } else if (AKCE === 'volny') {
     const k = ease(u / 1.6);
     H_.rukaP.rotation.set(-0.35 * k, 0, -2.95 + 2.2 * k);

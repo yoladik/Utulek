@@ -212,7 +212,8 @@ def zpracuj(cfg_cesta, verze):
                 zvuky.append({"t": h["razitko"]["t"], "typ": "razitko"})
             h["do"] = round(o["do"] + 0.2, 3)
         elif h["typ"] == "odecet":                       # kasa se odečte (útrata)
-            o = rep_osa(h["replika"]); h["t"] = slovo_cas(h["replika"], h["slovo"]) or o["od"]
+            o = rep_osa(h["replika"])
+            h["t"] = round((slovo_cas(h["replika"], h["slovo"]) if h.get("slovo") else None) or o["od"] + h.get("od", 0), 3)
             zvuky.append({"t": h["t"], "typ": "cink"})
         elif h["typ"] == "napis":                        # banner spuštěný slovem
             o = rep_osa(h["replika"]); t = slovo_cas(h["replika"], h["slovo"]) or o["od"]

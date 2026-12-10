@@ -288,12 +288,6 @@
       "trvani": 1.6
     },
     {
-      "typ": "odecet",
-      "replika": "08",
-      "slovo": "granule",
-      "na": 1080
-    },
-    {
       "typ": "prani",
       "replika": "09",
       "polozky": [
@@ -348,6 +342,69 @@
       "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇",
       "a": "NOVÉ<br>KLECE",
       "b": "NOVÁ<br>PODLAHA"
+    },
+    {
+      "typ": "odecet",
+      "replika": "01",
+      "od": 4.3,
+      "castka": 2500,
+      "popis": "krmení a provoz"
+    },
+    {
+      "typ": "odecet",
+      "replika": "04",
+      "slovo": "dali",
+      "castka": 18000,
+      "popis": "oprava střechy"
+    },
+    {
+      "typ": "odecet",
+      "replika": "06",
+      "slovo": "lenky",
+      "castka": 1500,
+      "popis": "veterina – kočka"
+    },
+    {
+      "typ": "odecet",
+      "replika": "06",
+      "slovo": "kammi",
+      "castka": 1500,
+      "popis": "veterina – kočka"
+    },
+    {
+      "typ": "odecet",
+      "replika": "06",
+      "slovo": "klaudie",
+      "castka": 800,
+      "popis": "veterina – králík"
+    },
+    {
+      "typ": "odecet",
+      "replika": "06",
+      "slovo": "martina",
+      "castka": 1500,
+      "popis": "veterina – pes"
+    },
+    {
+      "typ": "odecet",
+      "replika": "06",
+      "slovo": "patrik",
+      "castka": 1500,
+      "popis": "veterina – pes"
+    },
+    {
+      "typ": "odecet",
+      "replika": "07",
+      "slovo": "fenek",
+      "castka": 1500,
+      "popis": "veterina – fenek"
+    },
+    {
+      "typ": "odecet",
+      "replika": "08",
+      "slovo": "granule",
+      "castka": 2000,
+      "popis": "granule a pelíšky"
     }
   ],
   "volba": {
