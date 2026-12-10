@@ -133,7 +133,10 @@
         "psem",
         "psik",
         "stene",
-        "stenatko"
+        "stenatko",
+        "stenata",
+        "stenat",
+        "stenatka"
       ]
     },
     "kocka": {
@@ -392,6 +395,66 @@
         "slonik",
         "slonika",
         "slonice"
+      ]
+    },
+    "tygr": {
+      "nazev": "tygr",
+      "ubytovani": "pavilon_selem",
+      "mista": 1,
+      "provoz": 20000,
+      "vstup": 150000,
+      "vybeh_min": 6,
+      "slova": [
+        "tygr",
+        "tygra",
+        "tyger",
+        "tygrik",
+        "tygrika",
+        "tygrice"
+      ]
+    },
+    "orel": {
+      "nazev": "orel",
+      "ubytovani": "voliera",
+      "mista": 1,
+      "provoz": 150,
+      "vstup": 1000,
+      "slova": [
+        "orel",
+        "orla",
+        "orlik",
+        "orlika",
+        "sokol",
+        "sokola",
+        "sova",
+        "sovu",
+        "sovicka"
+      ]
+    },
+    "liska": {
+      "nazev": "liška",
+      "ubytovani": "kotce",
+      "mista": 0.5,
+      "provoz": 350,
+      "vstup": 1500,
+      "slova": [
+        "liska",
+        "lisku",
+        "lisak",
+        "lisaka",
+        "fenek"
+      ]
+    },
+    "kapybara": {
+      "nazev": "kapybara",
+      "ubytovani": "staj",
+      "mista": 1,
+      "provoz": 600,
+      "vstup": 2500,
+      "slova": [
+        "kapybara",
+        "kapybaru",
+        "kapybaricka"
       ]
     }
   },

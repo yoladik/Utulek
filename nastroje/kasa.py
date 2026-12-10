@@ -215,7 +215,7 @@ def spocitej_komentare(pr, komentare):
                 if k["autor"]:
                     videni.add(k["autor"])
         z = najdi_zvire(pr, k["text"])
-        if z:
+        if z and not (k["autor"] and any(p["autor"] == k["autor"] for p in prani)):   # jedno přání na člověka (první)
             prani.append({"autor": k["autor"], "jmeno": k.get("jmeno") or k["autor"], "druh": z, "text": k["text"]})
     return hlasy, prani
 
