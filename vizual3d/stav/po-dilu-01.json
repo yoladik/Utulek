@@ -1,0 +1,69 @@
+{
+ "kasa": 1080.0,
+ "stavby": {
+  "kotce": 1,
+  "vybeh": 1,
+  "veterina": 0,
+  "budova": 2
+ },
+ "projekty": [],
+ "zvirata": [
+  {
+   "jmeno": "Ferda",
+   "druh": "pes",
+   "od_dilu": 0,
+   "poznamka": "14 let, slepý na jedno oko, nejrychlejší pes v okrese",
+   "neadoptovatelny": true,
+   "bydli": "bouda"
+  },
+  {
+   "jmeno": "@lenkaslezakova3136",
+   "druh": "kocka",
+   "od_dilu": 1,
+   "autor": "@lenkaslezakova3136"
+  },
+  {
+   "jmeno": "@studio_kammi4573",
+   "druh": "kocka",
+   "od_dilu": 1,
+   "autor": "@studio_kammi4573"
+  },
+  {
+   "jmeno": "@KlaudiaBestSMP",
+   "druh": "kralik",
+   "od_dilu": 1,
+   "autor": "@KlaudiaBestSMP"
+  },
+  {
+   "jmeno": "@Martin-n6x4p",
+   "druh": "pes",
+   "od_dilu": 1,
+   "autor": "@Martin-n6x4p"
+  },
+  {
+   "jmeno": "@LOSThamster11",
+   "druh": "pes",
+   "od_dilu": 1,
+   "autor": "@LOSThamster11",
+   "prezdivka": "Patrik"
+  },
+  {
+   "jmeno": "@ValenCzech",
+   "druh": "liska",
+   "od_dilu": 1,
+   "autor": "@ValenCzech"
+  }
+ ],
+ "fronta": [],
+ "odehrane_dily": [
+  1
+ ],
+ "historie": [
+  {
+   "dil": 1,
+   "kasa": 1080.0,
+   "prijem": 31880.0,
+   "vitez": "A"
+  }
+ ]
+}

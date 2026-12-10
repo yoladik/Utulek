@@ -401,6 +401,29 @@ export function postavMorce(parent, x, y, z, ry, b = {}) {
   return { root: m, hlava };
 }
 
+// Fenek (pouštní liška): pískový, obří uši, špičatý čumák, huňatý ocas s tmavou špičkou
+export function postavFenka(parent, x, y, z, ry, b = {}) {
+  const telo = b.telo || '#e8c48f', svetla = '#f7e7cc';
+  const f = group(parent, x, y, z, ry);
+  box(f, 0.42, 0.36, 0.7, telo, 0, 0.42, 0);
+  box(f, 0.3, 0.12, 0.5, svetla, 0, 0.27, 0.02);
+  for (const [fx, fz] of [[-0.13, 0.22], [0.13, 0.22], [-0.13, -0.22], [0.13, -0.22]]) box(f, 0.11, 0.3, 0.12, telo, fx, 0.15, fz);
+  const ocas = group(f, 0, 0.5, -0.36);
+  box(ocas, 0.2, 0.2, 0.5, telo, 0, 0.05, -0.2, -0.5, 0, 0);
+  box(ocas, 0.2, 0.2, 0.14, '#3a2a20', 0, 0.16, -0.43, -0.5, 0, 0);
+  const hlava = group(f, 0, 0.62, 0.36);
+  box(hlava, 0.4, 0.34, 0.34, telo, 0, 0.08, 0.02);
+  box(hlava, 0.2, 0.16, 0.24, svetla, 0, 0.0, 0.26);                     // čumák
+  box(hlava, 0.08, 0.07, 0.05, '#1d1d1d', 0, 0.06, 0.39);
+  for (const sx of [-0.12, 0.12]) {
+    box(hlava, 0.09, 0.1, 0.04, '#1d1d1d', sx, 0.15, 0.2);
+    box(hlava, 0.03, 0.03, 0.02, '#ffffff', sx + 0.02, 0.18, 0.225, 0, 0, 0, { obrys: false });
+    box(hlava, 0.22, 0.42, 0.06, telo, sx * 1.9, 0.42, -0.02, 0, 0, sx > 0 ? -0.35 : 0.35);      // obří uši
+    box(hlava, 0.13, 0.3, 0.03, '#f2b9a6', sx * 1.9, 0.4, 0.015, 0, 0, sx > 0 ? -0.35 : 0.35);
+  }
+  return { root: f, ocas, hlava };
+}
+
 // Jmenovka (na kotec): textura s textem
 export function jmenovka(parent, text, x, y, z, { w = 1.3, h = 0.36, size = 72, bg = '#fff6dc', fg = '#4a2c14', ry = 0, rz = 0 } = {}) {
   const t = textTexture([{ text, size, y: 64 }], { w: Math.round(w * 400), h: 128, bg, fg });

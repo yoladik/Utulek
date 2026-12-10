@@ -42,6 +42,7 @@
   const q = new URLSearchParams(location.search);
   if (q.get('w')) { const f = document.getElementById('frame'); f.style.width = q.get('w') + 'px'; f.style.height = q.get('h') + 'px'; }
   // střihový plán dílu: ?plan=dil-01-yt&zaber=N
+  if (q.get('stav')) window.__stav = await (await fetch(`stav/${q.get('stav')}.json`)).json();
   if (q.get('plan')) {
     window.__plan = await (await fetch(`plan/${q.get('plan')}.json`)).json();
     window.__hlas = window.__plan.hlas;

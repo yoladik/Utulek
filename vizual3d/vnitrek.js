@@ -1,6 +1,6 @@
 // Útulek za 1 Kč – scéna UVNITŘ (místnost s kotci, kape střecha).
 import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
-  postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, jmenovka,
+  postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, postavFenka, jmenovka,
   params, mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, konfety } from './kit.js';
 import { titulky, Penize, Banner, pruzina } from './hud.js';
 import { ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
@@ -27,7 +27,12 @@ scene.add(zarovka);
 
 const rnd = mulberry(11);
 // Rozpadlý útulek (díl 1): špinavá rozbitá podlaha, oprýskané zdi s cihlami, rozbité klece.
-const ROZBITE = params.get('prazdno') === '1' || params.get('rozbite') === '1' || (window.__plan && !(window.__plan.zvirata || []).length);
+// Stav útulku ze hry (plán dílu nebo ?stav=…): podle úrovní staveb se ukazuje, co je rozbité / opravené
+const STAV = (window.__plan && window.__plan.stav) || window.__stav || null;
+const ROZBITE = STAV ? STAV.stavby.budova < 3
+  : (params.get('prazdno') === '1' || params.get('rozbite') === '1' || (window.__plan && !(window.__plan.zvirata || []).length));
+const KLECE_ROZBITE = STAV ? STAV.stavby.kotce <= 1 : ROZBITE;     // klece úroveň 1 = malé rozbité
+const ZATEKA = STAV ? STAV.stavby.budova < 2 : true;              // budova 2 = opravená střecha, už nekape
 const volneMisto = (x, z) => Math.hypot(x - 0.7, z - 2.6) < 1.3 || Math.hypot(x + 0.9, z - 3.3) < 1.1;   // Honza a Ferda
 
 // --- podlaha: dlaždice, pár prasklých
@@ -173,10 +178,10 @@ function kotec(x, z, jmeno, volny = false) {
   const rnd = mulberry(kotecSeed++);
   const sirka = 2.2, hloubka = 1.7, vyska = 1.9;
   box(k, sirka, 0.14, hloubka, '#a7b0b8', 0, 0.07, 0);                      // podlážka
-  const bok = ROZBITE ? '#b08a5a' : '#c9a06a';
+  const bok = KLECE_ROZBITE ? '#b08a5a' : '#c9a06a';
   box(k, 0.1, vyska, hloubka, bok, -sirka / 2, vyska / 2, 0);               // dřevěné boky
-  box(k, 0.1, vyska, hloubka, bok, sirka / 2, vyska / 2, 0, 0, 0, ROZBITE ? -0.05 : 0);
-  if (!ROZBITE) {
+  box(k, 0.1, vyska, hloubka, bok, sirka / 2, vyska / 2, 0, 0, 0, KLECE_ROZBITE ? -0.05 : 0);
+  if (!KLECE_ROZBITE) {
     box(k, sirka + 0.1, 0.1, hloubka, '#b88f5c', 0, vyska, 0);               // strop
     for (let i = -0.95; i <= 0.96; i += 0.19) box(k, 0.04, vyska - 0.1, 0.04, '#8d969e', i, vyska / 2, hloubka / 2);  // mříže
     box(k, sirka, 0.08, 0.08, '#6f7880', 0, 0.95, hloubka / 2 + 0.02);
@@ -271,14 +276,56 @@ banka.position.y = -1.55; lampa.add(banka);
 
 // --- Honza a Ferda
 // Prázdný útulek (díl 1: jediný obyvatel je Ferda). Ukázková zvířata jen mimo střihový plán, nebo když je plán vyjmenuje.
-const PRAZDNY = params.get('prazdno') === '1' || (window.__plan && !(window.__plan.zvirata || []).length);
+const PRAZDNY = !!STAV || params.get('prazdno') === '1' || (window.__plan && !(window.__plan.zvirata || []).length);
 if (PRAZDNY) {
   for (const z of [bobik, micka, kuky]) z.root.visible = false;
   for (const i of [0, 1, 3]) kotce[i].cedule.visible = false;
   morceStolek.visible = false;
 }
+
+// --- obyvatelé ze stavu hry: psi každý svou klec, menší zvířata po dvou; jmenovka s @jménem u každého
+const obyvatele = [];
+if (STAV) {
+  const zv = STAV.zvirata.filter(z => z.bydli !== 'bouda');
+  const MISTA = { pes: 1, kocka: 0.5, liska: 0.5, kralik: 0.25, morce: 0.25, krecek: 0.1, fretka: 0.25 };
+  const poradi = [...zv].sort((a, b) => (MISTA[b.druh] || 1) - (MISTA[a.druh] || 1));
+  const klece = kotce.map(k => ({ k, zv: [], volno: 1 }));
+  for (const z of poradi) {
+    const m = MISTA[z.druh] || 1;
+    const c = klece.find(c => c.volno >= m - 1e-6 && c.zv.length < 2);
+    if (!c) continue;
+    c.zv.push(z); c.volno -= m;
+  }
+  const barvyPsu = [{ telo: '#c98a4b', tmava: '#7a4a22', cumak: '#f1d3ad' }, { telo: '#f2ede4', tmava: '#3a3a3a', cumak: '#ffffff', flicky: true }];
+  const barvyKocek = [{ telo: '#f0a04b', prouzek: '#c9752a' }, { telo: '#8d8f96', prouzek: '#5d5f66' }];
+  let ip = 0, ik = 0;
+  for (const c of klece) {
+    c.k.cedule.visible = false;
+    const n = c.zv.length;
+    c.zv.forEach((z, i) => {
+      const x = c.k.k.position.x + (n === 2 ? (i ? 0.5 : -0.5) : 0), zz = -3.75;
+      let o;
+      if (z.druh === 'pes') o = postavPsa(scene, x, 0.14, zz, 0.15 - i * 0.3, barvyPsu[ip++ % 2]);
+      else if (z.druh === 'kocka') o = postavKocku(scene, x, 0.16, zz, 0.3, barvyKocek[ik++ % 2]);
+      else if (z.druh === 'kralik') o = postavKralika(scene, x, 0.14, zz, -0.2);
+      else if (z.druh === 'liska') o = postavFenka(scene, x, 0.14, zz, 0.25);
+      else if (z.druh === 'morce') o = postavMorce(scene, x, 0.14, zz, 0.2);
+      else o = postavPsa(scene, x, 0.14, zz, 0.1);
+      if (n === 2) o.root.scale.setScalar(0.85);
+      const text = z.prezdivka ? `${z.prezdivka.toUpperCase()} ${z.jmeno}` : z.jmeno;
+      const w = n === 2 ? 1.04 : 1.6;
+      const size = Math.min(60, Math.floor(w * 400 * 1.75 / Math.max(6, text.length)));
+      const cx = c.k.k.position.x + (n === 2 ? (i ? 0.53 : -0.53) : 0);
+      const ced = jmenovka(scene, text, cx, 2.22, -2.97, { w: n === 2 ? 1.04 : 1.6, h: 0.3, size, bg: '#ffe066', fg: '#4a2c14', rz: (i ? 0.03 : -0.03) });
+      obyvatele.push({ z, o, ced });
+    });
+    if (KLECE_ROZBITE && n) box(c.k.k, 1.5, 0.1, 0.9, '#e7c27d', 0, 0.2, -0.15, 0, 0, 0, { obrys: false });   // nová deka / pelíšek
+  }
+  papirek.visible = false;
+}
 const H_ = postavHonzu(scene, 0.7, 0, 2.6, -0.2);
 const F_ = postavFerdu(scene, -0.9, 0, 3.3, 0.4);
+if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false; }
 
 // --- DEMO (?demo=1): Honza mluví → peníze letí do kasy → nový obyvatel s jmenovkou diváka
 const DEMO = params.get('demo') === '1';
@@ -378,7 +425,7 @@ export function pose(t) {
   // kapka padá ze stropu do kýblu
   const f = (t * 1.3) % 1;
   kapka.position.set(2.1, 4.6 - f * f * 4.0, 0.9);
-  kapka.visible = f < 0.98;
+  kapka.visible = ZATEKA && f < 0.98;
   // žárovka se houpe a bliká
   lampa.rotation.z = Math.sin(t * 1.8) * 0.08;
   const blik = (Math.sin(t * 23) > 0.93 || Math.sin(t * 7.3) > 0.97) ? 0.25 : 1;
