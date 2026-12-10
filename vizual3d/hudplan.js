@@ -1,6 +1,6 @@
 // Grafika přes obraz podle střihového plánu: titulky po slovech, háček, panel stavu, ceník, karty A/B, závěr.
 import { PLAN } from './plan.js';
-import { pruzina } from './hud.js';
+import { pruzina, Penize, kc } from './hud.js';
 
 const frame = document.getElementById('frame');
 const caption = document.getElementById('caption');
@@ -35,6 +35,16 @@ css.textContent = `
              -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); }
   .razitko { position: absolute; left: 0; right: 0; top: 560px; margin: 0 auto; width: 640px; text-align: center; padding: 6px 0 14px;
              font: 120px/1 Anton, sans-serif; color: #e5302b; border: 14px solid #e5302b; border-radius: 26px; background: rgba(255,255,255,.85); }
+  .vyhra { position: absolute; left: 290px; top: 330px; width: 500px; height: 560px; border-radius: 44px; background: #2e6fd0; border: 8px solid #fff;
+           color: #fff; text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,.28); }
+  .vyhra .pismeno { font: 260px/1 Anton, sans-serif; margin-top: 30px; -webkit-text-stroke: 12px #1b1b1b; paint-order: stroke fill; }
+  .vyhra .co { font: 76px/1.05 Anton, sans-serif; -webkit-text-stroke: 8px #1b1b1b; paint-order: stroke fill; }
+  .razitko2 { position: absolute; left: 0; right: 0; margin: 0 auto; width: 720px; text-align: center; padding: 6px 0 14px;
+              font: 104px/1 Anton, sans-serif; color: #e5302b; border: 14px solid #e5302b; border-radius: 26px; background: rgba(255,255,255,.9); }
+  .bublina { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 28px 14px 18px; background: #fff; border: 7px solid #1b1b1b;
+             border-radius: 60px; font: 46px Anton, sans-serif; color: #1b1b1b; box-shadow: 0 10px 0 rgba(0,0,0,.25); white-space: nowrap; }
+  .bublina i { font-style: normal; font-size: 80px; line-height: 1; }
+  .bublina::after { content: ''; position: absolute; bottom: -26px; left: 60px; border: 18px solid transparent; border-top: 22px solid #1b1b1b; }
   .zatmeni { position: absolute; inset: 0; background: rgba(15, 18, 25, .55); }
   .konec-text { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font: 112px/1.05 Anton, sans-serif; color: #fff;
                 -webkit-text-stroke: 14px #1b1b1b; paint-order: stroke fill; }
@@ -84,7 +94,16 @@ for (const h of PLAN ? PLAN.hud : []) {
       const c = v <= 2 ? '#e5484d' : v <= 5 ? '#f5b82e' : '#46c25a';
       return `<div class="row"><span>${k.toUpperCase()}</span><div class="bar"><i style="width:${Math.max(4, v * 10)}%;background:${c}"></i></div><span class="val">${v}/10</span></div>`;
     }).join('');
+    const radky = [...document.getElementById('rows').children];
     prvky.push(t => {
+      for (const [k, [z0, z1]] of Object.entries(h.zmena || {})) {        // animovaná změna hodnoty (např. Budova 1 → 2)
+        const i = Object.keys(h.data).indexOf(k); if (i < 0) continue;
+        const q = clamp((t - h.zmena_t[k]) / 0.6), v = z0 + (z1 - z0) * q;
+        const r = radky[i], c = v <= 2 ? '#e5484d' : v <= 5 ? '#f5b82e' : '#46c25a';
+        r.querySelector('i').style.width = Math.max(4, v * 10) + '%'; r.querySelector('i').style.background = q > 0.5 ? '#46c25a' : c;
+        r.querySelector('.val').textContent = (q >= 1 ? z1 : z0) + '/10';
+        r.style.transform = q > 0 && q < 1 ? `scale(${1 + 0.08 * Math.sin(q * Math.PI)})` : '';
+      }
       const p = clamp((t - h.od) / 0.35), z = clamp((t - h.do) / 0.3);
       panel.style.display = t >= h.od && z < 1 ? 'block' : 'none';
       panel.style.transform = `translateX(${(-700 * (1 - pruzina(p)) - 700 * z).toFixed(0)}px)`;
@@ -121,6 +140,48 @@ for (const h of PLAN ? PLAN.hud : []) {
       const s = q - 0.8;
       raz.style.opacity = s < 0 ? 0 : 1 - z;
       raz.style.transform = `scale(${(s < 0 ? 3 : 1 + 2 * Math.max(0, 1 - s / 0.12) ** 2).toFixed(3)}) rotate(-10deg) translateY(${(z * -80).toFixed(0)}px)`;
+    });
+  } else if (h.typ === 'penize') {
+    const pen = new Penize({ start: h.start, od: h.zacatek || 0, zdroje: h.zdroje });
+    prvky.push(t => pen.render(t));
+  } else if (h.typ === 'odecet') {
+    const kasa = document.querySelector('.kasa-cislo');
+    prvky.push(t => {
+      if (t < h.t) return;
+      const q = clamp((t - h.t) / 0.9), od = parseInt(kasa.dataset.plna || kasa.textContent.replace(/\D/g, '')) || 0;
+      if (!kasa.dataset.plna) kasa.dataset.plna = od;
+      kasa.textContent = kc(od + (h.na - od) * q);
+      kasa.style.color = q < 1 ? '#ff8a80' : '';
+    });
+  } else if (h.typ === 'vyhra') {
+    const d = el('vyhra', `<div class="pismeno">${h.pismeno}</div><div class="co">${h.text}</div>`);
+    const r = el('razitko2', h.razitko); r.style.top = '760px';
+    prvky.push(t => {
+      const q = t - h.t, z = clamp((t - h.do) / 0.3), vid = q >= 0 && z < 1;
+      d.style.opacity = r.style.opacity = 0;
+      if (!vid) return;
+      d.style.opacity = 1 - z;
+      d.style.transform = `scale(${(pruzina(clamp(q / 0.4)) * (1 - 0.4 * z)).toFixed(3)}) rotate(-3deg)`;
+      const s2 = q - 0.6;
+      r.style.opacity = s2 < 0 ? 0 : 1 - z;
+      r.style.transform = `scale(${(s2 < 0 ? 3 : 1 + 2 * Math.max(0, 1 - s2 / 0.12) ** 2).toFixed(3)}) rotate(-8deg)`;
+    });
+  } else if (h.typ === 'prani') {
+    const pozice = [[70, 330], [560, 430], [110, 560], [580, 690], [140, 820]];
+    const bubliny = h.polozky.map((p, i) => { const d = el('bublina', `<i>${p.emoji}</i>${p.jmeno}`); d.style.left = pozice[i % 5][0] + 'px'; d.style.top = pozice[i % 5][1] + 'px'; return d; });
+    const r = h.razitko ? el('razitko2', h.razitko.text) : null; if (r) r.style.top = '600px';
+    prvky.push(t => {
+      const z = clamp((t - h.do) / 0.3);
+      h.polozky.forEach((p, i) => {
+        const q = t - p.t, d = bubliny[i];
+        d.style.opacity = q < 0 || z >= 1 ? 0 : 1;
+        d.style.transform = `scale(${(pruzina(clamp(q / 0.35)) * (1 - z)).toFixed(3)}) rotate(${i % 2 ? 3 : -3}deg) translateY(${(Math.sin(t * 2 + i) * 6).toFixed(1)}px)`;
+      });
+      if (r) {
+        const s2 = t - h.razitko.t;
+        r.style.opacity = s2 < 0 || z >= 1 ? 0 : 1;
+        r.style.transform = `scale(${(s2 < 0 ? 3 : 1 + 2 * Math.max(0, 1 - s2 / 0.12) ** 2).toFixed(3)}) rotate(-8deg)`;
+      }
     });
   } else if (h.typ === 'ab' || h.typ === 'konec') {
     const zat = h.typ === 'konec' ? el('zatmeni') : null;

@@ -8,9 +8,9 @@ export function mluvi(t) {
   return o ? o.kdo : null;
 }
 // čas prvního slova začínajícího na `zacatek` (pro načasování gest)
-export function casSlova(zacatek) {
+export function casSlova(zacatek, po = -1) {
   if (!PLAN) return null;
-  const s = PLAN.slova.find(s => s.text.toLowerCase().replace(/[.,:!?…]/g, '').startsWith(zacatek));
+  const s = PLAN.slova.find(s => s.t0 >= po && s.text.toLowerCase().replace(/[.,:!?…]/g, '').startsWith(zacatek));
   return s ? s.t0 : null;
 }
 // lokální čas v záběru (0 = začátek záběru) a délka záběru

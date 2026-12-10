@@ -176,6 +176,9 @@ def zpracuj(cfg_cesta, verze):
         h = dict(h)
         if h["typ"] in ("banner", "panel"):
             o = rep_osa(h["replika"]); h["od"] = round(o["od"] + h["od"], 3); h["do"] = round(min(delka, o["od"] + h["do"]), 3)
+            if h.get("zmena"):                           # panel: hodnota se změní na slovo
+                h["zmena_t"] = {k: (slovo_cas(h["replika"], v[2]) or h["od"] + 1) for k, v in h["zmena"].items()}
+                zvuky += [{"t": t, "typ": "trpyt"} for t in h["zmena_t"].values()]
             if h["typ"] == "banner": zvuky.append({"t": h["od"], "typ": "whoosh"})
         elif h["typ"] == "cenik":
             o = rep_osa(h["replika"]); h["do"] = round(o["do"] + 0.2, 3)
@@ -192,6 +195,28 @@ def zpracuj(cfg_cesta, verze):
             h["do"] = round(h["t"] + 2.0, 3)
             zvuky += [{"t": h["t"], "typ": "whoosh"}, {"t": h["t"] + 0.42, "typ": "cink"}, {"t": h["t"] + 0.5, "typ": "trpyt"},
                       {"t": h["t"] + 0.85, "typ": "razitko"}]
+        elif h["typ"] == "penize":                       # mince z platforem do kasy
+            o = rep_osa(h["replika"]); h["start"] = round(o["od"] + h.get("od", 0.3), 3)
+            for i, z in enumerate(h["zdroje"]):
+                zvuky += [{"t": h["start"] + i * 0.45, "typ": "pop"}] + [{"t": h["start"] + i * 0.45 + 1.0 + k * 0.09, "typ": "cink"} for k in range(0, z.get("minci", 6), 2)]
+        elif h["typ"] == "vyhra":                        # karta vítězné volby s razítkem
+            o = rep_osa(h["replika"]); h["t"] = slovo_cas(h["replika"], h["slovo"]) or o["od"]
+            h["do"] = round(h["t"] + h.get("trvani", 2.6), 3)
+            zvuky += [{"t": h["t"], "typ": "pop"}, {"t": h["t"] + 0.6, "typ": "razitko"}]
+        elif h["typ"] == "prani":                        # komiksové bubliny s přáními + razítko
+            o = rep_osa(h["replika"])
+            for p in h["polozky"]:
+                p["t"] = slovo_cas(h["replika"], p["slovo"]) or o["od"]; zvuky.append({"t": p["t"], "typ": "pop"})
+            if h.get("razitko"):
+                h["razitko"]["t"] = slovo_cas(h["replika"], h["razitko"]["slovo"]) or o["do"] - 1
+                zvuky.append({"t": h["razitko"]["t"], "typ": "razitko"})
+            h["do"] = round(o["do"] + 0.2, 3)
+        elif h["typ"] == "odecet":                       # kasa se odečte (útrata)
+            o = rep_osa(h["replika"]); h["t"] = slovo_cas(h["replika"], h["slovo"]) or o["od"]
+            zvuky.append({"t": h["t"], "typ": "cink"})
+        elif h["typ"] == "napis":                        # banner spuštěný slovem
+            o = rep_osa(h["replika"]); t = slovo_cas(h["replika"], h["slovo"]) or o["od"]
+            h.update(typ="banner", od=round(t, 3), do=round(t + h.get("trvani", 1.8), 3)); zvuky.append({"t": t, "typ": "whoosh"})
         elif h["typ"] == "konec":
             o = next(o for o in osa if o["typ"] == "pauza" and o["konec"]); h["od"] = round(o["od"], 3); h["do"] = round(delka, 3)
             zvuky.append({"t": h["od"], "typ": "fanfara"})
@@ -217,7 +242,9 @@ def zpracuj(cfg_cesta, verze):
 
     plan = {"dil": dil, "verze": verze, "fps": FPS, "delka": round(delka, 3), "osa": osa, "zabery": zabery,
             "slova": slova, "hlas": obalka, "hud": hud, "zvuky": sorted(zvuky, key=lambda z: z["t"]),
-            "stopa": os.path.relpath(stopa, KOREN)}
+            "stopa": os.path.relpath(stopa, KOREN),
+            "stav": json.load(open(os.path.join(KOREN, cfg["stav"]))) if cfg.get("stav") else None,
+            "prichody": cfg.get("prichody", [])}
     os.makedirs(os.path.join(KOREN, "vizual3d/plan"), exist_ok=True)
     cesta = os.path.join(KOREN, f"vizual3d/plan/dil-{dil:02d}-{verze}.json")
     json.dump(plan, open(cesta, "w"), ensure_ascii=False, indent=1)

@@ -336,7 +336,25 @@ if (STAV) {
       const size = Math.min(60, Math.floor(w * 400 * 1.75 / Math.max(6, text.length)));
       const cx = c.k.k.position.x + (n === 2 ? (i ? 0.53 : -0.53) : 0);
       const ced = jmenovka(scene, text, cx, 2.22, -2.97, { w: n === 2 ? 1.04 : 1.6, h: 0.3, size, bg: '#ffe066', fg: '#4a2c14', rz: (i ? 0.03 : -0.03) });
-      obyvatele.push({ z, o, ced });
+      if (z.vlajka === 'sk') {                                          // slovenská vlaječka u Patrika
+        const f = group(scene, cx + 0.95, 2.2, -2.95, 0, 0, -0.15);
+        box(f, 0.04, 0.8, 0.04, '#6b4a2a', 0, 0.4, 0);
+        [['#ffffff', 0.72], ['#2b5fbf', 0.6], ['#d3302b', 0.48]].forEach(([c, y]) => box(f, 0.5, 0.12, 0.02, c, 0.27, y, 0, 0, 0, 0, { obrys: false }));
+        // státní znak: červený štít s bílým dvojkřížem na modrém trojvrší (aby to nebyla ruská vlajka)
+        box(f, 0.16, 0.22, 0.03, '#ffffff', 0.17, 0.6, 0.01, 0, 0, 0, { obrys: false });
+        box(f, 0.13, 0.19, 0.035, '#d3302b', 0.17, 0.6, 0.015, 0, 0, 0, { obrys: false });
+        box(f, 0.025, 0.13, 0.04, '#ffffff', 0.17, 0.62, 0.02, 0, 0, 0, { obrys: false });
+        box(f, 0.08, 0.022, 0.04, '#ffffff', 0.17, 0.655, 0.02, 0, 0, 0, { obrys: false });
+        box(f, 0.1, 0.022, 0.04, '#ffffff', 0.17, 0.62, 0.02, 0, 0, 0, { obrys: false });
+        box(f, 0.13, 0.05, 0.04, '#2b5fbf', 0.17, 0.53, 0.02, 0, 0, 0, { obrys: false });
+        obyvatele.vlajka = f;
+      }
+      const puf = group(scene, x, 0.8, zz + 0.3);
+      for (let k = 0; k < 9; k++) { const u = k / 9 * Math.PI * 2; box(puf, 0.35, 0.35, 0.35, '#ffffff', Math.cos(u) * 0.55, Math.sin(u) * 0.35 + 0.2, 0.1, u, u, 0, { obrys: false, stin: false }); }
+      puf.visible = false;
+      const plno = jmenovka(scene, 'PLNO', c.k.k.position.x, 1.05, -2.94, { w: 0.9, h: 0.3, size: 70, bg: '#e5484d', fg: '#ffffff', rz: -0.08 });
+      plno.visible = false;
+      obyvatele.push({ z, o, ced, puf, plno, x: c.k.k.position.x });
     });
     if (KLECE_ROZBITE && n) box(c.k.k, 1.5, 0.1, 0.9, '#e7c27d', 0, 0.2, -0.15, 0, 0, 0, { obrys: false });   // nová deka / pelíšek
   }
@@ -404,9 +422,14 @@ function planPose(t) {
     camera.position.set(-2.2 + 4.8 * e - 2.4 * f, 10.8 - 0.6 * e - 3.2 * f, 15.5 - 1.2 * e - 3.0 * f);
     look.set(-1.3 + 3.3 * e - 2.2 * f, 0.2 + 0.9 * f, -1.6 + 3.4 * f);
     camera.lookAt(look);
-  } else if (AKCE === 'cenik') {
+  } else if (AKCE === 'cenik' || AKCE === 'hlasovani' || AKCE === 'prani') {
     // Áčko – zvedne levou ruku, Béčko – pravou
-    const ta = casSlova('áčko'), tb = casSlova('béčko');
+    for (const ob of obyvatele) ob.plno.visible = AKCE === 'hlasovani';
+    if (AKCE === 'prani') {                                 // pokrčí rameny u „nemáme“
+      const tn = casSlova('nemáme'), kr = tn !== null ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - tn + 0.2) / 1.2)) * Math.PI)) : 0;
+      H_.rukaP.rotation.z = -2.95 + 0.9 * kr; H_.rukaL.rotation.z = -0.08 - 0.9 * kr; H_.hlava.rotation.z += 0.15 * kr;
+    }
+    const ta = AKCE === 'prani' ? null : casSlova('áčko', ZABER.od), tb = AKCE === 'prani' ? null : casSlova('béčko', ZABER.od);
     const ra = ta !== null && t > ta && t < ta + 1.6 ? ease((t - ta) / 0.3) : 0;
     const rb = tb !== null && t > tb && t < tb + 1.6 ? ease((t - tb) / 0.3) : 0;
     H_.rukaL.rotation.z = -0.08 - 2.75 * ra;
@@ -414,6 +437,45 @@ function planPose(t) {
     const k = ease(u / D);
     camera.position.set(0.9, 4.6 - 0.2 * k, 13.0 - 1.2 * k);
     camera.lookAt(0.6, 3.4, 1.2);
+  } else if (AKCE === 'najemnici') {             // nováčci se objevují podle jmen, kamera jede za nimi
+    const prich = ((window.__plan && window.__plan.prichody) || []).map(p => ({ ...p, t: casSlova(p.slovo) }));
+    let camX = -3.5, zblizka = 0;
+    const casy = [];
+    for (const ob of obyvatele) {
+      const p = prich.find(p => p.jmeno === ob.z.jmeno), tp = p && p.t !== null ? p.t : ZABER.od + 0.5;
+      const q = (t - tp) / 0.5;
+      ob.o.root.scale.setScalar(Math.max(0.001, pruzina(Math.min(1, Math.max(0, q))) * (ob.o.root.userData.s || (ob.o.root.userData.s = ob.o.root.scale.x || 1))));
+      ob.ced.scale.setScalar(Math.max(0.001, pruzina(Math.min(1, Math.max(0, (t - tp - 0.2) / 0.5)))));
+      ob.puf.visible = q > 0 && q < 1.2; if (ob.puf.visible) { ob.puf.scale.setScalar(0.5 + q * 1.4); ob.puf.children.forEach(c => c.scale.setScalar(Math.max(0.01, 1 - q / 1.2))); }
+      if (ob.o.ocas) ob.o.ocas.rotation.y = Math.sin(t * 18) * 0.8;
+      if (ob.z.druh === 'pes' && q > 1) ob.o.root.position.y = 0.14 + Math.max(0, Math.sin((t - tp) * 7)) * 0.2 * Math.exp(-(t - tp - 0.5) * 0.8);
+      casy.push({ t: tp, x: ob.x, fenek: ob.z.druh === 'liska' });
+    }
+    if (obyvatele.vlajka) {
+      obyvatele.vlajka.rotation.y = Math.sin(t * 4) * 0.2;
+      const pat = obyvatele.find(o => o.z.vlajka); obyvatele.vlajka.scale.setScalar(pat ? Math.max(0.001, pat.ced.scale.x) : 1);
+    }
+    casy.sort((a, b) => a.t - b.t);
+    for (const c of casy) {                                 // kamera se přesouvá k právě příchozímu
+      const k = ease((t - c.t + 0.4) / 0.6);
+      camX = camX + (c.x - camX) * k; if (c.fenek) zblizka = k;
+    }
+    H_.root.position.set(camX + 2.5, 0, -1.2); H_.root.rotation.y = -0.7;
+    H_.rukaP.rotation.set(0, 0, -0.5 + Math.sin(t * 8) * 0.25);                   // mává nováčkům
+    F_.root.position.set(camX - 1.7, 0, -0.6); F_.root.rotation.y = 0.7;
+    camera.position.set(camX + 0.6, 3.6 - 0.6 * zblizka, 8.2 - 2.2 * zblizka);
+    camera.lookAt(camX, 1.3 - 0.2 * zblizka, -3.6);
+  } else if (AKCE === 'granule') {                 // Honza nese pytel granulí, v klecích nové pelíšky
+    H_.root.position.set(-1.2, 0, -0.6); H_.root.rotation.y = 0.2;
+    H_.rukaP.rotation.set(-0.7, 0, -2.95); H_.rukaL.rotation.set(-0.7, 0, -0.08);
+    if (!obyvatele.pytel) {
+      const tx = textTexture([{ text: 'GRANULE', size: 84, y: 96 }], { w: 400, h: 192, bg: '#d9b77a', fg: '#7a3d14' });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.1, 0.45), [mat('#c9a463'), mat('#c9a463'), mat('#bf9a58'), mat('#c9a463'), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.95 }), mat('#c9a463')]);
+      m.position.set(0, 0.95, 0.55); H_.root.add(m); obyvatele.pytel = m;
+    }
+    const k = ease(u / D);
+    camera.position.set(0.4 + 0.6 * k, 3.4, 7.6 - 0.8 * k);
+    camera.lookAt(-0.6, 1.4, -2.6);
   } else if (AKCE === 'volny') {
     const k = ease(u / 1.6);
     H_.rukaP.rotation.set(-0.35 * k, 0, -2.95 + 2.2 * k);

@@ -71,6 +71,10 @@ scene.add(fill);
 }
 
 // --- budova útulku (zchátralá)
+const strechaDira = [], zaplaty = [];
+const STAV = (window.__plan && window.__plan.stav) || window.__stav || null;
+function opravStrechu(ano) { strechaDira.forEach(m => { m.visible = !ano; }); zaplaty.forEach(z => { z.visible = ano; }); }
+
 {
   const b = group(scene, 0, 0, -5.2);
   box(b, 7, 3.2, 4, '#eadbb8', 0, 1.6, 0);                       // zdi
@@ -83,8 +87,13 @@ scene.add(fill);
   box(roof, 7.8, 0.25, 2.6, '#a8553a', 0, 0.75, 1.15, 0.62, 0, 0);
   const zadni = box(roof, 7.8, 0.25, 2.6, '#9a4b33', 0, 0.75, -1.15, -0.62, 0, 0);
   // díra = tmavá plocha + modrá plachta přes ni
-  box(roof, 1.3, 0.27, 0.9, '#3b2a22', 1.9, 0.72, 1.25, 0.62, 0, 0);
-  box(roof, 1.6, 0.06, 1.1, '#3f7fd6', -2.2, 0.98, 1.05, 0.62, 0, 0.12);
+  strechaDira.push(box(roof, 1.3, 0.27, 0.9, '#3b2a22', 1.9, 0.72, 1.25, 0.62, 0, 0));
+  strechaDira.push(box(roof, 1.6, 0.06, 1.1, '#3f7fd6', -2.2, 0.98, 1.05, 0.62, 0, 0.12));
+  // záplaty (opravená střecha): nové světlejší tašky přes díry, skryté dokud se neopraví
+  for (const [x, w] of [[1.9, 1.45], [-2.2, 1.7]]) {
+    const z = group(roof, x, 0, 0); zaplaty.push(z); z.visible = false;
+    for (let i = 0; i < 3; i++) box(z, w, 0.06, 0.34, i % 2 ? '#c9673f' : '#d4744a', 0, 0.9 + i * 0.0, 1.2 - 0.35 + i * 0.33, 0.62, 0, 0);
+  }
   box(roof, 7.9, 0.3, 0.3, '#7a3a26', 0, 1.55, 0);                // hřeben
   // dveře
   box(b, 1.2, 2.1, 0.12, '#7b4f2c', 0, 1.05, 2.02);
@@ -240,6 +249,19 @@ function starostaPose(t) {
   camera.lookAt(look.x - 0.9 * k, look.y, look.z);
 }
 
+// kladivo (rukojeť + hlava)
+function udelejKladivo() {
+  const k = new THREE.Group();
+  box(k, 0.08, 0.6, 0.08, '#a0703f', 0, 0.3, 0);
+  box(k, 0.36, 0.14, 0.14, '#7d868e', 0, 0.62, 0);
+  return k;
+}
+const kladivo = udelejKladivo(); kladivo.scale.setScalar(1.5); kladivo.visible = false; scene.add(kladivo);
+if (STAV && STAV.stavby.budova >= 2) opravStrechu(true);
+const _v = new THREE.Vector3();
+function kladivoDoRuky() { H_.rukaP.updateWorldMatrix(true, false); _v.set(0.07, -1.0, 0.15).applyMatrix4(H_.rukaP.matrixWorld); kladivo.position.copy(_v); kladivo.rotation.set(Math.PI, 0, H_.rukaP.rotation.z + Math.PI); }
+function kladivoDoTlamy() { F_.hlava.updateWorldMatrix(true, false); _v.set(-0.25, -0.02, 0.62).applyMatrix4(F_.hlava.matrixWorld); kladivo.position.copy(_v); kladivo.rotation.set(0, F_.root.rotation.y, Math.PI / 2); }
+
 // ---------------------------------------------------------------- akce podle střihového plánu
 const HONZA_RY = -0.25;
 function honzaKlid(t) {                            // ruce dole, jen dýchá; když mluví, lehce gestikuluje
@@ -295,9 +317,58 @@ function planPose(t) {
     F_.hlava.rotation.y = -0.7 * otoc;
     if (u > D - 1.2) nastavPusu(H_.pusa, 0.35);                                        // Honza polkne
     F_.root.position.y = ms && Math.sin(t * 3) > 0.6 ? Math.max(0, Math.sin(t * 16)) * 0.1 : 0;   // Ferda vrčí a poskakuje
+    if (ZABER.kladivo !== false && PLAN && PLAN.dil >= 2) {             // díl 2+: Ferda přinese kladivo starostovi k nohám
+      const q = Math.min(1, Math.max(0, (u - 0.9) / 1.6));
+      F_.root.position.x = -1.1 + 0.15 * q; F_.root.position.z = 4.1 + 0.4 * q;
+      F_.root.rotation.y = q < 1 ? -0.9 : 0.5; F_.hlava.rotation.y = 0;
+      kladivo.visible = true;
+      if (q < 1) kladivoDoTlamy(); else { kladivo.position.set(-2.1, 0.1, 4.7); kladivo.rotation.set(0, 0.9, Math.PI / 2); F_.root.rotation.y = 0.5; }
+      if (q >= 1) S_.hlava.rotation.x = 0.35;                              // starosta kouká dolů na kladivo
+    }
     const k = ease(u / D);
     camera.position.set(0.6 - 0.4 * k, 5.6 - 0.4 * k, 17.5 - 1.5 * k);
     camera.lookAt(-1.0, 1.4, 0.2);
+  } else if (AKCE === 'kasa') {                    // díl 2 úvod: radost z peněz
+    const r = u > 1.2 && u < 5 ? 1 : 0;
+    H_.rukaP.rotation.z = r ? -0.3 + Math.sin(t * 12) * 0.12 : -2.95;
+    H_.rukaL.rotation.z = r ? -2.8 - Math.sin(t * 12) * 0.12 : -0.08;
+    H_.root.position.y = r ? Math.abs(Math.sin(t * 8)) * 0.3 : 0;
+    F_.root.position.y = Math.abs(Math.sin(t * 7)) * 0.15;
+    const e = 1 - Math.pow(1 - Math.min(1, u / 4.5), 3);
+    camera.position.set(2.0 + 0.5 * e, 6.0 - 0.6 * e, 19 - 3 * e);
+    camera.lookAt(-0.3, 1.6, -0.8);
+  } else if (AKCE === 'strecha') {                 // Honza na střeše, kladivo spadne, Ferda ho ukradne, střecha opravená
+    const tf = casSlova('ferdo') ?? ZABER.od + 3.4, td = casSlova('dali') ?? ZABER.od + 6.5;
+    const tp = tf - 0.9;                                                   // kladivo vypadne z ruky
+    H_.root.position.set(1.4, 3.75, -3.55); H_.root.rotation.set(-0.15, -0.2, 0);
+    opravStrechu(t >= td);
+    if (t < tp) {                                                          // tluče kladivem
+      H_.rukaP.rotation.set(-0.9 - Math.max(0, Math.sin(t * 9)) * 0.9, 0, -2.75);
+      kladivo.visible = true; kladivoDoRuky();
+    } else if (t < tp + 0.6) {                                             // padá dolů
+      const q = (t - tp) / 0.6; H_.rukaP.rotation.set(-0.4, 0, -2.6);
+      kladivo.visible = true; kladivo.position.set(1.2 - 1.6 * q, 3.6 - 3.55 * q * q, -3.0 + 4.6 * q); kladivo.rotation.set(q * 8, 0, q * 5);
+    } else {
+      const q = t - tp - 0.6;
+      // Ferda doběhne ke kladivu a utíká s ním doleva
+      const dobeh = Math.min(1, q / 0.5), utek = Math.max(0, q - 0.7);
+      F_.root.position.set(-1.1 + 0.7 * dobeh - utek * 2.6, Math.abs(Math.sin(t * 14)) * 0.1, 4.1 - 2.5 * dobeh + utek * 0.4);
+      F_.root.rotation.y = q < 0.7 ? 0.6 : -Math.PI / 2;
+      kladivo.visible = true;
+      if (q < 0.5) { kladivo.position.set(-0.4, 0.06, 1.6); kladivo.rotation.set(0, 0.5, Math.PI / 2); } else kladivoDoTlamy();
+      if (t < td) { H_.rukaL.rotation.z = -2.4 + Math.sin(t * 10) * 0.3; H_.hlava.rotation.y = -0.6; H_.hlava.rotation.x = 0.3; }   // křičí dolů na Ferdu
+      else { H_.rukaP.rotation.set(0, 0, -0.35); H_.root.position.y = 3.75 + Math.abs(Math.sin(t * 7)) * 0.12; F_.root.visible = t < td + 0.3; }   // hotovo, raduje se
+    }
+    camera.position.set(4.2, 6.4, 18.0);
+    camera.lookAt(0.2, 3.1, -1.8);
+  } else if (AKCE === 'kladivo') {                 // „Ferdo… kladivo.“ – Ferda sedí s kladivem v tlamě a vrtí ocasem
+    F_.root.position.set(-0.4, 0, 3.8); F_.root.rotation.y = 0.9;
+    F_.ocas.rotation.y = Math.sin(t * 20) * 0.9;
+    kladivo.visible = true; kladivoDoTlamy();
+    H_.hlava.rotation.y = -0.5;
+    H_.rukaP.rotation.set(-1.2 * ease(u / 0.6), 0, -2.95 + 0.3 * ease(u / 0.6));      // natáhne ruku
+    camera.position.set(1.6, 3.4, 11.5 - 0.6 * ease(u / D));
+    camera.lookAt(-0.1, 1.2, 3.0);
   } else if (AKCE === 'odchod') {
     H_.hlava.rotation.y = u < 1.9 ? -0.5 : 0;                                         // „Tak jo, Ferdo…“
     const ot = ease((u - 1.9) / 0.5), jde = Math.max(0, u - 2.3);
