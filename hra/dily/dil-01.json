@@ -1,0 +1,20 @@
+{
+  "dil": 1,
+  "_poznamka": "Rozpracováno 10. 12. – čeká se na TikTok, FB a sdílení YT. Komentáře = unikátní lidé (slib v připnutém komentáři).",
+  "statistiky": {
+    "youtube":   { "lajky": 122, "komentare": 28, "sdileni": null, "followy": 44 },
+    "instagram": { "lajky": 125, "komentare": null, "sdileni": 63, "followy": 55, "_komentare_celkem": 117, "_sdileni": "48 ✈️ + 15 repostů" },
+    "tiktok":    null,
+    "facebook":  null
+  },
+  "hlasovani": {
+    "moznosti": { "A": { "id": "budova", "popis": "opravit střechu" }, "B": { "id": "kotce", "popis": "nové klece" } },
+    "soubory": { "youtube": "hra/komentare/dil-01-yt-predbezne.csv" },
+    "hlasy": { "instagram": { "A": 21, "B": 2 } }
+  },
+  "nakupy": [],
+  "pohromy": [],
+  "adopce": [],
+  "nova_zvirata": "auto",
+  "zlata_kost": false
+}
