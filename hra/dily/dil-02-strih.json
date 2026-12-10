@@ -4,62 +4,360 @@
   "prepis": "hra/audio/dil-02/prepis.json",
   "stav": "vizual3d/stav/po-dilu-01.json",
   "repliky": {
-    "01":   { "od": 0.0,   "do": 5.95,  "kdo": "honza", "text": "Lidi… vy jste za dva dny poslali přes dvacet devět tisíc korun! To je šílený!" },
-    "02":   { "od": 5.95,  "do": 9.55,  "kdo": "honza", "text": "A vyhrálo to Áčko. Takže jsem vylezl na střechu…" },
-    "03":   { "od": 9.55,  "do": 11.8,  "kdo": "honza", "text": "Ferdo! Vrať mi to kladivo!" },
-    "04":   { "od": 11.8,  "do": 16.75, "kdo": "honza", "text": "…ale nakonec jsme to dali! Všechny díry jsou zalepený a střecha už neteče!" },
-    "05":   { "od": 16.75, "do": 19.6,  "kdo": "honza", "text": "A hlavně… máme první nájemníky!" },
-    "06":   { "od": 19.6,  "do": 26.2,  "kdo": "honza", "text": "Kočičky od Lenky a od Kammi, králík od Klaudie, pejsek od Martina… a pes Patrik ze Slovenska!" },
-    "07":   { "od": 26.2,  "do": 28.9,  "kdo": "honza", "text": "A dokonce fenek! Valene, vítej!" },
-    "08":   { "od": 28.9,  "do": 32.45, "kdo": "honza", "text": "Za zbytek peněz jsem koupil granule a nový pelíšky." },
-    "09":   { "od": 32.45, "do": 39.75, "kdo": "honza", "text": "Tygr, opice, papoušek, orel a kapybara… na ty zatím nemáme… to by stálo o dost víc peněz." },
-    "11":   { "od": 39.75, "do": 51.37, "kdo": "honza", "text": "Klece jsou plný. Takže hlasujte! Áčko: nové klece, ať se vejdou další zvířata. Béčko: nová podlaha, ať tu není takovej bordel. Napište jenom jedno písmeno!" },
-    "12yt": { "od": 51.37, "do": 56.38, "kdo": "honza", "text": "A do komentářů napište, jaký zvíře byste chtěli bejt. Příště losujeme znova!" },
-    "12tt": { "od": 56.38, "do": 60.3,  "kdo": "honza", "text": "A jestli chcete bydlet v útulku… mrkněte do profilu!" },
-    "13":   { "od": 60.3,  "do": 62.4,  "kdo": "honza", "text": "Ferdo… kladivo." },
-    "10":   { "od": 62.4,  "do": 70.25, "kdo": "starosta", "text": "Mladej muži! Šest zvířat… a tenhle pes mi furt nosí kladivo! Vy tu chcete mít zoo?!" }
+    "01": {
+      "od": 0.0,
+      "do": 5.95,
+      "kdo": "honza",
+      "text": "Lidi… vy jste za dva dny poslali přes dvacet devět tisíc korun! To je šílený!"
+    },
+    "02": {
+      "od": 5.95,
+      "do": 9.55,
+      "kdo": "honza",
+      "text": "A vyhrálo to Áčko. Takže jsem vylezl na střechu…"
+    },
+    "03": {
+      "od": 9.55,
+      "do": 11.8,
+      "kdo": "honza",
+      "text": "Ferdo! Vrať mi to kladivo!"
+    },
+    "04": {
+      "od": 11.8,
+      "do": 16.75,
+      "kdo": "honza",
+      "text": "…ale nakonec jsme to dali! Všechny díry jsou zalepený a střecha už neteče!"
+    },
+    "05": {
+      "od": 16.75,
+      "do": 19.6,
+      "kdo": "honza",
+      "text": "A hlavně… máme první nájemníky!"
+    },
+    "06": {
+      "od": 19.6,
+      "do": 26.2,
+      "kdo": "honza",
+      "text": "Kočičky od Lenky a od Kammi, králík od Klaudie, pejsek od Martina… a pes Patrik ze Slovenska!"
+    },
+    "07": {
+      "od": 26.2,
+      "do": 28.9,
+      "kdo": "honza",
+      "text": "A dokonce fenek! Valene, vítej!"
+    },
+    "08": {
+      "od": 28.9,
+      "do": 32.45,
+      "kdo": "honza",
+      "text": "Za zbytek peněz jsem koupil granule a nový pelíšky."
+    },
+    "09": {
+      "od": 32.45,
+      "do": 39.75,
+      "kdo": "honza",
+      "text": "Tygr, opice, papoušek, orel a kapybara… na ty zatím nemáme… to by stálo o dost víc peněz."
+    },
+    "11": {
+      "od": 39.75,
+      "do": 51.37,
+      "kdo": "honza",
+      "text": "Klece jsou plný. Takže hlasujte! Áčko: nové klece, ať se vejdou další zvířata. Béčko: nová podlaha, ať tu není takovej bordel. Napište jenom jedno písmeno!"
+    },
+    "12yt": {
+      "od": 51.37,
+      "do": 56.38,
+      "kdo": "honza",
+      "text": "A do komentářů napište, jaký zvíře byste chtěli bejt. Příště losujeme znova!"
+    },
+    "12tt": {
+      "od": 56.38,
+      "do": 60.3,
+      "kdo": "honza",
+      "text": "A jestli chcete bydlet v útulku… mrkněte do profilu!"
+    },
+    "13": {
+      "od": 60.3,
+      "do": 62.4,
+      "kdo": "honza",
+      "text": "Ferdo… kladivo."
+    },
+    "10": {
+      "od": 62.4,
+      "do": 70.25,
+      "kdo": "starosta",
+      "text": "Mladej muži! Šest zvířat… a tenhle pes mi furt nosí kladivo! Vy tu chcete mít zoo?!"
+    }
   },
   "verze": {
-    "yt": ["01", "02", "03", "04", "05", "06", "07", "08", "09", { "pauza": 1.2 }, "10", { "pauza": 0.4 }, "11", "12yt", "13", { "pauza": 3.2, "konec": true }],
-    "tt": ["01", "02", "03", "04", "05", "06", "07", "08", "09", { "pauza": 1.2 }, "10", { "pauza": 0.4 }, "11", "12tt", "13", { "pauza": 3.2, "konec": true }]
+    "yt": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      {
+        "pauza": 1.2
+      },
+      "10",
+      {
+        "pauza": 0.4
+      },
+      "11",
+      "12yt",
+      "13",
+      {
+        "pauza": 3.2,
+        "konec": true
+      }
+    ],
+    "tt": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      {
+        "pauza": 1.2
+      },
+      "10",
+      {
+        "pauza": 0.4
+      },
+      "11",
+      "12tt",
+      "13",
+      {
+        "pauza": 3.2,
+        "konec": true
+      }
+    ]
   },
   "prichody": [
-    { "jmeno": "@lenkaslezakova3136", "slovo": "lenky" },
-    { "jmeno": "@studio_kammi4573", "slovo": "kammi" },
-    { "jmeno": "@KlaudiaBestSMP", "slovo": "klaudie" },
-    { "jmeno": "@Martin-n6x4p", "slovo": "martina" },
-    { "jmeno": "@LOSThamster11", "slovo": "patrik" },
-    { "jmeno": "@ValenCzech", "slovo": "fenek" }
+    {
+      "jmeno": "@lenkaslezakova3136",
+      "slovo": "lenky"
+    },
+    {
+      "jmeno": "@studio_kammi4573",
+      "slovo": "kammi"
+    },
+    {
+      "jmeno": "@KlaudiaBestSMP",
+      "slovo": "klaudie"
+    },
+    {
+      "jmeno": "@Martin-n6x4p",
+      "slovo": "martina"
+    },
+    {
+      "jmeno": "@LOSThamster11",
+      "slovo": "patrik"
+    },
+    {
+      "jmeno": "@ValenCzech",
+      "slovo": "fenek"
+    }
   ],
   "zabery": [
-    { "od_repliky": "01", "scena": "venku", "akce": "kasa" },
-    { "od_repliky": "02", "scena": "venku", "akce": "strecha" },
-    { "od_repliky": "05", "scena": "vnitrek", "akce": "najemnici" },
-    { "od_repliky": "08", "scena": "vnitrek", "akce": "granule" },
-    { "od_repliky": "09", "scena": "vnitrek", "akce": "prani" },
-    { "od_repliky": "10", "scena": "venku", "akce": "starosta", "zacit_driv": 1.2 },
-    { "od_repliky": "11", "scena": "vnitrek", "akce": "hlasovani" },
-    { "od_repliky": ["12yt", "12tt"], "scena": "vnitrek", "akce": "volny" },
-    { "od_repliky": "13", "scena": "venku", "akce": "kladivo" }
+    {
+      "od_repliky": "01",
+      "scena": "venku",
+      "akce": "kasa"
+    },
+    {
+      "od_repliky": "02",
+      "scena": "venku",
+      "akce": "strecha"
+    },
+    {
+      "od_repliky": "05",
+      "scena": "vnitrek",
+      "akce": "najemnici"
+    },
+    {
+      "od_repliky": "08",
+      "scena": "vnitrek",
+      "akce": "granule"
+    },
+    {
+      "od_repliky": "09",
+      "scena": "vnitrek",
+      "akce": "prani"
+    },
+    {
+      "od_repliky": "10",
+      "scena": "venku",
+      "akce": "starosta",
+      "zacit_driv": 1.2
+    },
+    {
+      "od_repliky": "11",
+      "scena": "vnitrek",
+      "akce": "hlasovani"
+    },
+    {
+      "od_repliky": [
+        "12yt",
+        "12tt"
+      ],
+      "scena": "vnitrek",
+      "akce": "volny"
+    },
+    {
+      "od_repliky": "13",
+      "scena": "venku",
+      "akce": "kladivo"
+    }
   ],
   "hud": [
-    { "typ": "penize", "replika": "01", "od": 0.4, "zdroje": [
-      { "text": "YOUTUBE", "castka": 11420, "barva": "#e5302b", "x": 330, "y": 420, "rot": -4, "minci": 7 },
-      { "text": "INSTAGRAM", "castka": 20100, "barva": "#c13584", "x": 740, "y": 580, "rot": 3, "minci": 9 },
-      { "text": "TIKTOK", "castka": 360, "barva": "#1b1b1f", "x": 330, "y": 740, "rot": -2, "minci": 2 } ] },
-    { "typ": "vyhra", "replika": "02", "slovo": "áčko", "pismeno": "A", "text": "OPRAVÍME<br>STŘECHU", "razitko": "VYHRÁLO! 95 %" },
-    { "typ": "panel", "replika": "04", "od": 0.2, "do": 4.9, "data": { "Budova": 1, "Klece": 1, "Výběh": 1, "Veterina": 0 }, "zmena": { "Budova": [1, 2, "dali"] } },
-    { "typ": "napis", "replika": "05", "slovo": "nájemníky", "text": "PRVNÍ <span class=\"hl\">NÁJEMNÍCI!</span>", "trvani": 1.6 },
-    { "typ": "odecet", "replika": "08", "slovo": "granule", "na": 1080 },
-    { "typ": "prani", "replika": "09", "polozky": [
-      { "emoji": "🐯", "jmeno": "@studiolevonsk", "slovo": "tygr" },
-      { "emoji": "🐒", "jmeno": "@ANDR1XCZ", "slovo": "opice" },
-      { "emoji": "🦜", "jmeno": "@P.Provazek", "slovo": "papoušek" },
-      { "emoji": "🦅", "jmeno": "@Zdenda-v5u", "slovo": "orel" },
-      { "emoji": "🦫", "jmeno": "@bublinka_1super", "slovo": "kapybara" } ],
-      "razitko": { "text": "ZATÍM NE 😅", "slovo": "nemáme" } },
-    { "typ": "ab", "replika": "11", "a": "NOVÉ<br>KLECE", "b": "NOVÁ<br>PODLAHA", "slovo_a": "áčko", "slovo_b": "béčko" },
-    { "typ": "napis", "replika": "11", "slovo": "písmeno", "text": "JEN <span class=\"hl\">A</span>, NEBO <span class=\"hl\">B</span>! ☝️", "trvani": 1.6 },
-    { "typ": "konec", "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇", "a": "NOVÉ<br>KLECE", "b": "NOVÁ<br>PODLAHA" }
-  ]
+    {
+      "typ": "penize",
+      "replika": "01",
+      "od": 0.4,
+      "zdroje": [
+        {
+          "text": "YOUTUBE",
+          "castka": 11420,
+          "barva": "#e5302b",
+          "x": 330,
+          "y": 420,
+          "rot": -4,
+          "minci": 7
+        },
+        {
+          "text": "INSTAGRAM",
+          "castka": 20100,
+          "barva": "#c13584",
+          "x": 740,
+          "y": 580,
+          "rot": 3,
+          "minci": 9
+        },
+        {
+          "text": "TIKTOK",
+          "castka": 360,
+          "barva": "#1b1b1f",
+          "x": 330,
+          "y": 740,
+          "rot": -2,
+          "minci": 2
+        }
+      ]
+    },
+    {
+      "typ": "vyhra",
+      "replika": "02",
+      "slovo": "áčko",
+      "pismeno": "A",
+      "text": "OPRAVÍME<br>STŘECHU",
+      "razitko": "VYHRÁLO! 95 %"
+    },
+    {
+      "typ": "panel",
+      "replika": "04",
+      "od": 0.2,
+      "do": 4.9,
+      "data": {
+        "Budova": 1,
+        "Klece": 1,
+        "Výběh": 1,
+        "Veterina": 0
+      },
+      "zmena": {
+        "Budova": [
+          1,
+          2,
+          "dali"
+        ]
+      }
+    },
+    {
+      "typ": "napis",
+      "replika": "05",
+      "slovo": "nájemníky",
+      "text": "PRVNÍ <span class=\"hl\">NÁJEMNÍCI!</span>",
+      "trvani": 1.6
+    },
+    {
+      "typ": "odecet",
+      "replika": "08",
+      "slovo": "granule",
+      "na": 1080
+    },
+    {
+      "typ": "prani",
+      "replika": "09",
+      "polozky": [
+        {
+          "emoji": "🐯",
+          "jmeno": "@studiolevonsk",
+          "slovo": "tygr"
+        },
+        {
+          "emoji": "🐒",
+          "jmeno": "@ANDR1XCZ",
+          "slovo": "opice"
+        },
+        {
+          "emoji": "🦜",
+          "jmeno": "@P.Provazek",
+          "slovo": "papoušek"
+        },
+        {
+          "emoji": "🦅",
+          "jmeno": "@Zdenda-v5u",
+          "slovo": "orel"
+        },
+        {
+          "emoji": "🦫",
+          "jmeno": "@bublinka_1super",
+          "slovo": "kapybara"
+        }
+      ],
+      "razitko": {
+        "text": "ZATÍM NE 😅",
+        "slovo": "nemáme"
+      }
+    },
+    {
+      "typ": "ab",
+      "replika": "11",
+      "a": "NOVÉ<br>KLECE",
+      "b": "NOVÁ<br>PODLAHA",
+      "slovo_a": "áčko",
+      "slovo_b": "béčko"
+    },
+    {
+      "typ": "napis",
+      "replika": "11",
+      "slovo": "písmeno",
+      "text": "JEN <span class=\"hl\">A</span>, NEBO <span class=\"hl\">B</span>! ☝️",
+      "trvani": 1.6
+    },
+    {
+      "typ": "konec",
+      "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇",
+      "a": "NOVÉ<br>KLECE",
+      "b": "NOVÁ<br>PODLAHA"
+    }
+  ],
+  "volba": {
+    "A": {
+      "id": "kotce",
+      "popis": "nové klece"
+    },
+    "B": {
+      "id": "budova",
+      "popis": "nová podlaha"
+    }
+  }
 }
