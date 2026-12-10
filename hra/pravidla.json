@@ -41,7 +41,7 @@
     },
     "budova": {
       "nazev": "Budova",
-      "zaklad": 25000,
+      "zaklad": 11250,
       "rust": 1.6,
       "efekt": "bouřky a vytopení levnější o 8 % za úroveň"
     }

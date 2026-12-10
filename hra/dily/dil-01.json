@@ -91,5 +91,11 @@
     }
   ],
   "zlata_kost": false,
-  "_vyber_zvirat": "Ručně podle uživatele: pes Patrik místo štěňat (@ElenaSamkova-r3g)."
+  "_vyber_zvirat": "Ručně podle uživatele: pes Patrik místo štěňat (@ElenaSamkova-r3g).",
+  "vydaje": [
+    {
+      "popis": "granule, pelíšky a deky do klecí",
+      "castka": 2000
+    }
+  ]
 }

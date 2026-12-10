@@ -640,6 +640,11 @@ def cmd_dil(pr, args):
     # 7) stavby z fronty
     zaplat_frontu(pr, stav, zaznam)
 
+    # 8) drobné výdaje dílu (granule, pelíšky…) – ručně v dil-XX.json: "vydaje": [{"popis": "...", "castka": 2000}]
+    for v in dil.get("vydaje", []):
+        stav["kasa"] -= v["castka"]
+        zaznam.append(f"  - {v['popis']}: {kc(v['castka'])}")
+
     if stav["kasa"] < 0:
         zaznam.append(f"‼ Útulek je v mínusu {kc(stav['kasa'])} – dluh (příběh: starosta se směje…)")
 

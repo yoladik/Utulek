@@ -1,10 +1,10 @@
 {
-  "kasa": 0.0,
+  "kasa": 1080.0,
   "stavby": {
     "kotce": 1,
     "vybeh": 1,
     "veterina": 0,
-    "budova": 1
+    "budova": 2
   },
   "projekty": [],
   "zvirata": [
@@ -53,23 +53,14 @@
       "autor": "@ValenCzech"
     }
   ],
-  "fronta": [
-    {
-      "id": "budova",
-      "typ": "stavba",
-      "uroven": 2,
-      "nazev": "Budova 2/10",
-      "cena": 40000,
-      "zaplaceno": 21080.0
-    }
-  ],
+  "fronta": [],
   "odehrane_dily": [
     1
   ],
   "historie": [
     {
       "dil": 1,
-      "kasa": 0.0,
+      "kasa": 1080.0,
       "prijem": 31880.0,
       "vitez": "A"
     }

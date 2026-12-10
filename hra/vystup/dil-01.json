@@ -11,7 +11,7 @@
   "pasivni_prijem": 0,
   "provoz": 2500.0,
   "pohromy": 0,
-  "kasa_po": 0.0,
+  "kasa_po": 1080.0,
   "hlasovani": {
     "po_platformach": {
       "instagram": {
@@ -47,14 +47,15 @@
   },
   "udalosti": [
     "🗳  Vyhrálo A (opravit střechu) – většinou, 95 % : 5 %",
-    "+ Do stavby: Budova 2/10 za 40 000 Kč",
+    "+ Do stavby: Budova 2/10 za 18 000 Kč",
     "✓ Nastěhoval se @lenkaslezakova3136 (kočka), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @studio_kammi4573 (kočka), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @KlaudiaBestSMP (králík), vstupní prohlídka 800 Kč",
     "✓ Nastěhoval se @Martin-n6x4p (pes), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @LOSThamster11 (pes), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @ValenCzech (liška), vstupní prohlídka 1 500 Kč",
-    "… Budova 2/10: zaplaceno 21 080 Kč z 40 000 Kč (chybí 18 920 Kč)"
+    "🔨 Hotovo: Budova 2/10",
+    "  - granule, pelíšky a deky do klecí: 2 000 Kč"
   ],
   "zlata_kost": null,
   "nova_zvirata": [
@@ -101,18 +102,9 @@
     "Klece": 1,
     "Výběh": 1,
     "Veterina": 0,
-    "Budova": 1,
+    "Budova": 2,
     "Obyvatelé": 9
   },
   "pocet_zvirat": 7,
-  "rozestaveno": [
-    {
-      "id": "budova",
-      "typ": "stavba",
-      "uroven": 2,
-      "nazev": "Budova 2/10",
-      "cena": 40000,
-      "zaplaceno": 21080.0
-    }
-  ]
+  "rozestaveno": []
 }
