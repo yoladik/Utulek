@@ -296,17 +296,36 @@ if (STAV) {
     if (!c) continue;
     c.zv.push(z); c.volno -= m;
   }
-  const barvyPsu = [{ telo: '#c98a4b', tmava: '#7a4a22', cumak: '#f1d3ad' }, { telo: '#f2ede4', tmava: '#3a3a3a', cumak: '#ffffff', flicky: true }];
-  const barvyKocek = [{ telo: '#f0a04b', prouzek: '#c9752a' }, { telo: '#8d8f96', prouzek: '#5d5f66' }];
-  let ip = 0, ik = 0;
+  // každé zvíře jinak (vzhled podle jména, dva stejné nikdy vedle sebe); psi NESMÍ vypadat jako Ferda (hnědý s páskou)
+  const PSI = [
+    { telo: '#2b2b2e', tmava: '#2b2b2e', cumak: '#f4efe6', usi: 'svesene', obojek: '#3f8fe6' },                       // černý labrador
+    { telo: '#f2ede4', tmava: '#3a3a3a', cumak: '#ffffff', usi: 'stojate', skvrny: [[0.32, 0.78, 0.1], [-0.32, 0.62, -0.25], [0.1, 0.99, -0.3], [-0.2, 0.9, 0.25]], obojek: '#e5484d' },   // dalmatin
+    { telo: '#9aa3ad', tmava: '#3d4249', cumak: '#ffffff', usi: 'stojate', maska: '#3d4249', obojek: '#46c25a' },   // husky
+    { telo: '#f2cf7a', tmava: '#d9a94a', cumak: '#fff2cf', usi: 'svesene', obojek: '#8a4fe0', velikost: 1.08 },    // zlatý retrívr
+    { telo: '#8f8f8f', tmava: '#5c5c5c', cumak: '#d9d9d9', usi: 'svesene', vousy: '#d9d9d9', obojek: '#f5b82e', velikost: 0.9 },  // knírač
+  ];
+  const KOCKY = [
+    { telo: '#f0a04b', prouzek: '#c9752a' },                                                    // zrzavá mourovatá
+    { telo: '#2a2a2d', prouzek: '#2a2a2d', tlapky: '#ffffff', bryndak: '#ffffff', spickaOcasu: '#2a2a2d' },   // černá s ponožkami
+    { telo: '#f4f1ea', prouzek: '#f4f1ea', skvrny: [[0.15, 0.05, '#d9822b'], [-0.2, -0.1, '#2a2a2d']] },          // tříbarevná
+    { telo: '#8d8f96', prouzek: '#5d5f66' },                                                    // šedá mourovatá
+    { telo: '#f4f1ea', prouzek: '#e6e1d6' },                                                    // bílá
+  ];
+  const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const pouzite = { pes: new Set(), kocka: new Set() };
+  const vzhled = (druh, jmeno, sada) => {
+    let i = hash(jmeno) % sada.length;
+    while (pouzite[druh].has(i) && pouzite[druh].size < sada.length) i = (i + 1) % sada.length;
+    pouzite[druh].add(i); return sada[i];
+  };
   for (const c of klece) {
     c.k.cedule.visible = false;
     const n = c.zv.length;
     c.zv.forEach((z, i) => {
       const x = c.k.k.position.x + (n === 2 ? (i ? 0.5 : -0.5) : 0), zz = -3.75;
       let o;
-      if (z.druh === 'pes') o = postavPsa(scene, x, 0.14, zz, 0.15 - i * 0.3, barvyPsu[ip++ % 2]);
-      else if (z.druh === 'kocka') o = postavKocku(scene, x, 0.16, zz, 0.3, barvyKocek[ik++ % 2]);
+      if (z.druh === 'pes') o = postavPsa(scene, x, 0.14, zz, 0.15 - i * 0.3, vzhled('pes', z.jmeno, PSI));
+      else if (z.druh === 'kocka') o = postavKocku(scene, x, 0.16, zz, i ? -0.4 : 0.3, vzhled('kocka', z.jmeno, KOCKY));
       else if (z.druh === 'kralik') o = postavKralika(scene, x, 0.14, zz, -0.2);
       else if (z.druh === 'liska') o = postavFenka(scene, x, 0.14, zz, 0.25);
       else if (z.druh === 'morce') o = postavMorce(scene, x, 0.14, zz, 0.2);

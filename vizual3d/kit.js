@@ -343,8 +343,19 @@ export function postavPsa(parent, x, y, z, ry, b = {}) {
     box(hlava, 0.15, 0.17, 0.04, '#ffffff', sx, 0.3, 0.32);
     box(hlava, 0.08, 0.1, 0.04, '#1d1d1d', sx, 0.28, 0.345);
   }
-  box(hlava, 0.12, 0.3, 0.22, tmava, -0.36, 0.42, 0, 0, 0, -0.35);      // stojaté uši
-  box(hlava, 0.12, 0.3, 0.22, tmava, 0.36, 0.42, 0, 0, 0, 0.35);
+  const barvaUsi = b.usiBarva || tmava;
+  if (b.usi === 'svesene') {                                             // svěšené uši
+    box(hlava, 0.12, 0.42, 0.24, barvaUsi, -0.37, 0.12, 0, 0, 0, 0.2);
+    box(hlava, 0.12, 0.42, 0.24, barvaUsi, 0.37, 0.12, 0, 0, 0, -0.2);
+  } else {                                                               // stojaté uši
+    box(hlava, 0.12, 0.3, 0.22, barvaUsi, -0.36, 0.42, 0, 0, 0, -0.35);
+    box(hlava, 0.12, 0.3, 0.22, barvaUsi, 0.36, 0.42, 0, 0, 0, 0.35);
+  }
+  if (b.maska) box(hlava, 0.64, 0.2, 0.56, b.maska, 0, 0.36, 0.02, 0, 0, 0, { obrys: false });    // tmavé temeno (husky)
+  if (b.vousy) box(hlava, 0.4, 0.14, 0.1, b.vousy, 0, -0.08, 0.56);         // vousy (knírač)
+  for (const [sx, sy, sz] of b.skvrny || []) box(p, 0.12, 0.14, 0.14, b.skvrnaBarva || '#1d1d1d', sx, sy, sz, 0, 0, 0, { obrys: false });
+  if (b.obojek) box(p, 0.5, 0.1, 0.18, b.obojek, 0, 0.88, 0.5);
+  if (b.velikost) p.scale.setScalar(b.velikost);
   return { root: p, ocas, hlava };
 }
 
@@ -365,7 +376,10 @@ export function postavKocku(parent, x, y, z, ry, b = {}) {
   box(hlava, 0.07, 0.05, 0.04, '#e86a6a', 0, 0.0, 0.2);
   const ocas = group(k, -0.38, 0.12, 0.1);
   box(ocas, 0.12, 0.12, 0.55, telo, 0, 0, 0.2, 0, 0.3, 0);
-  box(ocas, 0.12, 0.12, 0.12, prouzek, 0.1, 0, 0.46);
+  box(ocas, 0.12, 0.12, 0.12, b.spickaOcasu || prouzek, 0.1, 0, 0.46);
+  if (b.tlapky) for (const fx of [0.3, 0.12]) box(k, 0.14, 0.08, 0.16, b.tlapky, fx, 0.04, 0.3, 0, 0, 0, { obrys: false });   // bílé ponožky
+  if (b.bryndak) box(hlava, 0.3, 0.14, 0.05, b.bryndak, 0, -0.12, 0.19, 0, 0, 0, { obrys: false });
+  for (const [sx, sz, c] of b.skvrny || []) box(k, 0.24, 0.05, 0.22, c, sx, 0.4, sz, 0, 0, 0, { obrys: false });
   return { root: k, ocas, hlava };
 }
 

@@ -31,7 +31,7 @@ spouštěj až po schválení náhledu. Referenční obrázky: `reference/` (ved
   **Bydlí ve své boudě před útulkem (venku), ne v kleci** – nezabírá místo v klecích (`"bydli": "bouda"`).
 - **Starosta** – opakovaný gag, je proti. Obtloustlý, šedý oblek, trikolóra (šerpa), pleš s šedým věnečkem, knír,
   zamračený, desky s lejstry. Hlas **Honza Bílek** `kOWmvbNszhdJeaeyEzJB` (má v nahrávce šum → filtr v `hra/hlasy.json`).
-- Zvířata od diváků: jmenovka s @jménem na kleci. V útulku smí být **jen zvířata, která reálně jsou ve stavu hry**
+- Zvířata od diváků: jmenovka s @jménem nad klecí. **Každé zvíře vypadá jinak** (vzhled podle jména, sady PSI/KOCKY ve `vnitrek.js`) a **žádný pes nesmí vypadat jako Ferda** (hnědý s páskou). V útulku smí být **jen zvířata, která reálně jsou ve stavu hry**
   (díl 1 = jen Ferda, klece prázdné!).
 
 ## Vizuál – pravidla, na která uživatel upozornil
