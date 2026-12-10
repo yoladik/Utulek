@@ -5,7 +5,7 @@ Stav po dílu 1: kasa vybrala 29 380 Kč, vyhrála **střecha** (A, 95 %) → **
 králík @KlaudiaBestSMP, pes @Martin-n6x4p, **pes Patrik** @LOSThamster11, fenek @ValenCzech (vstupní prohlídky 8 300 Kč).
 Za 2 000 Kč granule, pelíšky a deky do klecí. **V kase zbylo 1 080 Kč.** Klece plné (3,75/4).
 Nesplněná přání: tygr, opice, papoušek, orel, kapybara.
-Nová volba: **A = nové klece** (Klece 2/10 za 32 000 Kč, +4 místa) · **B = veterina** (Veterina 1/10 za 30 000 Kč, levnější provoz).
+Nová volba: **A = nové klece** (Klece 2/10 za 32 000 Kč, +4 místa) · **B = nová podlaha** (Budova 3/10 za 29 000 Kč – nové dlaždice, pryč s bordelem).
 
 ## HONZA
 01 *(nadšeně, nevěří)* Lidi… vy jste za dva dny poslali přes dvacet devět tisíc korun! To je šílený!
@@ -24,7 +24,7 @@ Nová volba: **A = nové klece** (Klece 2/10 za 32 000 Kč, +4 místa) · **B = 
 10 *(bručí, rozhořčeně)* Mladej muži! Šest zvířat… a tenhle pes mi furt nosí kladivo! Vy tu chcete mít zoo?!
 
 ## HONZA
-11 *(do kamery, jasně)* Klece jsou plný. Takže hlasujte! Áčko: nové klece, ať se vejdou další zvířata. Béčko: veterina, ať jsou všichni zdraví. Napište jenom jedno písmeno!
+11 *(do kamery, jasně)* Klece jsou plný. Takže hlasujte! Áčko: nové klece, ať se vejdou další zvířata. Béčko: nová podlaha, ať tu není takovej bordel. Napište jenom jedno písmeno!
 12-YT *(tajemně)* A do komentářů napište, jaký zvíře byste chtěli bejt. Příště losujeme znova!
 12-TT *(tajemně)* A jestli chcete bydlet v útulku… mrkněte do profilu!
 13 *(unaveně, k Ferdovi)* Ferdo… kladivo.
