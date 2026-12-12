@@ -5,7 +5,7 @@ Stav po dílu 2: kasa vybrala **157 010 Kč** (TikTok sám 103 090 Kč!), provoz
 (Budova 3/10 za 36 000 Kč) – podlaha čistá, **zdi zůstávají rozbité** (opraví se až Budova 4).
 Nastěhovalo se 8 zvířat (vstupní prohlídky 7 900 Kč): zajíc **Patrik Kapustička** (@tmatias250), oranžová kočka (@a_eberhartovaaa),
 jorkšír **Tomas** (@kukirin_driver – na památku jeho pejska), křeček Aleš, králík Ráš, jezevčík (@SamuelZuskin),
-surikata (@janamacikova7541), morče Bublina. Bez psa Lacka a bez další kočky (rozhodnutí autora). **V kase zbylo 77 520 Kč.** Klece skoro plné (7,35/8). Zvířat 15 i s Ferdou.
+surikata (@janamacikova7541), morče Bublina. Bez psa Lacka a bez další kočky (rozhodnutí autora). Granule a pelíšky pro nováčky 3 000 Kč. **V kase zbylo 74 520 Kč.** Klece skoro plné (7,35/8). Zvířat 15 i s Ferdou.
 Nesplněná přání: tygr, panda, kapybara, rybičky, ovčák Attila, husky Buck…
 Nová volba: **A = další klece** (Klece 3/10, víc místa pro nováčky) · **B = výběh venku** (Výběh 2/10, zvířata můžou ven běhat).
 
@@ -18,6 +18,7 @@ Nová volba: **A = další klece** (Klece 3/10, víc místa pro nováčky) · **
 05 *(rozjasní se)* Ale hlavně… máme osm nových nájemníků!
 06 *(vřele)* Zajíc Patrik Kapustička… a jorkšír Tomas. Ten je tu na památku pejska, kterej jednomu z vás umřel. Tady se bude mít dobře.
 07 *(rychle, vesele)* Surikata, morče Bublina, křeček Aleš, králík Ráš, jezevčík… a jedna oranžová kočička!
+07b *(spokojeně)* A všem jsem koupil granule a nový pelíšky.
 08 *(s úsměvem, bezradně)* Tygr, panda, kapybara a rybičky… na ty pořád nemáme.
 
 ## STAROSTA

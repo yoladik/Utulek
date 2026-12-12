@@ -121,5 +121,11 @@
       "poznamka": "jorkšír, na památku pejska, co mu umřel",
       "text": "Tomas prosím pejska yorkšir umřel mi."
     }
+  ],
+  "vydaje": [
+    {
+      "popis": "granule a pelíšky pro nováčky",
+      "castka": 3000
+    }
   ]
 }
