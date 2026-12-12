@@ -325,7 +325,7 @@ if (STAV) {
     { telo: '#f4f1ea', prouzek: '#e6e1d6' },                                                    // bílá
   ];
   // zvířata s konkrétním vzhledem (podle komentáře diváka)
-  const JORKSIR = { telo: '#6e7c8c', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#e9c48f', usi: 'stojate', masle: '#e5484d', velikost: 0.62 };
+  const JORKSIR = { telo: '#a3adb8', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#efcf9c', nohyBarva: '#d9a35b', hrud: '#d9a35b', usi: 'stojate', masle: '#e5484d', velikost: 0.62 };
   const JEZEVCIK = { telo: '#7a3f1d', tmava: '#5a2c12', cumak: '#a8643a', usi: 'svesene', obojek: '#f5b82e', meritko: [0.72, 0.62, 1.22] };
   const PODLE_JMENA = { '@kukirin_driver': JORKSIR, '@SamuelZuskin': JEZEVCIK, '@a_eberhartovaaa': { telo: '#f0a04b', prouzek: '#c9752a' } };
   const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);

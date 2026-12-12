@@ -330,7 +330,8 @@ export function postavPsa(parent, x, y, z, ry, b = {}) {
   const telo = b.telo || '#e9e2d6', tmava = b.tmava || '#4a4a4a', cumak = b.cumak || '#f4efe6';
   const p = group(parent, x, y, z, ry);
   box(p, 0.62, 0.55, 1.05, telo, 0, 0.7, 0);
-  for (const [fx, fz] of [[-0.2, 0.35], [0.2, 0.35], [-0.2, -0.35], [0.2, -0.35]]) box(p, 0.18, 0.5, 0.2, telo, fx, 0.25, fz);
+  for (const [fx, fz] of [[-0.2, 0.35], [0.2, 0.35], [-0.2, -0.35], [0.2, -0.35]]) box(p, 0.18, 0.5, 0.2, b.nohyBarva || telo, fx, 0.25, fz);
+  if (b.hrud) box(p, 0.5, 0.3, 0.12, b.hrud, 0, 0.62, 0.5, 0, 0, 0, { obrys: false });      // světlá hruď
   if (b.flicky) for (const [fx, fy, fz] of [[0.32, 0.8, 0.1], [-0.32, 0.65, -0.25], [0.1, 0.98, -0.3]]) box(p, 0.08, 0.22, 0.26, tmava, fx, fy, fz);
   const ocas = group(p, 0, 0.88, -0.52);
   box(ocas, 0.12, 0.12, 0.45, telo, 0, 0.15, -0.12, -1.0, 0, 0);
