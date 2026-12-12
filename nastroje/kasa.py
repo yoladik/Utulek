@@ -619,6 +619,9 @@ def cmd_dil(pr, args):
             stav["kasa"] += pr["poplatek_za_adopci"]
             zaznam.append(f"🏠 {jmeno} našel domov (+{kc(pr['poplatek_za_adopci'])})")
 
+    # 5b) nejdřív se postaví odhlasované stavby (nové klece = víc místa pro nováčky)
+    zaplat_frontu(pr, stav, zaznam)
+
     # 6) zlatá kost a nová zvířata – jen z komentářů na YouTube
     zdroj = pr.get("zvirata_jen_z", "youtube")
     yt_kom = komentare_platformy(dil, zdroj)

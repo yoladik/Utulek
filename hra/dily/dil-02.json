@@ -1,6 +1,6 @@
 {
   "dil": 2,
-  "_poznamka": "12. 12. – YT z YouTube Studia (253 lajků, 121 komentářů = 102 lidí, +117 odběratelů, 10 sdílení). TikTok vše 1 (jako minule). FB 0. Čeká se na IG.",
+  "_poznamka": "12. 12. – YT z YouTube Studia (253 lajků, 121 komentářů = 102 lidí, +117 odběratelů, 10 sdílení). TikTok vše 1 (jako minule). FB 0. Čeká se na IG. IG: 244 lajků, 88 komentářů (~49 lidí), 18 repostů + 12 sdílení, sledující 55 → 125 (+70), hlasy A17 B9.",
   "statistiky": {
     "youtube": {
       "lajky": 253,
@@ -8,7 +8,12 @@
       "sdileni": 10,
       "followy": 117
     },
-    "instagram": null,
+    "instagram": {
+      "lajky": 244,
+      "komentare": 49,
+      "sdileni": 30,
+      "followy": 70
+    },
     "tiktok": {
       "lajky": 1,
       "komentare": 1,
@@ -36,7 +41,12 @@
     "soubory": {
       "youtube": "hra/komentare/dil-02-yt.csv"
     },
-    "hlasy": {}
+    "hlasy": {
+      "instagram": {
+        "A": 17,
+        "B": 9
+      }
+    }
   },
   "nakupy": [],
   "pohromy": [],
