@@ -1,5 +1,5 @@
 {
-  "kasa": 76020.0,
+  "kasa": 77420.0,
   "stavby": {
     "kotce": 2,
     "vybeh": 1,
@@ -58,17 +58,26 @@
       "jmeno": "Patrik Kapustička",
       "druh": "kralik",
       "od_dilu": 2,
-      "autor": "@Tmatias250",
+      "autor": "@tmatias250",
       "prezdivka": "Patrik Kapustička",
       "platforma": "tiktok"
     },
     {
-      "jmeno": "@a_eberhartovaa",
+      "jmeno": "@a_eberhartovaaa",
       "druh": "kocka",
       "od_dilu": 2,
-      "autor": "@a_eberhartovaa",
+      "autor": "@a_eberhartovaaa",
       "barva": "oranzova",
       "platforma": "instagram"
+    },
+    {
+      "jmeno": "Tomas",
+      "druh": "pes",
+      "od_dilu": 2,
+      "autor": "@kukirin_driver",
+      "poznamka": "jorkšír, na památku pejska, co mu umřel",
+      "prezdivka": "Tomas",
+      "platforma": "tiktok"
     },
     {
       "jmeno": "@lenkagaviotaholubova4829",
@@ -93,24 +102,6 @@
       "druh": "pes",
       "od_dilu": 2,
       "autor": "@LackoHarkabus"
-    },
-    {
-      "jmeno": "@janamacikova7541",
-      "druh": "surikata",
-      "od_dilu": 2,
-      "autor": "@janamacikova7541"
-    },
-    {
-      "jmeno": "@NatalieAnniePíšťková",
-      "druh": "morce",
-      "od_dilu": 2,
-      "autor": "@NatalieAnniePíšťková"
-    },
-    {
-      "jmeno": "@klosta17",
-      "druh": "kocka",
-      "od_dilu": 2,
-      "autor": "@klosta17"
     }
   ],
   "fronta": [],
@@ -127,7 +118,7 @@
     },
     {
       "dil": 2,
-      "kasa": 76020.0,
+      "kasa": 77420.0,
       "prijem": 157010.0,
       "vitez": "A"
     }
