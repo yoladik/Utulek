@@ -1,6 +1,6 @@
 {
   "dil": 2,
-  "_poznamka": "12. 12. – YT z YouTube Studia (253 lajků, 121 komentářů = 102 lidí, +117 odběratelů, 10 sdílení). TikTok vše 1 (jako minule). FB 0. Čeká se na IG. IG: 244 lajků, 88 komentářů (~49 lidí), 18 repostů + 12 sdílení, sledující 55 → 125 (+70), hlasy A17 B9. TT: 8434 zhl., 729 lajků, 291 komentářů (~250 lidí bez duplicit a mých odpovědí), 171 sdílení, 68 uložení, +331 sledujících (335 celkem), hlasy ze screenů A62 B85. Natvrdo: zajíc Patrik Kapustička (TT) a oranžová kočka @a_eberhartovaaa.",
+  "_poznamka": "12. 12. – YT z YouTube Studia (253 lajků, 121 komentářů = 102 lidí, +117 odběratelů, 10 sdílení). TikTok vše 1 (jako minule). FB 0. Čeká se na IG. IG: 244 lajků, 88 komentářů (~49 lidí), 18 repostů + 12 sdílení, sledující 55 → 125 (+70), hlasy A17 B9. TT: 8434 zhl., 729 lajků, 291 komentářů (~250 lidí bez duplicit a mých odpovědí), 171 sdílení, 68 uložení, +331 sledujících (335 celkem), hlasy ze screenů A62 B85. Natvrdo: zajíc Patrik Kapustička (TT) a oranžová kočka @a_eberhartovaaa. Výběr zvířat zafixovaný ručně (bez psa Lacka a bez další kočky – jen oranžová).",
   "statistiky": {
     "youtube": {
       "lajky": 253,
@@ -57,7 +57,43 @@
   ],
   "pohromy": [],
   "adopce": [],
-  "nova_zvirata": "auto",
+  "nova_zvirata": [
+    {
+      "jmeno": "@lenkagaviotaholubova4829",
+      "autor": "@lenkagaviotaholubova4829",
+      "druh": "krecek",
+      "text": "A  Tarbík Aleš pls 😢",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Monster-z6p",
+      "autor": "@Monster-z6p",
+      "druh": "kralik",
+      "text": "Králík🐇 Ráš",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@SamuelZuskin",
+      "autor": "@SamuelZuskin",
+      "druh": "pes",
+      "text": "Hrubosrstý jazvecik",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@janamacikova7541",
+      "autor": "@janamacikova7541",
+      "druh": "surikata",
+      "text": "Za jeden like dostaneš zvíře surikatu",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@NatalieAnniePíšťková",
+      "autor": "@NatalieAnniePíšťková",
+      "druh": "morce",
+      "text": "Morče Bublina pls",
+      "platforma": "youtube"
+    }
+  ],
   "zlata_kost": false,
   "zvirata_navic": [
     {
@@ -85,8 +121,5 @@
       "poznamka": "jorkšír, na památku pejska, co mu umřel",
       "text": "Tomas prosím pejska yorkšir umřel mi."
     }
-  ],
-  "vynechat": [
-    "@LackoHarkabus"
   ]
 }

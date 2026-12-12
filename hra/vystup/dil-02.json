@@ -11,7 +11,7 @@
   "pasivni_prijem": 0,
   "provoz": 4670.0,
   "pohromy": 0,
-  "kasa_po": 76020.0,
+  "kasa_po": 77520.0,
   "hlasovani": {
     "po_platformach": {
       "instagram": {
@@ -62,12 +62,7 @@
     "✓ Nastěhoval se @Monster-z6p (králík), vstupní prohlídka 800 Kč",
     "✓ Nastěhoval se @SamuelZuskin (pes), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @janamacikova7541 (surikata), vstupní prohlídka 800 Kč",
-    "✓ Nastěhoval se @NatalieAnniePíšťková (morče), vstupní prohlídka 600 Kč",
-    "✓ Nastěhoval se @klosta17 (kočka), vstupní prohlídka 1 500 Kč",
-    "✗ @MatějT-l8z chce být tygr – chybí Pavilon šelem (háček do videa)",
-    "✗ @Fridek-g6i chce být pes – v Klece není místo (háček do videa)",
-    "✗ @Kubi_cola chce být pes – v Klece není místo (háček do videa)",
-    "  … a dalších 22 nesplněných přání"
+    "✓ Nastěhoval se @NatalieAnniePíšťková (morče), vstupní prohlídka 600 Kč"
   ],
   "zlata_kost": null,
   "nova_zvirata": [
@@ -100,118 +95,46 @@
       "jmeno": "@lenkagaviotaholubova4829",
       "autor": "@lenkagaviotaholubova4829",
       "druh": "krecek",
-      "text": "A  Tarbík Aleš pls 😢"
+      "text": "A  Tarbík Aleš pls 😢",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@Monster-z6p",
       "autor": "@Monster-z6p",
       "druh": "kralik",
-      "text": "Králík🐇 Ráš"
+      "text": "Králík🐇 Ráš",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@SamuelZuskin",
       "autor": "@SamuelZuskin",
       "druh": "pes",
-      "text": "Hrubosrstý jazvecik"
+      "text": "Hrubosrstý jazvecik",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@janamacikova7541",
       "autor": "@janamacikova7541",
       "druh": "surikata",
-      "text": "Za jeden like dostaneš zvíře surikatu"
+      "text": "Za jeden like dostaneš zvíře surikatu",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@NatalieAnniePíšťková",
       "autor": "@NatalieAnniePíšťková",
       "druh": "morce",
-      "text": "Morče Bublina pls"
-    },
-    {
-      "jmeno": "@klosta17",
-      "autor": "@klosta17",
-      "druh": "kocka",
-      "text": "A Kočka jménem klosta17"
+      "text": "Morče Bublina pls",
+      "platforma": "youtube"
     }
   ],
-  "nesplnena_prani": [
-    {
-      "jmeno": "@MatějT-l8z",
-      "autor": "@MatějT-l8z",
-      "druh": "tygr",
-      "text": "A,tigr",
-      "duvod": "chybí Pavilon šelem"
-    },
-    {
-      "jmeno": "@Fridek-g6i",
-      "autor": "@Fridek-g6i",
-      "druh": "pes",
-      "text": "Prosím psa buldočka čierneho",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@Kubi_cola",
-      "autor": "@Kubi_cola",
-      "druh": "pes",
-      "text": "Můžu ti tam dát mého psa maxíka virtuálního ?😊",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@jitkavondrakova7246",
-      "autor": "@jitkavondrakova7246",
-      "druh": "kapybara",
-      "text": "A kapybara",
-      "duvod": "chybí Stáj"
-    },
-    {
-      "jmeno": "@martinnovak-ku8rk",
-      "autor": "@martinnovak-ku8rk",
-      "druh": "panda",
-      "text": "Pandu",
-      "duvod": "chybí Pavilon šelem"
-    },
-    {
-      "jmeno": "@MilanLukač-r1x",
-      "autor": "@MilanLukač-r1x",
-      "druh": "tygr",
-      "text": "A já bych chtěl být led nebo tygr",
-      "duvod": "chybí Pavilon šelem"
-    },
-    {
-      "jmeno": "@KristianVacha",
-      "autor": "@KristianVacha",
-      "druh": "ryba",
-      "text": "Prosím rybička",
-      "duvod": "chybí Akvárium"
-    },
-    {
-      "jmeno": "@ВіталіяМельник-б5з",
-      "autor": "@ВіталіяМельник-б5з",
-      "druh": "ryba",
-      "text": "Hej uděllame tak aby si mohl udělat nové klece a podlahu sleduju tě od začàtku dáme to a dej ještě rybičky",
-      "duvod": "chybí Akvárium"
-    },
-    {
-      "jmeno": "@SKJundrov20",
-      "autor": "@SKJundrov20",
-      "druh": "pes",
-      "text": "A prosím Dej tam Německého ovčáka ATTILU prosím",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@ytbvikuska.1710",
-      "autor": "@ytbvikuska.1710",
-      "druh": "pes",
-      "text": "B prosím Red Sibírsky husky menom Buck Ďakujem vopred 🫶",
-      "duvod": "v Klece není místo"
-    }
-  ],
+  "nesplnena_prani": [],
   "ukazatele": {
     "Klece": 2,
     "Výběh": 1,
     "Veterina": 0,
     "Budova": 3,
-    "Obyvatelé": 10
+    "Obyvatelé": 9
   },
-  "pocet_zvirat": 16,
+  "pocet_zvirat": 15,
   "rozestaveno": []
 }

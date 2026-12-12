@@ -507,7 +507,7 @@ def vyres_zlatou_kost(pr, stav, dil, yt_kom, cislo, zaznam):
     return vysledek
 
 
-def nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam):
+def nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam, vynechat=frozenset()):
     """Losuje z přání na YouTube, dokud nenastěhuje max. počet. Vrací (nastěhovaní, nesplněná přání)."""
     kandidati, videni = [], set()
     for k in yt_kom:
@@ -522,6 +522,8 @@ def nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam):
     random.Random(f"zvirata-{cislo}").shuffle(kandidati)
     nastehovani, nesplnena = [], []
     for kand in kandidati:
+        if kand["autor"] in vynechat:          # ručně vyřazení až po losu, ať se pořadí ostatních nezmění
+            continue
         if pr.get("max_novych_zvirat_za_dil") and len(nastehovani) >= pr["max_novych_zvirat_za_dil"]:
             break
         duvod = zkus_nastehovat(pr, stav, kand, cislo, zaznam, tichy_neuspech=True)
@@ -636,8 +638,7 @@ def cmd_dil(pr, args):
     nova = dil.get("nova_zvirata", "auto")
     nesplnena = []
     if nova == "auto":
-        pr_los = dict(pr, vylouceni_autori=list(pr.get("vylouceni_autori", [])) + dil.get("vynechat", []))
-        nova, nesplnena = nova_zvirata_z_youtube(pr_los, stav, yt_kom, cislo, zaznam)
+        nova, nesplnena = nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam, set(dil.get("vynechat", [])))
     else:
         if pr.get("max_novych_zvirat_za_dil") and len(nova) > pr["max_novych_zvirat_za_dil"]:
             zaznam.append(f"! Max {pr['max_novych_zvirat_za_dil']} nová zvířata za díl, zbytek čeká.")

@@ -1,5 +1,5 @@
 {
-  "kasa": 76020.0,
+  "kasa": 77520.0,
   "stavby": {
     "kotce": 2,
     "vybeh": 1,
@@ -83,37 +83,36 @@
       "jmeno": "@lenkagaviotaholubova4829",
       "druh": "krecek",
       "od_dilu": 2,
-      "autor": "@lenkagaviotaholubova4829"
+      "autor": "@lenkagaviotaholubova4829",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@Monster-z6p",
       "druh": "kralik",
       "od_dilu": 2,
-      "autor": "@Monster-z6p"
+      "autor": "@Monster-z6p",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@SamuelZuskin",
       "druh": "pes",
       "od_dilu": 2,
-      "autor": "@SamuelZuskin"
+      "autor": "@SamuelZuskin",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@janamacikova7541",
       "druh": "surikata",
       "od_dilu": 2,
-      "autor": "@janamacikova7541"
+      "autor": "@janamacikova7541",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@NatalieAnniePíšťková",
       "druh": "morce",
       "od_dilu": 2,
-      "autor": "@NatalieAnniePíšťková"
-    },
-    {
-      "jmeno": "@klosta17",
-      "druh": "kocka",
-      "od_dilu": 2,
-      "autor": "@klosta17"
+      "autor": "@NatalieAnniePíšťková",
+      "platforma": "youtube"
     }
   ],
   "fronta": [],
@@ -130,7 +129,7 @@
     },
     {
       "dil": 2,
-      "kasa": 76020.0,
+      "kasa": 77520.0,
       "prijem": 157010.0,
       "vitez": "A"
     }
