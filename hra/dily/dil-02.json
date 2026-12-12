@@ -1,0 +1,20 @@
+{
+  "dil": 2,
+  "_poznamka": "Rozpracováno 12. 12. – čeká se na IG a TikTok. YT: 253 lajků, 102 komentujících (jeden na člověka), odběratelé 49 → 178 (+129), sdílení 0.",
+  "statistiky": {
+    "youtube":   { "lajky": 253, "komentare": 102, "sdileni": 0, "followy": 129 },
+    "instagram": null,
+    "tiktok":    null,
+    "facebook":  { "lajky": 0, "komentare": 0, "sdileni": 0, "followy": 0 }
+  },
+  "hlasovani": {
+    "moznosti": { "A": { "id": "kotce", "popis": "nové klece" }, "B": { "id": "budova", "popis": "nová podlaha" } },
+    "soubory": { "youtube": "hra/komentare/dil-02-yt.csv" },
+    "hlasy": {}
+  },
+  "nakupy": [],
+  "pohromy": [],
+  "adopce": [],
+  "nova_zvirata": "auto",
+  "zlata_kost": false
+}
