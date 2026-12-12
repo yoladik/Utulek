@@ -1,6 +1,6 @@
 {
   "dil": 2,
-  "_poznamka": "12. 12. – YT z YouTube Studia (253 lajků, 121 komentářů = 102 lidí, +117 odběratelů, 10 sdílení). TikTok vše 1 (jako minule). FB 0. Čeká se na IG. IG: 244 lajků, 88 komentářů (~49 lidí), 18 repostů + 12 sdílení, sledující 55 → 125 (+70), hlasy A17 B9.",
+  "_poznamka": "12. 12. – YT z YouTube Studia (253 lajků, 121 komentářů = 102 lidí, +117 odběratelů, 10 sdílení). TikTok vše 1 (jako minule). FB 0. Čeká se na IG. IG: 244 lajků, 88 komentářů (~49 lidí), 18 repostů + 12 sdílení, sledující 55 → 125 (+70), hlasy A17 B9. TT: 8434 zhl., 729 lajků, 291 komentářů (~250 lidí bez duplicit a mých odpovědí), 171 sdílení, 68 uložení, +331 sledujících (335 celkem), hlasy ze screenů A62 B85. Natvrdo: zajíc Patrik Kapustička (TT) a oranžová kočka @a_eberhartovaa.",
   "statistiky": {
     "youtube": {
       "lajky": 253,
@@ -15,10 +15,10 @@
       "followy": 70
     },
     "tiktok": {
-      "lajky": 1,
-      "komentare": 1,
-      "sdileni": 1,
-      "followy": 1
+      "lajky": 729,
+      "komentare": 250,
+      "sdileni": 171,
+      "followy": 331
     },
     "facebook": {
       "lajky": 0,
@@ -45,6 +45,10 @@
       "instagram": {
         "A": 17,
         "B": 9
+      },
+      "tiktok": {
+        "A": 62,
+        "B": 85
       }
     }
   },
@@ -52,5 +56,23 @@
   "pohromy": [],
   "adopce": [],
   "nova_zvirata": "auto",
-  "zlata_kost": false
+  "zlata_kost": false,
+  "zvirata_navic": [
+    {
+      "jmeno": "Patrik Kapustička",
+      "autor": "@Tmatias250",
+      "druh": "kralik",
+      "platforma": "tiktok",
+      "prezdivka": "Patrik Kapustička",
+      "text": "Zajac patrik kapustica"
+    },
+    {
+      "jmeno": "@a_eberhartovaa",
+      "autor": "@a_eberhartovaa",
+      "druh": "kocka",
+      "platforma": "instagram",
+      "barva": "oranzova",
+      "text": "oranžová kočička"
+    }
+  ]
 }

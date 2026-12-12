@@ -427,7 +427,7 @@ def zkus_nastehovat(pr, stav, z, cislo_dilu, zaznam, zdarma=False, tichy_neuspec
     if not zdarma:
         stav["kasa"] -= d["vstup"]
     novy = {"jmeno": z["jmeno"], "druh": druh, "od_dilu": cislo_dilu}
-    for k in ("autor", "poznamka"):
+    for k in ("autor", "poznamka", "prezdivka", "barva", "platforma"):
         if z.get(k):
             novy[k] = z[k]
     stav["zvirata"].append(novy)
@@ -626,6 +626,11 @@ def cmd_dil(pr, args):
     zdroj = pr.get("zvirata_jen_z", "youtube")
     yt_kom = komentare_platformy(dil, zdroj)
     zlata_kost = vyres_zlatou_kost(pr, stav, dil, yt_kom, cislo, zaznam)
+    # 6a) zvířata, která autor nastěhuje natvrdo (i z jiné platformy) – mají přednost před losem
+    navic = []
+    for z in dil.get("zvirata_navic", []):
+        if zkus_nastehovat(pr, stav, z, cislo, zaznam) is None:
+            navic.append(z)
     nova = dil.get("nova_zvirata", "auto")
     nesplnena = []
     if nova == "auto":
@@ -663,7 +668,7 @@ def cmd_dil(pr, args):
         "hlasovani": hl,
         "udalosti": zaznam,
         "zlata_kost": zlata_kost,
-        "nova_zvirata": nova,
+        "nova_zvirata": navic + list(nova),
         "nesplnena_prani": nesplnena[:10],
         "ukazatele": ukazatele(pr, stav),
         "pocet_zvirat": len(stav["zvirata"]),
