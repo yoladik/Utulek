@@ -636,7 +636,8 @@ def cmd_dil(pr, args):
     nova = dil.get("nova_zvirata", "auto")
     nesplnena = []
     if nova == "auto":
-        nova, nesplnena = nova_zvirata_z_youtube(pr, stav, yt_kom, cislo, zaznam)
+        pr_los = dict(pr, vylouceni_autori=list(pr.get("vylouceni_autori", [])) + dil.get("vynechat", []))
+        nova, nesplnena = nova_zvirata_z_youtube(pr_los, stav, yt_kom, cislo, zaznam)
     else:
         if pr.get("max_novych_zvirat_za_dil") and len(nova) > pr["max_novych_zvirat_za_dil"]:
             zaznam.append(f"! Max {pr['max_novych_zvirat_za_dil']} nová zvířata za díl, zbytek čeká.")

@@ -11,7 +11,7 @@
   "pasivni_prijem": 0,
   "provoz": 4670.0,
   "pohromy": 0,
-  "kasa_po": 77420.0,
+  "kasa_po": 76020.0,
   "hlasovani": {
     "po_platformach": {
       "instagram": {
@@ -61,11 +61,13 @@
     "✓ Nastěhoval se @lenkagaviotaholubova4829 (křeček), vstupní prohlídka 400 Kč",
     "✓ Nastěhoval se @Monster-z6p (králík), vstupní prohlídka 800 Kč",
     "✓ Nastěhoval se @SamuelZuskin (pes), vstupní prohlídka 1 500 Kč",
-    "✓ Nastěhoval se @LackoHarkabus (pes), vstupní prohlídka 1 500 Kč",
-    "✗ @janamacikova7541 chce být surikata – v Klece není místo (háček do videa)",
-    "✗ @OliverŠvajda chce být tučňák – chybí Bazén tučňáků (háček do videa)",
-    "✗ @Matouš-v1c chce být pes – v Klece není místo (háček do videa)",
-    "  … a dalších 25 nesplněných přání"
+    "✓ Nastěhoval se @janamacikova7541 (surikata), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @NatalieAnniePíšťková (morče), vstupní prohlídka 600 Kč",
+    "✓ Nastěhoval se @klosta17 (kočka), vstupní prohlídka 1 500 Kč",
+    "✗ @MatějT-l8z chce být tygr – chybí Pavilon šelem (háček do videa)",
+    "✗ @Fridek-g6i chce být pes – v Klece není místo (háček do videa)",
+    "✗ @Kubi_cola chce být pes – v Klece není místo (háček do videa)",
+    "  … a dalších 22 nesplněných přání"
   ],
   "zlata_kost": null,
   "nova_zvirata": [
@@ -113,47 +115,59 @@
       "text": "Hrubosrstý jazvecik"
     },
     {
-      "jmeno": "@LackoHarkabus",
-      "autor": "@LackoHarkabus",
-      "druh": "pes",
-      "text": "Prosim pes Lacko"
+      "jmeno": "@janamacikova7541",
+      "autor": "@janamacikova7541",
+      "druh": "surikata",
+      "text": "Za jeden like dostaneš zvíře surikatu"
+    },
+    {
+      "jmeno": "@NatalieAnniePíšťková",
+      "autor": "@NatalieAnniePíšťková",
+      "druh": "morce",
+      "text": "Morče Bublina pls"
+    },
+    {
+      "jmeno": "@klosta17",
+      "autor": "@klosta17",
+      "druh": "kocka",
+      "text": "A Kočka jménem klosta17"
     }
   ],
   "nesplnena_prani": [
     {
-      "jmeno": "@janamacikova7541",
-      "autor": "@janamacikova7541",
-      "druh": "surikata",
-      "text": "Za jeden like dostaneš zvíře surikatu",
-      "duvod": "v Klece není místo"
+      "jmeno": "@MatějT-l8z",
+      "autor": "@MatějT-l8z",
+      "druh": "tygr",
+      "text": "A,tigr",
+      "duvod": "chybí Pavilon šelem"
     },
     {
-      "jmeno": "@OliverŠvajda",
-      "autor": "@OliverŠvajda",
-      "druh": "tucnak",
-      "text": "Tučňák a bude se jmenovat fllipr prosím",
-      "duvod": "chybí Bazén tučňáků"
-    },
-    {
-      "jmeno": "@Matouš-v1c",
-      "autor": "@Matouš-v1c",
+      "jmeno": "@Fridek-g6i",
+      "autor": "@Fridek-g6i",
       "druh": "pes",
-      "text": "a pes",
+      "text": "Prosím psa buldočka čierneho",
       "duvod": "v Klece není místo"
     },
     {
-      "jmeno": "@MiškineTvorenie",
-      "autor": "@MiškineTvorenie",
+      "jmeno": "@Kubi_cola",
+      "autor": "@Kubi_cola",
       "druh": "pes",
-      "text": "Nové zvieratká prosím čivava 🐕 prosiiiiiiiiiiiiiiiiim",
+      "text": "Můžu ti tam dát mého psa maxíka virtuálního ?😊",
       "duvod": "v Klece není místo"
     },
     {
-      "jmeno": "@SKJundrov20",
-      "autor": "@SKJundrov20",
-      "druh": "pes",
-      "text": "A prosím Dej tam Německého ovčáka ATTILU prosím",
-      "duvod": "v Klece není místo"
+      "jmeno": "@jitkavondrakova7246",
+      "autor": "@jitkavondrakova7246",
+      "druh": "kapybara",
+      "text": "A kapybara",
+      "duvod": "chybí Stáj"
+    },
+    {
+      "jmeno": "@martinnovak-ku8rk",
+      "autor": "@martinnovak-ku8rk",
+      "druh": "panda",
+      "text": "Pandu",
+      "duvod": "chybí Pavilon šelem"
     },
     {
       "jmeno": "@MilanLukač-r1x",
@@ -177,17 +191,17 @@
       "duvod": "chybí Akvárium"
     },
     {
-      "jmeno": "@jitkavondrakova7246",
-      "autor": "@jitkavondrakova7246",
-      "druh": "kapybara",
-      "text": "A kapybara",
-      "duvod": "chybí Stáj"
+      "jmeno": "@SKJundrov20",
+      "autor": "@SKJundrov20",
+      "druh": "pes",
+      "text": "A prosím Dej tam Německého ovčáka ATTILU prosím",
+      "duvod": "v Klece není místo"
     },
     {
-      "jmeno": "@NatalieAnniePíšťková",
-      "autor": "@NatalieAnniePíšťková",
-      "druh": "morce",
-      "text": "Morče Bublina pls",
+      "jmeno": "@ytbvikuska.1710",
+      "autor": "@ytbvikuska.1710",
+      "druh": "pes",
+      "text": "B prosím Red Sibírsky husky menom Buck Ďakujem vopred 🫶",
       "duvod": "v Klece není místo"
     }
   ],
@@ -198,6 +212,6 @@
     "Budova": 3,
     "Obyvatelé": 10
   },
-  "pocet_zvirat": 14,
+  "pocet_zvirat": 16,
   "rozestaveno": []
 }

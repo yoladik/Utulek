@@ -1,5 +1,5 @@
 {
-  "kasa": 77420.0,
+  "kasa": 76020.0,
   "stavby": {
     "kotce": 2,
     "vybeh": 1,
@@ -98,10 +98,22 @@
       "autor": "@SamuelZuskin"
     },
     {
-      "jmeno": "@LackoHarkabus",
-      "druh": "pes",
+      "jmeno": "@janamacikova7541",
+      "druh": "surikata",
       "od_dilu": 2,
-      "autor": "@LackoHarkabus"
+      "autor": "@janamacikova7541"
+    },
+    {
+      "jmeno": "@NatalieAnniePíšťková",
+      "druh": "morce",
+      "od_dilu": 2,
+      "autor": "@NatalieAnniePíšťková"
+    },
+    {
+      "jmeno": "@klosta17",
+      "druh": "kocka",
+      "od_dilu": 2,
+      "autor": "@klosta17"
     }
   ],
   "fronta": [],
@@ -118,7 +130,7 @@
     },
     {
       "dil": 2,
-      "kasa": 77420.0,
+      "kasa": 76020.0,
       "prijem": 157010.0,
       "vitez": "A"
     }
