@@ -136,7 +136,23 @@
         "stenatko",
         "stenata",
         "stenat",
-        "stenatka"
+        "stenatka",
+        "civava",
+        "civavu",
+        "ovcak",
+        "ovcaka",
+        "husky",
+        "pitbull",
+        "pitbul",
+        "buldocek",
+        "buldocka",
+        "jazvecik",
+        "jezevcik",
+        "labrador",
+        "retrivr",
+        "mops",
+        "mopse",
+        "vlcak"
       ]
     },
     "kocka": {
@@ -190,7 +206,11 @@
       "slova": [
         "krecek",
         "krecka",
-        "krecik"
+        "krecik",
+        "🐹",
+        "tarbik",
+        "tarbika",
+        "pisomil"
       ]
     },
     "fretka": {
@@ -262,7 +282,10 @@
         "rybicku",
         "kapr",
         "kapra",
-        "zlata rybka"
+        "zlata rybka",
+        "riba",
+        "rybicky",
+        "rybky"
       ]
     },
     "koza": {
@@ -349,7 +372,9 @@
         "tucnak",
         "tucnaka",
         "tucnacek",
-        "tucnacka"
+        "tucnacka",
+        "tucnaka",
+        "tucnak"
       ]
     },
     "lev": {
@@ -410,7 +435,9 @@
         "tyger",
         "tygrik",
         "tygrika",
-        "tygrice"
+        "tygrice",
+        "tigr",
+        "tigra"
       ]
     },
     "orel": {
@@ -455,6 +482,32 @@
         "kapybara",
         "kapybaru",
         "kapybaricka"
+      ]
+    },
+    "surikata": {
+      "nazev": "surikata",
+      "ubytovani": "kotce",
+      "mista": 0.25,
+      "provoz": 150,
+      "vstup": 800,
+      "slova": [
+        "surikata",
+        "surikatu",
+        "surikaty"
+      ]
+    },
+    "panda": {
+      "nazev": "panda",
+      "ubytovani": "pavilon_selem",
+      "mista": 1,
+      "provoz": 20000,
+      "vstup": 150000,
+      "vybeh_min": 6,
+      "slova": [
+        "panda",
+        "pandu",
+        "pandicka",
+        "pandy"
       ]
     }
   },
