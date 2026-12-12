@@ -31,6 +31,7 @@ const rnd = mulberry(11);
 const STAV = (window.__plan && window.__plan.stav) || window.__stav || null;
 const ROZBITE = STAV ? STAV.stavby.budova < 3
   : (params.get('prazdno') === '1' || params.get('rozbite') === '1' || (window.__plan && !(window.__plan.zvirata || []).length));
+const ZDI_ROZBITE = STAV ? STAV.stavby.budova < 4 : ROZBITE;    // budova 3 = nová podlaha, zdi se opravují až na 4
 const KLECE_ROZBITE = STAV ? STAV.stavby.kotce <= 1 : ROZBITE;     // klece úroveň 1 = malé rozbité
 const ZATEKA = STAV ? STAV.stavby.budova < 2 : true;              // budova 2 = opravená střecha, už nekape
 const volneMisto = (x, z) => Math.hypot(x - 0.7, z - 2.6) < 1.3 || Math.hypot(x + 0.9, z - 3.3) < 1.1;   // Honza a Ferda
@@ -80,7 +81,7 @@ if (ROZBITE) {
 }
 
 // --- zdi: zadní a levá, spodní pruh tmavší, oprýskaná omítka
-const zed = ROZBITE ? '#a9c6b8' : '#bfe0d4', pruh = ROZBITE ? '#7da897' : '#8fc2b0';
+const zed = ZDI_ROZBITE ? '#a9c6b8' : '#bfe0d4', pruh = ZDI_ROZBITE ? '#7da897' : '#8fc2b0';
 box(scene, 12, 4.4, 0.3, zed, 0, 2.2, -5.15);
 box(scene, 12, 1.1, 0.06, pruh, 0, 0.55, -4.98, 0, 0, 0, { obrys: false });
 box(scene, 0.3, 4.4, 11, zed, -6.15, 2.2, 0.5);
@@ -88,7 +89,7 @@ box(scene, 0.06, 1.1, 11, pruh, -5.98, 0.55, 0.5, 0, 0, 0, { obrys: false });
 for (const [x, y, w, h] of [[-4.6, 3.8, 1.0, 0.5], [2.9, 3.9, 0.7, 0.4], [5.2, 2.9, 0.6, 0.8]]) box(scene, w, h, 0.04, '#e9e2cf', x, y, -4.98, 0, 0, 0, { obrys: false });
 box(scene, 0.06, 1.2, 0.04, '#7a8f86', 0.4, 3.6, -4.97, 0, 0, 0.5, { obrys: false });   // praskliny
 box(scene, 0.06, 0.8, 0.04, '#7a8f86', 0.75, 3.05, -4.97, 0, 0, -0.4, { obrys: false });
-if (ROZBITE) {
+if (ZDI_ROZBITE) {
   const r3 = mulberry(5);
   // odpadlá omítka: nepravidelný okraj (ne obdélník), tmavá malta vzadu, cihly s hloubkou a různými odstíny,
   // kolem okraje odlomené kusy omítky, které trčí ze zdi
@@ -160,7 +161,7 @@ if (ROZBITE) {
 box(scene, 0.12, 1.5, 1.8, '#9fd6f5', -5.97, 2.7, 0.6);
 box(scene, 0.16, 0.12, 2.0, '#ffffff', -5.95, 1.9, 0.6);
 box(scene, 0.16, 1.6, 0.1, '#ffffff', -5.95, 2.7, 0.6);
-if (ROZBITE) {
+if (ZDI_ROZBITE) {
   box(scene, 0.05, 0.7, 0.9, '#2b3a44', -5.9, 3.0, 0.15, 0.3, 0, 0, { obrys: false });                // vytlučené sklo
   box(scene, 0.1, 0.2, 2.2, '#8a6a45', -5.85, 2.9, 0.6, 0.5, 0, 0);                                    // zatlučené prkny křížem
   box(scene, 0.1, 0.2, 2.2, '#7a5a3a', -5.83, 2.6, 0.6, -0.45, 0, 0);

@@ -94,6 +94,8 @@ def bar(hodnota, sirka=10):
 def cena_stavby(pr, stavba, uroven):
     """Cena za postavení dané úrovně (1–10)."""
     s = pr["stavby"][stavba]
+    if str(uroven) in s.get("ceny_urovni", {}):          # ruční cena konkrétní úrovně
+        return s["ceny_urovni"][str(uroven)]
     return hezka_cena(s["zaklad"] * s["rust"] ** (uroven - 1))
 
 

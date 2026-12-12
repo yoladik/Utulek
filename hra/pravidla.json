@@ -43,7 +43,15 @@
       "nazev": "Budova",
       "zaklad": 11250,
       "rust": 1.6,
-      "efekt": "bouřky a vytopení levnější o 8 % za úroveň"
+      "efekt": "bouřky a vytopení levnější o 8 % za úroveň",
+      "ceny_urovni": {
+        "3": 36000
+      },
+      "popis_urovni": {
+        "2": "opravená střecha",
+        "3": "nová podlaha",
+        "4": "opravené zdi"
+      }
     }
   },
   "kapacita_za_uroven_kotcu": 4,
