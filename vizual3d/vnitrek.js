@@ -1,9 +1,10 @@
 // Útulek za 1 Kč – scéna UVNITŘ (místnost s kotci, kape střecha).
 import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
-  postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, postavFenka, jmenovka,
+  postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, postavFenka, jmenovka, jmenovka2,
+  postavKrecka, postavSurikatu, postavKapustu, postavStarostu,
   params, mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, konfety } from './kit.js';
 import { titulky, Penize, Banner, pruzina } from './hud.js';
-import { ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
+import { PLAN, ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
 
 export const renderer = vytvorRenderer();
 const scene = new THREE.Scene();
@@ -174,8 +175,8 @@ if (ZDI_ROZBITE) {
 // Rozpadlé klece (úroveň klecí 1/10): ohnuté a chybějící mříže, prasklý strop, díra v podlážce, pavučiny.
 const kotce = [];
 let kotecSeed = 11;
-function kotec(x, z, jmeno, volny = false) {
-  const k = group(scene, x, 0, z);
+function kotec(x, z, jmeno, volny = false, ry = 0) {
+  const k = group(scene, x, 0, z, ry);
   const rnd = mulberry(kotecSeed++);
   const sirka = 2.2, hloubka = 1.7, vyska = 1.9;
   box(k, sirka, 0.14, hloubka, '#a7b0b8', 0, 0.07, 0);                      // podlážka
@@ -216,10 +217,17 @@ function kotec(x, z, jmeno, volny = false) {
   kotce.push({ k, cedule });
   return k;
 }
-kotec(-3.5, -3.9, 'BOBÍK');
-kotec(-1.1, -3.9, 'MICKA');
-kotec(1.3, -3.9, 'VOLNO!', true);
-kotec(3.7, -3.9, 'KUKY');
+// počet klecí podle úrovně (4 místa na úroveň): 4 u zadní zdi, od úrovně 2 pět vzadu + tři u levé zdi
+const POCET_KLECI = STAV ? Math.max(4, Math.min(8, STAV.stavby.kotce * 4)) : 4;
+if (POCET_KLECI <= 4) {
+  kotec(-3.5, -3.9, 'BOBÍK');
+  kotec(-1.1, -3.9, 'MICKA');
+  kotec(1.3, -3.9, 'VOLNO!', true);
+  kotec(3.7, -3.9, 'KUKY');
+} else {
+  for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) kotec(x, -3.9, '');
+  for (const z of [-1.6, 0.7, 3.0]) kotec(-5.05, z, '', false, Math.PI / 2);
+}
 
 // zvířata v kotcích
 const bobik = postavPsa(scene, -3.5, 0.14, -3.9, 0.25, { telo: '#f2ede4', tmava: '#3a3a3a', cumak: '#ffffff', flicky: true });
@@ -245,8 +253,9 @@ let morceStolek;
 }
 
 // pytle s granulemi a krabice vlevo vepředu
+const VELKE = POCET_KLECI > 4;
 {
-  const g = group(scene, -4.6, 0, 1.6, 0.35);
+  const g = VELKE ? group(scene, 4.9, 0, 3.0, -0.5) : group(scene, -4.6, 0, 1.6, 0.35);
   const t = textTexture([{ text: 'GRANULE', size: 84, y: 96 }], { w: 400, h: 192, bg: '#d9b77a', fg: '#7a3d14' });
   for (const [x, z, r] of [[0, 0, 0], [0.9, -0.2, 0.2]]) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.5), [mat('#c9a463'), mat('#c9a463'), mat('#bf9a58'), mat('#c9a463'),
@@ -257,8 +266,10 @@ let morceStolek;
   box(g, 0.7, 0.5, 0.6, '#c99a62', 0.35, 0.95, 1.1, 0, 0.2, 0);
 }
 // koště opřené o zeď
-box(scene, 0.07, 1.9, 0.07, '#a0703f', -5.7, 1.0, -1.3, 0, 0, 0.18);
-box(scene, 0.5, 0.35, 0.18, '#e2b84f', -5.55, 0.17, -1.3, 0, 0, 0.18);
+if (!VELKE) {
+  box(scene, 0.07, 1.9, 0.07, '#a0703f', -5.7, 1.0, -1.3, 0, 0, 0.18);
+  box(scene, 0.5, 0.35, 0.18, '#e2b84f', -5.55, 0.17, -1.3, 0, 0, 0.18);
+}
 
 // --- kapající střecha: kapka + kýbl + louže
 const kybl = group(scene, 2.1, 0, 0.9);
@@ -268,6 +279,7 @@ const louze = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.03, 24), new
 louze.scale.z = 0.6; louze.position.set(2.5, 0.02, 1.2); scene.add(louze);
 const kapka = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), new THREE.MeshStandardMaterial({ color: '#8fd0ff', roughness: 0.05 }));
 kapka.scale.y = 1.5; scene.add(kapka);
+if (!ZATEKA) { kybl.visible = false; louze.visible = false; }      // střecha opravená → žádný kýbl ani louže
 
 // visící žárovka
 const lampa = group(scene, -0.5, 5.2, 0.5);
@@ -288,12 +300,12 @@ if (PRAZDNY) {
 const obyvatele = [];
 if (STAV) {
   const zv = STAV.zvirata.filter(z => z.bydli !== 'bouda');
-  const MISTA = { pes: 1, kocka: 0.5, liska: 0.5, kralik: 0.25, morce: 0.25, krecek: 0.1, fretka: 0.25 };
+  const MISTA = { pes: 1, kocka: 0.5, liska: 0.5, kralik: 0.25, morce: 0.25, krecek: 0.1, fretka: 0.25, surikata: 0.25 };
   const poradi = [...zv].sort((a, b) => (MISTA[b.druh] || 1) - (MISTA[a.druh] || 1));
   const klece = kotce.map(k => ({ k, zv: [], volno: 1 }));
   for (const z of poradi) {
     const m = MISTA[z.druh] || 1;
-    const c = klece.find(c => c.volno >= m - 1e-6 && c.zv.length < 2);
+    const c = klece.find(c => c.volno >= m - 1e-6 && c.zv.length < 4);
     if (!c) continue;
     c.zv.push(z); c.volno -= m;
   }
@@ -312,33 +324,51 @@ if (STAV) {
     { telo: '#8d8f96', prouzek: '#5d5f66' },                                                    // šedá mourovatá
     { telo: '#f4f1ea', prouzek: '#e6e1d6' },                                                    // bílá
   ];
+  // zvířata s konkrétním vzhledem (podle komentáře diváka)
+  const JORKSIR = { telo: '#6e7c8c', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#e9c48f', usi: 'stojate', masle: '#e5484d', velikost: 0.62 };
+  const JEZEVCIK = { telo: '#7a3f1d', tmava: '#5a2c12', cumak: '#a8643a', usi: 'svesene', obojek: '#f5b82e', meritko: [0.72, 0.62, 1.22] };
+  const PODLE_JMENA = { '@kukirin_driver': JORKSIR, '@SamuelZuskin': JEZEVCIK, '@a_eberhartovaaa': { telo: '#f0a04b', prouzek: '#c9752a' } };
   const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const pouzite = { pes: new Set(), kocka: new Set() };
   const vzhled = (druh, jmeno, sada) => {
+    if (PODLE_JMENA[jmeno]) return PODLE_JMENA[jmeno];
     let i = hash(jmeno) % sada.length;
     while (pouzite[druh].has(i) && pouzite[druh].size < sada.length) i = (i + 1) % sada.length;
     pouzite[druh].add(i); return sada[i];
   };
+  // nejdřív vyhradit vzhledy na míru (ať je nikdo jiný nedostane)
+  for (const [j, v] of Object.entries(PODLE_JMENA)) { const sada = v.prouzek ? KOCKY : PSI; const i = sada.indexOf(v); if (i >= 0) pouzite[v.prouzek ? 'kocka' : 'pes'].add(i); }
+  const OFS = { 1: [0], 2: [-0.5, 0.5], 3: [-0.65, 0, 0.65], 4: [-0.75, -0.25, 0.25, 0.75] };
+  const MER = { 1: 1, 2: 0.85, 3: 0.72, 4: 0.62 };
   for (const c of klece) {
     c.k.cedule.visible = false;
-    const n = c.zv.length;
+    const n = c.zv.length, K = c.k.k;                         // vše v souřadnicích klece (klec může být i u boční zdi)
     c.zv.forEach((z, i) => {
-      const x = c.k.k.position.x + (n === 2 ? (i ? 0.5 : -0.5) : 0), zz = -3.75;
+      const x = OFS[n][i], zz = 0.15;
       let o;
-      if (z.druh === 'pes') o = postavPsa(scene, x, 0.14, zz, 0.15 - i * 0.3, vzhled('pes', z.jmeno, PSI));
-      else if (z.druh === 'kocka') o = postavKocku(scene, x, 0.16, zz, i ? -0.4 : 0.3, vzhled('kocka', z.jmeno, KOCKY));
-      else if (z.druh === 'kralik') o = postavKralika(scene, x, 0.14, zz, -0.2);
-      else if (z.druh === 'liska') o = postavFenka(scene, x, 0.14, zz, 0.25);
-      else if (z.druh === 'morce') o = postavMorce(scene, x, 0.14, zz, 0.2);
-      else o = postavPsa(scene, x, 0.14, zz, 0.1);
-      if (n === 2) o.root.scale.setScalar(0.85);
-      const text = z.prezdivka ? `${z.prezdivka.toUpperCase()} ${z.jmeno}` : z.jmeno;
-      const w = n === 2 ? 1.04 : 1.6;
-      const size = Math.min(60, Math.floor(w * 400 * 1.75 / Math.max(6, text.length)));
-      const cx = c.k.k.position.x + (n === 2 ? (i ? 0.53 : -0.53) : 0);
-      const ced = jmenovka(scene, text, cx, 2.22, -2.97, { w: n === 2 ? 1.04 : 1.6, h: 0.3, size, bg: '#ffe066', fg: '#4a2c14', rz: (i ? 0.03 : -0.03) });
+      if (z.druh === 'pes') o = postavPsa(K, x, 0.14, zz, 0.15 - i * 0.3, vzhled('pes', z.jmeno, PSI));
+      else if (z.druh === 'kocka') o = postavKocku(K, x, 0.16, zz, i ? -0.4 : 0.3, vzhled('kocka', z.jmeno, KOCKY));
+      else if (z.druh === 'kralik') {
+        const zajic = /kapust/i.test(z.prezdivka || '');
+        o = postavKralika(K, x, 0.14, zz, -0.2, zajic ? { telo: '#a98462' } : { telo: ['#f7f3ee', '#d8d2c8', '#cfa77d'][hash(z.jmeno) % 3] });
+        if (zajic) postavKapustu(o.root, 0.35, 0, 0.3);
+      }
+      else if (z.druh === 'liska') o = postavFenka(K, x, 0.14, zz, 0.25);
+      else if (z.druh === 'morce') o = postavMorce(K, x, 0.14, zz, 0.2);
+      else if (z.druh === 'krecek') o = postavKrecka(K, x, 0.14, zz, 0.2);
+      else if (z.druh === 'surikata') o = postavSurikatu(K, x, 0.14, zz, 0.1);
+      else o = postavPsa(K, x, 0.14, zz, 0.1);
+      o.root.scale.multiplyScalar(MER[n]);
+      const w = n === 1 ? 1.6 : n === 2 ? 1.04 : 0.98;
+      const py = 2.22 + (n >= 3 ? (i % 2) * 0.42 : 0), rz = n >= 3 ? 0 : (i ? 0.03 : -0.03);
+      let ced;
+      if (z.prezdivka) ced = jmenovka2(K, z.prezdivka.toUpperCase(), z.jmeno, x, py + 0.08, 0.93, { w, h: 0.5, rz });
+      else {
+        const size = Math.min(60, Math.floor(w * 400 * 1.75 / Math.max(6, z.jmeno.length)));
+        ced = jmenovka(K, z.jmeno, x, py, 0.93, { w, h: 0.3, size, bg: '#ffe066', fg: '#4a2c14', rz });
+      }
       if (z.vlajka === 'sk') {                                          // slovenská vlaječka u Patrika
-        const f = group(scene, cx + 0.95, 2.2, -2.95, 0, 0, -0.15);
+        const f = group(K, x + 0.95, 2.2, 0.95, 0, 0, -0.15);
         box(f, 0.04, 0.8, 0.04, '#6b4a2a', 0, 0.4, 0);
         [['#ffffff', 0.72], ['#2b5fbf', 0.6], ['#d3302b', 0.48]].forEach(([c, y]) => box(f, 0.5, 0.12, 0.02, c, 0.27, y, 0, 0, 0, 0, { obrys: false }));
         // státní znak: červený štít s bílým dvojkřížem na modrém trojvrší (aby to nebyla ruská vlajka)
@@ -350,12 +380,16 @@ if (STAV) {
         box(f, 0.13, 0.05, 0.04, '#2b5fbf', 0.17, 0.53, 0.02, 0, 0, 0, { obrys: false });
         obyvatele.vlajka = f;
       }
-      const puf = group(scene, x, 0.8, zz + 0.3);
+      const puf = group(K, x, 0.8, zz + 0.3);
       for (let k = 0; k < 9; k++) { const u = k / 9 * Math.PI * 2; box(puf, 0.35, 0.35, 0.35, '#ffffff', Math.cos(u) * 0.55, Math.sin(u) * 0.35 + 0.2, 0.1, u, u, 0, { obrys: false, stin: false }); }
       puf.visible = false;
-      const plno = jmenovka(scene, 'PLNO', c.k.k.position.x, 1.05, -2.94, { w: 0.9, h: 0.3, size: 70, bg: '#e5484d', fg: '#ffffff', rz: -0.08 });
+      const plno = jmenovka(K, 'PLNO', 0, 1.05, 0.96, { w: 0.9, h: 0.3, size: 70, bg: '#e5484d', fg: '#ffffff', rz: -0.08 });
       plno.visible = false;
-      obyvatele.push({ z, o, ced, puf, plno, x: c.k.k.position.x });
+      // kotva pro kameru: střed klece ve světě + směr, kterým klec kouká
+      K.updateMatrixWorld(true);
+      const kotva = K.localToWorld(new THREE.Vector3(x, 0, 0));
+      const smer = new THREE.Vector3(Math.sin(K.rotation.y), 0, Math.cos(K.rotation.y));
+      obyvatele.push({ z, o, ced, puf, plno, x: K.position.x, kotva, smer, s0: o.root.scale.x });
     });
     if (KLECE_ROZBITE && n) box(c.k.k, 1.5, 0.1, 0.9, '#e7c27d', 0, 0.2, -0.15, 0, 0, 0, { obrys: false });   // nová deka / pelíšek
   }
@@ -364,6 +398,58 @@ if (STAV) {
 const H_ = postavHonzu(scene, 0.7, 0, 2.6, -0.2);
 const F_ = postavFerdu(scene, -0.9, 0, 3.3, 0.4);
 if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false; }
+
+// --- díl 3+: pořadí záběrů v plánu (co už se stalo v dřívějších záběrech, je vidět i v pozdějších)
+const IDX = PLAN && ZABER ? PLAN.zabery.indexOf(ZABER) : -1;
+const idxAkce = a => (PLAN ? PLAN.zabery.findIndex(z => z.akce === a) : -1);
+const NOVI = new Set(((PLAN && PLAN.prichody) || []).map(p => p.jmeno));
+const I_NAJ = idxAkce('najemnici'), I_BLATO = idxAkce('blato');
+if (I_NAJ >= 0 && IDX >= 0 && IDX < I_NAJ)                         // nováčci před představením ještě nebydlí
+  for (const ob of obyvatele) if (NOVI.has(ob.z.jmeno)) { ob.o.root.visible = false; ob.ced.visible = false; }
+
+// blátivé šlápoty přes novou podlahu (Ferda přiběhne zvenku)
+const CESTA = [[4.2, 8.5], [2.6, 2.6], [0.6, 4.9], [-0.9, 3.3]];
+const delkaCesty = CESTA.slice(1).reduce((d, b, i) => d + Math.hypot(b[0] - CESTA[i][0], b[1] - CESTA[i][1]), 0);
+function naCeste(p) {                                                // bod a směr na cestě (p = 0..1)
+  let d = p * delkaCesty;
+  for (let i = 1; i < CESTA.length; i++) {
+    const a = CESTA[i - 1], b = CESTA[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (d <= l || i === CESTA.length - 1) { const k = Math.min(1, d / l); return { x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k, uhel: Math.atan2(b[0] - a[0], b[1] - a[1]) }; }
+    d -= l;
+  }
+}
+const slapoty = [];
+for (let d = 0.6, j = 0; d < delkaCesty - 0.4; d += 0.33, j++) {
+  const c = naCeste(d / delkaCesty), bok = (j % 2 ? 1 : -1) * 0.16;
+  const g = group(scene, c.x + Math.cos(c.uhel) * bok, 0.005, c.z - Math.sin(c.uhel) * bok, c.uhel);
+  box(g, 0.16, 0.012, 0.18, '#5b3a1e', 0, 0, 0, 0, 0, 0, { obrys: false, stin: false });
+  for (const ox of [-0.07, 0, 0.07]) box(g, 0.05, 0.012, 0.05, '#5b3a1e', ox, 0, 0.13, 0, 0, 0, { obrys: false, stin: false });
+  g.visible = false; slapoty.push({ g, p: d / delkaCesty });
+}
+const bahno = group(F_.root);                                        // bláto na tlapkách a bříšku
+for (const [x, z] of [[-0.22, 0.42], [0.22, 0.42], [-0.22, -0.42], [0.22, -0.42]]) box(bahno, 0.25, 0.28, 0.3, '#5b3a1e', x, 0.13, z + 0.02, 0, 0, 0, { obrys: false });
+for (const [x, y, z] of [[0.2, 0.55, 0.3], [-0.25, 0.62, -0.2], [0.05, 0.45, -0.4]]) box(bahno, 0.18, 0.14, 0.2, '#6b4526', x, y, z, 0, 0, 0, { obrys: false });
+bahno.visible = I_BLATO >= 0 && IDX > I_BLATO;
+if (bahno.visible) for (const sl of slapoty) sl.g.visible = true;
+
+// starosta uvnitř u rozbité levé zdi + kus omítky, který mu spadne na hlavu
+const ST = postavStarostu(scene, -3.6, 0, 4.5, 0.7);
+ST.root.visible = false;
+const PRASNA = box(ST.hlava, 0.9, 0.12, 0.8, '#ece6d6', 0, 1.0, 0, 0, 0, 0.08);   // omítkový prach na pleši
+PRASNA.visible = false;
+if (ZDI_ROZBITE) {                                                   // díra v omítce na levé zdi nad starostou
+  box(scene, 0.04, 0.9, 1.2, '#8c8172', -5.97, 3.9, 4.6, 0, 0, 0, { obrys: false });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) if ((r + c) % 4 !== 3)
+    box(scene, 0.07, 0.15, 0.32, ['#a65a3f', '#9c5038', '#b06548'][(r + c) % 3], -5.93, 3.55 + r * 0.19, 4.2 + c * 0.35 + (r % 2) * 0.12, 0, 0, 0, { obrys: false, stin: false });
+}
+const KUS = group(scene, -5.9, 3.9, 4.6);
+box(KUS, 0.5, 0.14, 0.42, '#d9d2c0', 0, 0, 0, 0.2, 0.3, 0.1);
+box(KUS, 0.3, 0.13, 0.15, '#a4553a', 0.1, 0.1, 0.05, 0, 0.5, 0.2);
+KUS.visible = false;
+const PRACH = group(scene, -3.6, 3.3, 4.5);
+for (let k = 0; k < 10; k++) { const u = k / 10 * Math.PI * 2; box(PRACH, 0.3, 0.3, 0.3, '#efe9dc', Math.cos(u) * 0.6, Math.sin(u) * 0.3, Math.sin(u * 2) * 0.3, u, u, 0, { obrys: false, stin: false }); }
+PRACH.visible = false;
+const T_BUM = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'bum') || {}).od ?? null) : null;
 
 // --- DEMO (?demo=1): Honza mluví → peníze letí do kasy → nový obyvatel s jmenovkou diváka
 const DEMO = params.get('demo') === '1';
@@ -440,31 +526,88 @@ function planPose(t) {
     camera.lookAt(0.6, 3.4, 1.2);
   } else if (AKCE === 'najemnici') {             // nováčci se objevují podle jmen, kamera jede za nimi
     const prich = ((window.__plan && window.__plan.prichody) || []).map(p => ({ ...p, t: casSlova(p.slovo) }));
-    let camX = -3.5, zblizka = 0;
     const casy = [];
     for (const ob of obyvatele) {
-      const p = prich.find(p => p.jmeno === ob.z.jmeno), tp = p && p.t !== null ? p.t : ZABER.od + 0.5;
+      const p = prich.find(p => p.jmeno === ob.z.jmeno);
+      if (!p && prich.length && NOVI.size) continue;                 // starousedlíci jsou na místě celou dobu
+      const tp = p && p.t !== null ? p.t : ZABER.od + 0.5;
       const q = (t - tp) / 0.5;
-      ob.o.root.scale.setScalar(Math.max(0.001, pruzina(Math.min(1, Math.max(0, q))) * (ob.o.root.userData.s || (ob.o.root.userData.s = ob.o.root.scale.x || 1))));
+      ob.o.root.scale.setScalar(Math.max(0.001, pruzina(Math.min(1, Math.max(0, q))) * ob.s0));
       ob.ced.scale.setScalar(Math.max(0.001, pruzina(Math.min(1, Math.max(0, (t - tp - 0.2) / 0.5)))));
       ob.puf.visible = q > 0 && q < 1.2; if (ob.puf.visible) { ob.puf.scale.setScalar(0.5 + q * 1.4); ob.puf.children.forEach(c => c.scale.setScalar(Math.max(0.01, 1 - q / 1.2))); }
       if (ob.o.ocas) ob.o.ocas.rotation.y = Math.sin(t * 18) * 0.8;
       if (ob.z.druh === 'pes' && q > 1) ob.o.root.position.y = 0.14 + Math.max(0, Math.sin((t - tp) * 7)) * 0.2 * Math.exp(-(t - tp - 0.5) * 0.8);
-      casy.push({ t: tp, x: ob.x, fenek: ob.z.druh === 'liska' });
+      casy.push({ t: tp, ob, blizko: ob.z.druh === 'liska' || /kapust/i.test(ob.z.prezdivka || '') || ob.z.prezdivka === 'Tomas' });
     }
     if (obyvatele.vlajka) {
       obyvatele.vlajka.rotation.y = Math.sin(t * 4) * 0.2;
-      const pat = obyvatele.find(o => o.z.vlajka); obyvatele.vlajka.scale.setScalar(pat ? Math.max(0.001, pat.ced.scale.x) : 1);
+      const pat = obyvatele.find(o => o.z.vlajka); if (pat && NOVI.has(pat.z.jmeno)) obyvatele.vlajka.scale.setScalar(Math.max(0.001, pat.ced.scale.x));
     }
     casy.sort((a, b) => a.t - b.t);
-    for (const c of casy) {                                 // kamera se přesouvá k právě příchozímu
-      const k = ease((t - c.t + 0.4) / 0.6);
-      camX = camX + (c.x - camX) * k; if (c.fenek) zblizka = k;
+    const poz = c => {                                          // kamera před klecí (podle toho, kam klec kouká)
+      const d = c.blizko ? 7.4 : 9.4, bok = new THREE.Vector3(c.ob.smer.z, 0, -c.ob.smer.x);
+      return { cam: c.ob.kotva.clone().addScaledVector(c.ob.smer, d).addScaledVector(bok, -0.5).setY(c.blizko ? 2.9 : 3.4), cil: c.ob.kotva.clone().setY(1.25) };
+    };
+    let cur = casy.length ? poz(casy[0]) : { cam: new THREE.Vector3(0, 3.6, 8.2), cil: new THREE.Vector3(0, 1.3, -3.6) };
+    for (const c of casy) {
+      const k = ease((t - c.t + 0.45) / 0.6); if (k <= 0) continue;
+      const n = poz(c); cur = { cam: cur.cam.lerp(n.cam, k), cil: cur.cil.lerp(n.cil, k) };
     }
-    // Honza a Ferda stojí v klidu na místě u stolku vpravo – nejezdí s kamerou; při fenkovi jsou v záběru
     H_.root.visible = false; F_.root.visible = false;                          // záběr patří jen nováčkům
-    camera.position.set(camX + 0.6, 3.6 - 0.6 * zblizka, 8.2 - 2.2 * zblizka);
-    camera.lookAt(camX, 1.3 - 0.2 * zblizka, -3.6);
+    camera.position.copy(cur.cam); camera.lookAt(cur.cil);
+  } else if (AKCE === 'klece') {                   // nové větší klece: pomalý průjezd od levé zdi k zadní
+    H_.root.visible = false; F_.root.visible = false;
+    const k = ease(u / D);
+    camera.position.set(-2.6 + 5.0 * k, 5.4 - 0.4 * k, 8.4 - 1.6 * k);
+    camera.lookAt(-4.0 + 6.0 * k, 1.3, -0.8 - 2.6 * k);
+  } else if (AKCE === 'blato') {                   // nová podlaha → Ferda přiběhne s blátem
+    const t0 = (casSlova('podlahu', ZABER.od) ?? ZABER.od + 2) + 0.35, p = Math.min(1, Math.max(0, (t - t0) / 2.3));
+    bahno.visible = t >= t0;
+    if (t >= t0) {
+      const c = naCeste(p);
+      F_.root.position.set(c.x, p < 1 ? Math.abs(Math.sin(t * 16)) * 0.12 : 0, c.z);
+      F_.root.rotation.y = p < 1 ? c.uhel : 0.4;
+      for (const sl of slapoty) sl.g.visible = sl.p <= p;
+    } else F_.root.position.set(9, 0, 7);                          // zatím venku
+    const tf = casSlova('ferdo', ZABER.od), hr = tf !== null && t > tf - 0.1 ? Math.min(1, (t - tf + 0.1) / 0.25) : 0;
+    H_.rukaL.rotation.z = -0.08 - 2.75 * hr; H_.rukaP.rotation.z = -2.95 + 2.6 * hr;       // ruce nad hlavu
+    H_.hlava.rotation.y = -0.4 * hr;
+    const k = ease(u / D);
+    camera.position.set(0.9, 10.8 - 1.0 * k, 15.8 - 1.2 * k);
+    camera.lookAt(0.7, 0.3, 2.4);
+  } else if (AKCE === 'omitka') {                  // starosta u rozbité zdi, spadne mu kus omítky na hlavu
+    ST.root.visible = true;
+    const ms = mluvi(t) === 'starosta';
+    nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
+    const tz = casSlova('zdi', ZABER.od), uk = tz !== null ? ease((t - tz + 0.1) / 0.4) : 0;
+    ST.rukaL.rotation.set(-0.3 * uk, 0, -1.9 * uk);                 // ukazuje na zeď
+    ST.hlava.rotation.y = -0.6 * uk;
+    ST.hlava.rotation.z = ms ? Math.sin(t * 3) * 0.04 : 0;
+    H_.hlava.rotation.y = -0.5;
+    if (T_BUM !== null) {
+      const a = (t - (T_BUM - 0.42)) / 0.52;                         // pád ze zdi na hlavu
+      KUS.visible = a > 0;
+      if (a > 0 && a <= 1) KUS.position.set(-5.9 + 2.3 * a, 3.9 + 0.5 * Math.sin(a * Math.PI) - 0.55 * a, 4.6 - 0.1 * a);
+      else if (a > 1) { const b = Math.min(1, (a - 1) * 0.52 / 0.5); KUS.position.set(-3.6 + 0.9 * b, 3.25 - 3.1 * b * b, 4.5 + 0.6 * b); KUS.rotation.z = b * 2; }
+      const po = t - T_BUM - 0.1;
+      PRASNA.visible = po > 0;
+      PRACH.visible = po > 0 && po < 0.8; if (PRACH.visible) { PRACH.scale.setScalar(0.6 + po * 1.6); PRACH.children.forEach(c => c.scale.setScalar(Math.max(0.01, 1 - po / 0.8))); }
+      if (po > 0) {                                                   // omráčený: zavřené oči, hlava se kývá, ruka dolů
+        ST.vicka.forEach(v => (v.scale.y = po < 1.2 ? 1 : 0.6));
+        ST.hlava.rotation.z = Math.sin(po * 9) * 0.12 * Math.exp(-po * 1.5);
+        ST.root.position.y = po < 0.15 ? -0.08 * Math.sin(po / 0.15 * Math.PI) : 0;
+        ST.rukaL.rotation.set(0, 0, 0);
+      }
+    }
+    const k = ease(u / D);
+    camera.position.set(-0.6 - 0.2 * k, 3.7 - 0.2 * k, 14.2 - 1.4 * k);
+    camera.lookAt(-3.3, 2.5, 3.9);
+  } else if (AKCE === 'tlapky') {                  // „Ferdo… ty tlapky.“ – blátivé šlápoty, Ferda vrtí ocasem
+    H_.hlava.rotation.x = 0.22; H_.hlava.rotation.y = -0.55;
+    F_.hlava.rotation.x = -0.2;
+    const k = ease(u / D);
+    camera.position.set(1.6 - 0.3 * k, 3.6 - 0.3 * k, 11.2 - 0.8 * k);
+    camera.lookAt(-0.3, 0.9, 3.0);
   } else if (AKCE === 'granule') {                 // Honza nese pytel granulí, v klecích nové pelíšky
     H_.root.position.set(-1.2, 0, -0.6); H_.root.rotation.y = 0.2;
     F_.root.position.set(-2.6, 0, -0.4); F_.root.rotation.y = 0.5;

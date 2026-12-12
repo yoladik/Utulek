@@ -55,7 +55,7 @@
       "autor": "@ValenCzech"
     },
     {
-      "jmeno": "Patrik Kapustička",
+      "jmeno": "@tmatias250",
       "druh": "kralik",
       "od_dilu": 2,
       "autor": "@tmatias250",
@@ -71,7 +71,7 @@
       "platforma": "instagram"
     },
     {
-      "jmeno": "Tomas",
+      "jmeno": "@kukirin_driver",
       "druh": "pes",
       "od_dilu": 2,
       "autor": "@kukirin_driver",
@@ -84,6 +84,7 @@
       "druh": "krecek",
       "od_dilu": 2,
       "autor": "@lenkagaviotaholubova4829",
+      "prezdivka": "Aleš",
       "platforma": "youtube"
     },
     {
@@ -91,6 +92,7 @@
       "druh": "kralik",
       "od_dilu": 2,
       "autor": "@Monster-z6p",
+      "prezdivka": "Ráš",
       "platforma": "youtube"
     },
     {
@@ -112,6 +114,7 @@
       "druh": "morce",
       "od_dilu": 2,
       "autor": "@NatalieAnniePíšťková",
+      "prezdivka": "Bublina",
       "platforma": "youtube"
     }
   ],

@@ -153,12 +153,12 @@ for (const h of PLAN ? PLAN.hud : []) {
   } else if (h.typ === 'odecet') {                 // průběžné výdaje: kasa klesne + vyletí červený štítek „−X Kč popis“
     const d = el('vydaj', `−${kc(h.castka)}<small>${h.popis || ''}</small>`);
     const blizko = odecty.filter(o => Math.abs(o.t - h.t) < 1.6).length;      // štítky blízko sebe pod sebou
-    d.style.top = (175 + (blizko % 3) * 125) + 'px';
+    d.style.top = (175 + (blizko % 3) * 135) + 'px';
     odecty.push({ t: h.t, castka: h.castka });
     prvky.push(t => {
       const q = t - h.t;
       d.style.opacity = q < 0 || q > 1.6 ? 0 : Math.min(1, (1.6 - q) / 0.4);
-      d.style.transform = `translateY(${(Math.max(0, q) * 60).toFixed(0)}px) scale(${pruzina(clamp(q / 0.3)).toFixed(3)})`;
+      d.style.transform = `translateY(${(Math.max(0, q) * 12).toFixed(0)}px) scale(${pruzina(clamp(q / 0.3)).toFixed(3)})`;
     });
   } else if (h.typ === 'vyhra') {
     const d = el('vyhra', `<div class="pismeno">${h.pismeno}</div><div class="co">${h.text}</div>`);

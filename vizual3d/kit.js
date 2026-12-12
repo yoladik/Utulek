@@ -335,7 +335,7 @@ export function postavPsa(parent, x, y, z, ry, b = {}) {
   const ocas = group(p, 0, 0.88, -0.52);
   box(ocas, 0.12, 0.12, 0.45, telo, 0, 0.15, -0.12, -1.0, 0, 0);
   const hlava = group(p, 0, 1.0, 0.52);
-  box(hlava, 0.62, 0.56, 0.54, telo, 0, 0.18, 0.04);
+  box(hlava, 0.62, 0.56, 0.54, b.hlavaBarva || telo, 0, 0.18, 0.04);
   box(hlava, 0.38, 0.28, 0.32, cumak, 0, 0.04, 0.42);
   box(hlava, 0.16, 0.12, 0.08, '#1d1d1d', 0, 0.14, 0.6);
   box(hlava, 0.1, 0.12, 0.05, '#e86a6a', 0.04, -0.1, 0.56);
@@ -355,7 +355,9 @@ export function postavPsa(parent, x, y, z, ry, b = {}) {
   if (b.vousy) box(hlava, 0.4, 0.14, 0.1, b.vousy, 0, -0.08, 0.56);         // vousy (knírač)
   for (const [sx, sy, sz] of b.skvrny || []) box(p, 0.12, 0.14, 0.14, b.skvrnaBarva || '#1d1d1d', sx, sy, sz, 0, 0, 0, { obrys: false });
   if (b.obojek) box(p, 0.5, 0.1, 0.18, b.obojek, 0, 0.88, 0.5);
+  if (b.masle) box(hlava, 0.18, 0.12, 0.12, b.masle, 0, 0.5, 0.1);         // mašlička na hlavě (jorkšír)
   if (b.velikost) p.scale.setScalar(b.velikost);
+  if (b.meritko) p.scale.set(...b.meritko);                                 // např. jezevčík: nízký a dlouhý
   return { root: p, ocas, hlava };
 }
 
@@ -415,6 +417,55 @@ export function postavMorce(parent, x, y, z, ry, b = {}) {
   return { root: m, hlava };
 }
 
+// Křeček – béžová kulička s bílým bříškem a malýma ouškama
+export function postavKrecka(parent, x, y, z, ry, b = {}) {
+  const telo = b.telo || '#e0b27a';
+  const k = group(parent, x, y, z, ry);
+  box(k, 0.34, 0.26, 0.36, telo, 0, 0.14, 0);
+  box(k, 0.24, 0.14, 0.2, '#fbf3e6', 0, 0.12, 0.1);
+  const hlava = group(k, 0, 0.16, 0.18);
+  box(hlava, 0.28, 0.22, 0.14, telo, 0, 0.04, 0.02);
+  box(hlava, 0.08, 0.06, 0.05, '#f2b9a6', -0.1, 0.16, 0.0);
+  box(hlava, 0.08, 0.06, 0.05, '#f2b9a6', 0.1, 0.16, 0.0);
+  box(hlava, 0.05, 0.06, 0.03, '#1d1d1d', -0.07, 0.07, 0.1);
+  box(hlava, 0.05, 0.06, 0.03, '#1d1d1d', 0.07, 0.07, 0.1);
+  box(hlava, 0.16, 0.08, 0.05, '#fbf3e6', 0, -0.01, 0.1);                // naducané tváře
+  box(hlava, 0.04, 0.03, 0.03, '#e88a8a', 0, 0.02, 0.13);
+  return { root: k, hlava };
+}
+
+// Surikata – stojí na zadních, pískově hnědá, tmavé kroužky kolem očí
+export function postavSurikatu(parent, x, y, z, ry, b = {}) {
+  const telo = b.telo || '#c9a678', tm = '#5a4630';
+  const s = group(parent, x, y, z, ry);
+  box(s, 0.26, 0.6, 0.24, telo, 0, 0.38, 0);
+  box(s, 0.18, 0.4, 0.05, '#e3cba5', 0, 0.36, 0.12, 0, 0, 0, { obrys: false });
+  box(s, 0.3, 0.12, 0.34, telo, 0, 0.06, 0.04);                            // zadní tlapky / sed
+  for (const sx of [-0.1, 0.1]) box(s, 0.07, 0.2, 0.07, telo, sx, 0.52, 0.14, -0.4, 0, 0);   // přední tlapky u hrudi
+  const ocas = group(s, 0, 0.1, -0.14);
+  box(ocas, 0.08, 0.08, 0.45, telo, 0, 0, -0.2);
+  box(ocas, 0.08, 0.08, 0.1, tm, 0, 0, -0.44);
+  const hlava = group(s, 0, 0.74, 0.02);
+  box(hlava, 0.24, 0.22, 0.26, telo, 0, 0.06, 0.02);
+  box(hlava, 0.14, 0.12, 0.14, '#e3cba5', 0, 0.0, 0.18);
+  box(hlava, 0.06, 0.05, 0.04, '#1d1d1d', 0, 0.04, 0.26);
+  for (const sx of [-0.07, 0.07]) {
+    box(hlava, 0.09, 0.08, 0.03, tm, sx, 0.11, 0.15);
+    box(hlava, 0.04, 0.04, 0.03, '#ffffff', sx, 0.12, 0.165, 0, 0, 0, { obrys: false });
+    box(hlava, 0.06, 0.06, 0.04, tm, sx * 1.7, 0.12, 0.0);
+  }
+  return { root: s, ocas, hlava };
+}
+
+// Hlávka kapusty (zajíc Patrik Kapustička ji má u sebe)
+export function postavKapustu(parent, x, y, z) {
+  const k = group(parent, x, y, z);
+  box(k, 0.3, 0.26, 0.3, '#8bc34a', 0, 0.13, 0);
+  box(k, 0.36, 0.12, 0.2, '#6fa83a', 0, 0.1, 0, 0, 0.6, 0);
+  box(k, 0.2, 0.12, 0.36, '#9ccc5a', 0, 0.2, 0, 0, 0.3, 0);
+  return { root: k };
+}
+
 // Fenek (pouštní liška): pískový, obří uši, špičatý čumák, huňatý ocas s tmavou špičkou
 export function postavFenka(parent, x, y, z, ry, b = {}) {
   const telo = b.telo || '#e8c48f', svetla = '#f7e7cc';
@@ -441,6 +492,19 @@ export function postavFenka(parent, x, y, z, ry, b = {}) {
 // Jmenovka (na kotec): textura s textem
 export function jmenovka(parent, text, x, y, z, { w = 1.3, h = 0.36, size = 72, bg = '#fff6dc', fg = '#4a2c14', ry = 0, rz = 0 } = {}) {
   const t = textTexture([{ text, size, y: 64 }], { w: Math.round(w * 400), h: 128, bg, fg });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), [mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
+    new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), mat('#8a5a2b')]);
+  m.position.set(x, y, z); m.rotation.set(0, ry, rz); m.castShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// Dvouřádková jmenovka (přezdívka nahoře, @jméno dole)
+export function jmenovka2(parent, l1, l2, x, y, z, { w = 1.3, h = 0.5, bg = '#ffe066', fg = '#4a2c14', ry = 0, rz = 0 } = {}) {
+  const pw = Math.round(w * 400), ph = Math.round(h / w * pw);
+  const fit = (txt, max) => Math.min(max, Math.floor(pw * 1.75 / Math.max(6, txt.length)));
+  const t = textTexture([{ text: l1, size: fit(l1, ph * 0.46), y: ph * 0.36, color: '#b3261e' }, { text: l2, size: fit(l2, ph * 0.34), y: ph * 0.72 }],
+    { w: pw, h: ph, bg, fg });
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), [mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
     new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), mat('#8a5a2b')]);
   m.position.set(x, y, z); m.rotation.set(0, ry, rz); m.castShadow = true;

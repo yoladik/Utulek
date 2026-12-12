@@ -63,14 +63,16 @@
       "autor": "@lenkagaviotaholubova4829",
       "druh": "krecek",
       "text": "A  Tarbík Aleš pls 😢",
-      "platforma": "youtube"
+      "platforma": "youtube",
+      "prezdivka": "Aleš"
     },
     {
       "jmeno": "@Monster-z6p",
       "autor": "@Monster-z6p",
       "druh": "kralik",
       "text": "Králík🐇 Ráš",
-      "platforma": "youtube"
+      "platforma": "youtube",
+      "prezdivka": "Ráš"
     },
     {
       "jmeno": "@SamuelZuskin",
@@ -91,13 +93,14 @@
       "autor": "@NatalieAnniePíšťková",
       "druh": "morce",
       "text": "Morče Bublina pls",
-      "platforma": "youtube"
+      "platforma": "youtube",
+      "prezdivka": "Bublina"
     }
   ],
   "zlata_kost": false,
   "zvirata_navic": [
     {
-      "jmeno": "Patrik Kapustička",
+      "jmeno": "@tmatias250",
       "autor": "@tmatias250",
       "druh": "kralik",
       "platforma": "tiktok",
@@ -113,7 +116,7 @@
       "text": "oranžová kočička"
     },
     {
-      "jmeno": "Tomas",
+      "jmeno": "@kukirin_driver",
       "autor": "@kukirin_driver",
       "druh": "pes",
       "platforma": "tiktok",

@@ -59,6 +59,17 @@ def efekt(typ):
         for i, f in enumerate([2093, 2637, 3136, 4186]):
             x = t(0.35); a = int(i * 0.07 * SR); out[a:a + len(x)] += np.sin(2 * np.pi * f * x) * np.exp(-x * 14) * 0.18
         return out
+    if typ == "bum":                                     # kus omítky dopadne (tupá rána + sypání drobků)
+        x = t(0.9); rng = np.random.default_rng(11)
+        rana = np.sin(2 * np.pi * (45 + 70 * np.exp(-x * 25)) * x) * np.exp(-x * 9)
+        drobky = np.convolve(rng.normal(0, 1, len(x)), np.ones(6) / 6, "same") * np.exp(-((x - 0.25) / 0.22) ** 2) * 0.35
+        return (rana + drobky + rng.normal(0, 0.5, len(x)) * np.exp(-x * 50)) * 0.9
+    if typ == "plesk":                                   # blátivé tlapky (mlaskavé kroky)
+        out = np.zeros(int(1.6 * SR)); rng = np.random.default_rng(4)
+        for i in range(9):
+            x = t(0.08); a = int(i * 0.17 * SR)
+            out[a:a + len(x)] += np.convolve(rng.normal(0, 1, len(x)), np.ones(20) / 20, "same") * np.exp(-x * 45) * 0.9
+        return out
     if typ == "fanfara":
         out = np.zeros(int(1.0 * SR))
         for i, m in enumerate([72, 76, 79, 84]):
@@ -125,8 +136,23 @@ def zpracuj(cfg_cesta, verze):
     for prvek in cfg["verze"][verze]:
         if isinstance(prvek, str):
             r = rep[prvek]
-            zvuk = fade(nacti_wav(zdroj(r)[0], r["od"], r["do"]))
-            osa.append({"typ": "replika", "id": prvek, "kdo": r["kdo"], "od": t, "do": t + len(zvuk) / SR, "raw_od": r["od"]})
+            zvuk = nacti_wav(zdroj(r)[0], r["od"], r["do"])
+            strihy = []                                   # zkrácení dlouhých pauz mezi slovy (raw intervaly, které se vyhodí)
+            lim = cfg.get("zkratit_pauzy")
+            if lim and not r.get("nahravka"):
+                ws = [w for w in zdroj(r)[1] if r["od"] - 0.05 <= (w["s"] + w["e"]) / 2 <= r["do"] + 0.05]
+                for a, b in zip(ws, ws[1:]):
+                    if b["s"] - a["e"] > lim:
+                        ca, cb = a["e"] + lim / 2, b["s"] - lim / 2
+                        if cb - ca > 0.03: strihy.append((ca, cb))
+                if strihy:
+                    kusy_r, pos = [], r["od"]
+                    for ca, cb in strihy:
+                        kusy_r.append(fade(zvuk[int((pos - r["od"]) * SR):int((ca - r["od"]) * SR)], 0.008, 0.008)); pos = cb
+                    kusy_r.append(zvuk[int((pos - r["od"]) * SR):])
+                    zvuk = np.concatenate(kusy_r)
+            zvuk = fade(zvuk)
+            osa.append({"typ": "replika", "id": prvek, "kdo": r["kdo"], "od": t, "do": t + len(zvuk) / SR, "raw_od": r["od"], "strihy": strihy})
             kusy.append(zvuk); t += len(zvuk) / SR
         else:
             d = prvek["pauza"]
@@ -142,12 +168,23 @@ def zpracuj(cfg_cesta, verze):
         ws = [w for w in zdroj(r)[1] if r["od"] - 0.05 <= (w["s"] + w["e"]) / 2 <= r["do"] + 0.05]
         sk = r["text"].replace("…", "… ").split()
         casy = zarovnej(sk, ws, r["od"], r["do"])
+        mp = lambda x: x - sum(min(cb, x) - ca for ca, cb in o["strihy"] if ca < x)
         for i, slovo in enumerate(sk):
-            t0, t1 = casy[i]
+            t0, t1 = mp(casy[i][0]), mp(casy[i][1])
             slova.append({"t0": round(o["od"] + t0 - r["od"], 3), "t1": round(o["od"] + t1 - r["od"], 3), "text": slovo,
                           "kdo": r["kdo"], "replika": o["id"]})
     for i in range(len(slova) - 1):                               # žádné překryvy
         slova[i]["t1"] = min(slova[i]["t1"], slova[i + 1]["t0"]) if slova[i]["replika"] == slova[i + 1]["replika"] else slova[i]["t1"]
+
+    # 2b) zrychlení celé stopy (výška hlasu zůstává), všechny časy se přepočítají
+    tempo = cfg.get("tempo")
+    if tempo and abs(tempo - 1) > 1e-3:
+        tmp_a, tmp_b = f"/tmp/tempo-{dil}-{verze}-a.wav", f"/tmp/tempo-{dil}-{verze}-b.wav"
+        uloz_wav(tmp_a, hlas)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp_a, "-filter:a", f"atempo={tempo}", tmp_b], check=True)
+        hlas = nacti_wav(tmp_b); delka = len(hlas) / SR
+        for o in osa: o["od"] = round(o["od"] / tempo, 3); o["do"] = round(o["do"] / tempo, 3)
+        for w_ in slova: w_["t0"] = round(w_["t0"] / tempo, 3); w_["t1"] = round(w_["t1"] / tempo, 3)
 
     # 3) obálka hlasu (otevření pusy) po 1/30 s
     n = int(math.ceil(delka * FPS)); obalka = []
@@ -225,6 +262,9 @@ def zpracuj(cfg_cesta, verze):
         elif h["typ"] == "napis":                        # banner spuštěný slovem
             o = rep_osa(h["replika"]); t = slovo_cas(h["replika"], h["slovo"]) or o["od"]
             h.update(typ="banner", od=round(t, 3), do=round(t + h.get("trvani", 1.8), 3)); zvuky.append({"t": t, "typ": "whoosh"})
+        elif h["typ"] == "zvuk":                         # samostatný zvukový efekt u slova
+            o = rep_osa(h["replika"]); t = (slovo_cas(h["replika"], h["slovo"]) if h.get("slovo") else None) or o["od"]
+            zvuky.append({"t": round(t + h.get("posun", 0), 3), "typ": h["zvuk"]}); continue
         elif h["typ"] == "konec":
             o = next(o for o in osa if o["typ"] == "pauza" and o["konec"]); h["od"] = round(o["od"], 3); h["do"] = round(delka, 3)
             zvuky.append({"t": h["od"], "typ": "fanfara"})
@@ -242,7 +282,7 @@ def zpracuj(cfg_cesta, verze):
     hudba = hudba[:len(mix)] if len(hudba) >= len(mix) else np.pad(hudba, (0, len(mix) - len(hudba)))
     mix += hudba * zvuk_cfg["hlasitost_pod_hlasem"]
     for z in zvuky:
-        e = efekt(z["typ"]) * (0.9 if z["typ"] in ("stek", "razitko") else 0.6)
+        e = efekt(z["typ"]) * (0.9 if z["typ"] in ("stek", "razitko", "bum") else 0.6)
         a = int(z["t"] * SR); b = min(len(mix), a + len(e)); mix[a:b] += e[:b - a]
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     adr = os.path.join(KOREN, f"hra/audio/dil-{dil:02d}"); os.makedirs(adr, exist_ok=True)

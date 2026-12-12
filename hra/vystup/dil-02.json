@@ -55,9 +55,9 @@
     "+ Do stavby: Budova 3/10 za 36 000 Kč",
     "🔨 Hotovo: Klece 2/10",
     "🔨 Hotovo: Budova 3/10",
-    "✓ Nastěhoval se Patrik Kapustička (králík), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @tmatias250 (králík), vstupní prohlídka 800 Kč",
     "✓ Nastěhoval se @a_eberhartovaaa (kočka), vstupní prohlídka 1 500 Kč",
-    "✓ Nastěhoval se Tomas (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @kukirin_driver (pes), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @lenkagaviotaholubova4829 (křeček), vstupní prohlídka 400 Kč",
     "✓ Nastěhoval se @Monster-z6p (králík), vstupní prohlídka 800 Kč",
     "✓ Nastěhoval se @SamuelZuskin (pes), vstupní prohlídka 1 500 Kč",
@@ -68,7 +68,7 @@
   "zlata_kost": null,
   "nova_zvirata": [
     {
-      "jmeno": "Patrik Kapustička",
+      "jmeno": "@tmatias250",
       "autor": "@tmatias250",
       "druh": "kralik",
       "platforma": "tiktok",
@@ -84,7 +84,7 @@
       "text": "oranžová kočička"
     },
     {
-      "jmeno": "Tomas",
+      "jmeno": "@kukirin_driver",
       "autor": "@kukirin_driver",
       "druh": "pes",
       "platforma": "tiktok",
@@ -97,14 +97,16 @@
       "autor": "@lenkagaviotaholubova4829",
       "druh": "krecek",
       "text": "A  Tarbík Aleš pls 😢",
-      "platforma": "youtube"
+      "platforma": "youtube",
+      "prezdivka": "Aleš"
     },
     {
       "jmeno": "@Monster-z6p",
       "autor": "@Monster-z6p",
       "druh": "kralik",
       "text": "Králík🐇 Ráš",
-      "platforma": "youtube"
+      "platforma": "youtube",
+      "prezdivka": "Ráš"
     },
     {
       "jmeno": "@SamuelZuskin",
@@ -125,7 +127,8 @@
       "autor": "@NatalieAnniePíšťková",
       "druh": "morce",
       "text": "Morče Bublina pls",
-      "platforma": "youtube"
+      "platforma": "youtube",
+      "prezdivka": "Bublina"
     }
   ],
   "nesplnena_prani": [],
