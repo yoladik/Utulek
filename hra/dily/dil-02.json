@@ -52,7 +52,9 @@
       }
     }
   },
-  "nakupy": [],
+  "nakupy": [
+    "budova"
+  ],
   "pohromy": [],
   "adopce": [],
   "nova_zvirata": "auto",

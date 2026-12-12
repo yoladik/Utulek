@@ -1,0 +1,214 @@
+{
+  "dil": 2,
+  "kasa_pred": 1080.0,
+  "prijem": 157010.0,
+  "prijem_po_platformach": {
+    "youtube": 32030.0,
+    "instagram": 21890.0,
+    "tiktok": 103090.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 4670.0,
+  "pohromy": 0,
+  "kasa_po": 83020.0,
+  "hlasovani": {
+    "po_platformach": {
+      "instagram": {
+        "A": 17,
+        "B": 9
+      },
+      "tiktok": {
+        "A": 62,
+        "B": 85
+      },
+      "youtube": {
+        "A": 48,
+        "B": 20
+      }
+    },
+    "vazene": {
+      "A": 127,
+      "B": 114
+    },
+    "procenta": {
+      "A": 53,
+      "B": 47
+    },
+    "vitez": "A",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "kotce",
+        "popis": "nové klece"
+      },
+      "B": {
+        "id": "budova",
+        "popis": "nová podlaha"
+      }
+    },
+    "volba_id": "kotce"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo A (nové klece) – většinou, 53 % : 47 %",
+    "+ Do stavby: Klece 2/10 za 32 000 Kč",
+    "+ Do stavby: Budova 3/10 za 29 000 Kč",
+    "🔨 Hotovo: Klece 2/10",
+    "🔨 Hotovo: Budova 3/10",
+    "✓ Nastěhoval se Patrik Kapustička (králík), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @a_eberhartovaa (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @lenkagaviotaholubova4829 (křeček), vstupní prohlídka 400 Kč",
+    "✓ Nastěhoval se @Monster-z6p (králík), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @SamuelZuskin (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @LackoHarkabus (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @janamacikova7541 (surikata), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @NatalieAnniePíšťková (morče), vstupní prohlídka 600 Kč",
+    "✓ Nastěhoval se @klosta17 (kočka), vstupní prohlídka 1 500 Kč",
+    "✗ @OliverŠvajda chce být tučňák – chybí Bazén tučňáků (háček do videa)",
+    "✗ @Matouš-v1c chce být pes – v Klece není místo (háček do videa)",
+    "✗ @MiškineTvorenie chce být pes – v Klece není místo (háček do videa)",
+    "  … a dalších 22 nesplněných přání"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "Patrik Kapustička",
+      "autor": "@Tmatias250",
+      "druh": "kralik",
+      "platforma": "tiktok",
+      "prezdivka": "Patrik Kapustička",
+      "text": "Zajac patrik kapustica"
+    },
+    {
+      "jmeno": "@a_eberhartovaa",
+      "autor": "@a_eberhartovaa",
+      "druh": "kocka",
+      "platforma": "instagram",
+      "barva": "oranzova",
+      "text": "oranžová kočička"
+    },
+    {
+      "jmeno": "@lenkagaviotaholubova4829",
+      "autor": "@lenkagaviotaholubova4829",
+      "druh": "krecek",
+      "text": "A  Tarbík Aleš pls 😢"
+    },
+    {
+      "jmeno": "@Monster-z6p",
+      "autor": "@Monster-z6p",
+      "druh": "kralik",
+      "text": "Králík🐇 Ráš"
+    },
+    {
+      "jmeno": "@SamuelZuskin",
+      "autor": "@SamuelZuskin",
+      "druh": "pes",
+      "text": "Hrubosrstý jazvecik"
+    },
+    {
+      "jmeno": "@LackoHarkabus",
+      "autor": "@LackoHarkabus",
+      "druh": "pes",
+      "text": "Prosim pes Lacko"
+    },
+    {
+      "jmeno": "@janamacikova7541",
+      "autor": "@janamacikova7541",
+      "druh": "surikata",
+      "text": "Za jeden like dostaneš zvíře surikatu"
+    },
+    {
+      "jmeno": "@NatalieAnniePíšťková",
+      "autor": "@NatalieAnniePíšťková",
+      "druh": "morce",
+      "text": "Morče Bublina pls"
+    },
+    {
+      "jmeno": "@klosta17",
+      "autor": "@klosta17",
+      "druh": "kocka",
+      "text": "A Kočka jménem klosta17"
+    }
+  ],
+  "nesplnena_prani": [
+    {
+      "jmeno": "@OliverŠvajda",
+      "autor": "@OliverŠvajda",
+      "druh": "tucnak",
+      "text": "Tučňák a bude se jmenovat fllipr prosím",
+      "duvod": "chybí Bazén tučňáků"
+    },
+    {
+      "jmeno": "@Matouš-v1c",
+      "autor": "@Matouš-v1c",
+      "druh": "pes",
+      "text": "a pes",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@MiškineTvorenie",
+      "autor": "@MiškineTvorenie",
+      "druh": "pes",
+      "text": "Nové zvieratká prosím čivava 🐕 prosiiiiiiiiiiiiiiiiim",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@SKJundrov20",
+      "autor": "@SKJundrov20",
+      "druh": "pes",
+      "text": "A prosím Dej tam Německého ovčáka ATTILU prosím",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@MilanLukač-r1x",
+      "autor": "@MilanLukač-r1x",
+      "druh": "tygr",
+      "text": "A já bych chtěl být led nebo tygr",
+      "duvod": "chybí Pavilon šelem"
+    },
+    {
+      "jmeno": "@KristianVacha",
+      "autor": "@KristianVacha",
+      "druh": "ryba",
+      "text": "Prosím rybička",
+      "duvod": "chybí Akvárium"
+    },
+    {
+      "jmeno": "@ВіталіяМельник-б5з",
+      "autor": "@ВіталіяМельник-б5з",
+      "druh": "ryba",
+      "text": "Hej uděllame tak aby si mohl udělat nové klece a podlahu sleduju tě od začàtku dáme to a dej ještě rybičky",
+      "duvod": "chybí Akvárium"
+    },
+    {
+      "jmeno": "@jitkavondrakova7246",
+      "autor": "@jitkavondrakova7246",
+      "druh": "kapybara",
+      "text": "A kapybara",
+      "duvod": "chybí Stáj"
+    },
+    {
+      "jmeno": "@ytbvikuska.1710",
+      "autor": "@ytbvikuska.1710",
+      "druh": "pes",
+      "text": "B prosím Red Sibírsky husky menom Buck Ďakujem vopred 🫶",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@HelenaBláhová-g9q",
+      "autor": "@HelenaBláhová-g9q",
+      "druh": "tucnak",
+      "text": "A prosím velblouda nebo Tucnaka a nebo jeste delfína",
+      "duvod": "chybí Bazén tučňáků"
+    }
+  ],
+  "ukazatele": {
+    "Klece": 2,
+    "Výběh": 1,
+    "Veterina": 0,
+    "Budova": 3,
+    "Obyvatelé": 10
+  },
+  "pocet_zvirat": 16,
+  "rozestaveno": []
+}

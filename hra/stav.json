@@ -1,10 +1,10 @@
 {
-  "kasa": 1080.0,
+  "kasa": 83020.0,
   "stavby": {
-    "kotce": 1,
+    "kotce": 2,
     "vybeh": 1,
     "veterina": 0,
-    "budova": 2
+    "budova": 3
   },
   "projekty": [],
   "zvirata": [
@@ -53,17 +53,82 @@
       "druh": "liska",
       "od_dilu": 1,
       "autor": "@ValenCzech"
+    },
+    {
+      "jmeno": "Patrik Kapustička",
+      "druh": "kralik",
+      "od_dilu": 2,
+      "autor": "@Tmatias250",
+      "prezdivka": "Patrik Kapustička",
+      "platforma": "tiktok"
+    },
+    {
+      "jmeno": "@a_eberhartovaa",
+      "druh": "kocka",
+      "od_dilu": 2,
+      "autor": "@a_eberhartovaa",
+      "barva": "oranzova",
+      "platforma": "instagram"
+    },
+    {
+      "jmeno": "@lenkagaviotaholubova4829",
+      "druh": "krecek",
+      "od_dilu": 2,
+      "autor": "@lenkagaviotaholubova4829"
+    },
+    {
+      "jmeno": "@Monster-z6p",
+      "druh": "kralik",
+      "od_dilu": 2,
+      "autor": "@Monster-z6p"
+    },
+    {
+      "jmeno": "@SamuelZuskin",
+      "druh": "pes",
+      "od_dilu": 2,
+      "autor": "@SamuelZuskin"
+    },
+    {
+      "jmeno": "@LackoHarkabus",
+      "druh": "pes",
+      "od_dilu": 2,
+      "autor": "@LackoHarkabus"
+    },
+    {
+      "jmeno": "@janamacikova7541",
+      "druh": "surikata",
+      "od_dilu": 2,
+      "autor": "@janamacikova7541"
+    },
+    {
+      "jmeno": "@NatalieAnniePíšťková",
+      "druh": "morce",
+      "od_dilu": 2,
+      "autor": "@NatalieAnniePíšťková"
+    },
+    {
+      "jmeno": "@klosta17",
+      "druh": "kocka",
+      "od_dilu": 2,
+      "autor": "@klosta17"
     }
   ],
   "fronta": [],
   "odehrane_dily": [
-    1
+    1,
+    2
   ],
   "historie": [
     {
       "dil": 1,
       "kasa": 1080.0,
       "prijem": 31880.0,
+      "vitez": "A"
+    },
+    {
+      "dil": 2,
+      "kasa": 83020.0,
+      "prijem": 157010.0,
       "vitez": "A"
     }
   ]
