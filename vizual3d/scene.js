@@ -1,6 +1,6 @@
 // Útulek za 1 Kč – scéna VENKU (před útulkem).
 import { THREE, STYL, OBLE, NALADA, W, H, params, vytvorRenderer, mat, box, group, textTexture, mulberry, postavHonzu, postavFerdu,
-  mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, postavStarostu } from './kit.js';
+  mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, postavStarostu, postavPsa, postavKralika, postavFretku, VZHLEDY } from './kit.js';
 import { titulky, pruzina } from './hud.js';
 import { PLAN, ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
 
@@ -201,6 +201,78 @@ for (const [x, y, z, s] of [[-8, 13, -20, 1.4], [7, 15, -24, 1.8], [0, 18, -30, 
   for (const [x, z] of [[-0.27, -0.07], [-0.27, 0.07], [0.27, -0.07], [0.27, 0.07]]) box(k, 0.12, 0.12, 0.12, '#f3efe4', x, 0, z);
 }
 
+// --- VÝBĚH (od úrovně výběhu 2): ohrada napravo od útulku, zvířata pobíhají, Ferda hrabe díru
+const IDX = PLAN && ZABER ? PLAN.zabery.indexOf(ZABER) : -1;
+const I_VYBEH = PLAN ? PLAN.zabery.findIndex(z => z.akce === 'vybeh') : -1;
+const VYBEH = !!(STAV && STAV.stavby.vybeh >= 2) && !(I_VYBEH >= 0 && IDX >= 0 && IDX < I_VYBEH);
+const V = { x0: 4.0, x1: 8.6, z0: -3.0, z1: 2.9 };
+const DIRA = { x: 5.2, z: 1.0 };
+const vybehZvirata = [];
+let dira = null, hromada = null;
+if (VYBEH) {
+  const v = group(scene, 0, 0, 0);
+  box(v, V.x1 - V.x0, 0.03, V.z1 - V.z0, '#9ad47a', (V.x0 + V.x1) / 2, 0.015, (V.z0 + V.z1) / 2, 0, 0, 0, { obrys: false });   // svěží tráva
+  const sloupek = (x, z) => { box(v, 0.16, 1.15, 0.16, '#b97f48', x, 0.57, z); box(v, 0.2, 0.08, 0.2, '#9c6a3a', x, 1.17, z); };
+  const latka = (x, z, dx, dz) => { for (const y of [0.42, 0.85]) box(v, Math.abs(dx) + 0.12 || 0.1, 0.1, Math.abs(dz) + 0.12 || 0.1, '#d4a067', x + dx / 2, y, z + dz / 2); };
+  const strana = (xa, za, xb, zb, branka) => {
+    const n = Math.max(1, Math.round(Math.hypot(xb - xa, zb - za) / 1.15));
+    for (let i = 0; i <= n; i++) {
+      const x = xa + (xb - xa) * i / n, z = za + (zb - za) * i / n;
+      sloupek(x, z);
+      if (i < n && !(branka && i === branka)) latka(x, z, (xb - xa) / n, (zb - za) / n);
+    }
+  };
+  strana(V.x0, V.z0, V.x1, V.z0); strana(V.x1, V.z0, V.x1, V.z1); strana(V.x0, V.z1, V.x1, V.z1);
+  strana(V.x0, V.z0, V.x0, V.z1, 4);                                     // vlevo branka (mezera)
+  // domeček na spaní, tunel a míček
+  const d = group(v, 7.6, 0, -2.2, -0.5);
+  box(d, 1.2, 0.8, 1.0, '#e0b072', 0, 0.4, 0); box(d, 0.5, 0.5, 0.05, '#5a3a22', 0, 0.3, 0.51);
+  box(d, 1.4, 0.1, 0.75, '#c0563b', 0, 0.95, 0.25, 0.55, 0, 0); box(d, 1.4, 0.1, 0.75, '#c0563b', 0, 0.95, -0.25, -0.55, 0, 0);
+  const t = group(v, 7.3, 0, 1.6, 0.9);
+  for (let i = 0; i < 5; i++) box(t, 0.12, 0.55, 0.7, i % 2 ? '#3f8fe6' : '#e5484d', -0.3 + i * 0.15, 0.3, 0, 0, 0, 0);
+  box(v, 0.3, 0.3, 0.3, '#f5c542', 6.2, 0.15, -0.8);
+  // cedulka VÝBĚH
+  const c = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, 0.08), [mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
+    new THREE.MeshStandardMaterial({ map: textTexture([{ text: 'VÝBĚH', size: 110, y: 100 }], { w: 512, h: 192, bg: '#fff6dc', fg: '#2a6f5b' }), roughness: 0.9 }), mat('#8a5a2b')]);
+  c.position.set(7.7, 1.1, V.z1 + 0.12); v.add(c);
+  // Ferdova díra + hromádka hlíny
+  dira = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.04, 20), new THREE.MeshStandardMaterial({ color: '#2a1c12', roughness: 1 }));
+  dira.position.set(DIRA.x, 0.035, DIRA.z); dira.scale.z = 0.8; scene.add(dira);
+  hromada = group(scene, DIRA.x + 1.15, 0, DIRA.z + 0.2);
+  box(hromada, 0.9, 0.35, 0.7, '#6b4526', 0, 0.17, 0); box(hromada, 0.55, 0.25, 0.45, '#7a5230', 0.05, 0.45, 0, 0, 0.4, 0);
+  // zvířata ve výběhu (ze stavu hry: psi, králíci, fretka) – každé běhá po svém kolečku
+  const kdo = STAV.zvirata.filter(z => z.bydli !== 'bouda' && ['pes', 'kralik', 'fretka'].includes(z.druh)).slice(-7);
+  const PSI_VEN = [{ telo: '#2b2b2e', tmava: '#2b2b2e', cumak: '#f4efe6', usi: 'svesene', obojek: '#3f8fe6' }, { telo: '#f2ede4', tmava: '#3a3a3a', cumak: '#ffffff', usi: 'stojate', obojek: '#e5484d' }, { telo: '#9aa3ad', tmava: '#3d4249', cumak: '#ffffff', usi: 'stojate', maska: '#3d4249' }];
+  kdo.forEach((z, i) => {
+    let o;
+    if (z.druh === 'pes') o = postavPsa(scene, 0, 0, 0, 0, VZHLEDY[z.jmeno] || PSI_VEN[i % PSI_VEN.length]);
+    else if (z.druh === 'fretka') o = postavFretku(scene, 0, 0, 0, 0);
+    else o = postavKralika(scene, 0, 0, 0, 0, /kapust/i.test(z.prezdivka || '') ? { telo: '#a98462' } : {});
+    if (z.druh === 'pes' && !VZHLEDY[z.jmeno]) o.root.scale.setScalar(0.8);
+    const kruh = { cx: 7.3, cz: -1.55, rx: 1.0, rz: 0.85, w: 1.4, f: i * Math.PI * 2 / kdo.length, smer: 1 };
+    vybehZvirata.push({ z, o, kruh });
+  });
+}
+function pohybVybeh(t) {
+  for (const { z, o, kruh: k } of vybehZvirata) {
+    const a = k.f + k.smer * t * k.w;
+    o.root.position.set(k.cx + Math.cos(a) * k.rx, (z.druh === 'kralik' ? Math.abs(Math.sin(t * 9 + k.f)) * 0.25 : Math.abs(Math.sin(t * 11 + k.f)) * 0.08), k.cz + Math.sin(a) * k.rz);
+    o.root.rotation.y = Math.atan2(-Math.sin(a) * k.rx * k.smer, Math.cos(a) * k.rz * k.smer);
+    if (o.ocas) o.ocas.rotation.y = Math.sin(t * 18 + k.f) * 0.8;
+  }
+}
+// hlína odletující od hrabání
+const hlina = [];
+for (let i = 0; i < 14; i++) { const m = box(scene, 0.12, 0.1, 0.12, '#6b4526', 0, -5, 0, 0, 0, 0, { obrys: false }); hlina.push(m); }
+function hrabani(t, x, z, smer, sila = 1) {                       // kousky hlíny létají dozadu za Ferdu
+  hlina.forEach((m, i) => {
+    const f = ((t * 2.2 + i / hlina.length) % 1);
+    m.position.set(x + smer.x * (0.3 + f * 1.6 * sila) + Math.sin(i * 3.7) * 0.25, 0.1 + Math.sin(f * Math.PI) * 1.1 * sila, z + smer.z * (0.3 + f * 1.6 * sila) + Math.cos(i * 2.3) * 0.25);
+    m.rotation.set(f * 6, i, f * 4);
+  });
+}
+function bezHliny() { hlina.forEach(m => m.position.y = -5); }
+
 const H_ = postavHonzu(scene, 0.9, 0, 3.0, -0.25);
 const F_ = postavFerdu(scene, -1.1, 0, 4.1, 0.45);
 if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false; }
@@ -217,7 +289,8 @@ camera.lookAt(look);
 // --- GAG: starosta (?demo=starosta) – přijde, zamračí se, „TO NEPROJDE!“
 const STAROSTA = params.get('demo') === 'starosta';
 const AKCE = ZABER ? ZABER.akce : null;
-const S_ = STAROSTA || AKCE === 'starosta' ? postavStarostu(scene, -9, 0, 3.4, 0.9) : null;
+const S_ = STAROSTA || ['starosta', 'diru', 'zahrab'].includes(AKCE) ? postavStarostu(scene, -9, 0, 3.4, 0.9) : null;
+const T_BUM = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'bum') || {}).od ?? null) : null;
 const TIT_STAROSTA = [
   [0, 'KONEČNĚ TO <span class="hl">OPRAVÍME!</span>'],
   [2.3, 'STAROSTA: <span class="hl">TO NEPROJDE!</span>'],
@@ -276,6 +349,7 @@ function honzaKlid(t) {                            // ruce dole, jen dýchá; kd
 function planPose(t) {
   const u = lok(t), D = delkaZaberu();
   honzaKlid(t);
+  pohybVybeh(t); bezHliny();
   F_.ocas.rotation.y = Math.sin(t * 16) * 0.7;
   F_.hlava.rotation.set(0, 0, Math.sin(t * 2.2) * 0.1);
   if (AKCE === 'intro') {
@@ -369,6 +443,59 @@ function planPose(t) {
     H_.rukaP.rotation.set(-1.2 * ease(u / 0.6), 0, -2.95 + 0.3 * ease(u / 0.6));      // natáhne ruku
     camera.position.set(1.6, 3.4, 11.5 - 0.6 * ease(u / D));
     camera.lookAt(-0.1, 1.2, 3.0);
+  } else if (AKCE === 'vybeh') {                   // „vyhrál výběh“: zvířata pobíhají, Ferda začne hrabat díru
+    const th = (casSlova('ven', ZABER.od) ?? ZABER.od + 2) + 0.3, h = t > th ? Math.min(1, (t - th) / 2.5) : 0;
+    F_.root.position.set(DIRA.x - 0.55, 0, DIRA.z - 0.75); F_.root.rotation.y = 0.6;
+    if (h > 0) { F_.root.rotation.x = 0.25; F_.root.position.y = Math.abs(Math.sin(t * 18)) * 0.06; hrabani(t, DIRA.x - 0.55, DIRA.z - 0.75, { x: -0.55, z: -0.8 }, 0.7); }
+    if (dira) { dira.scale.set(0.2 + 0.8 * h, 1, (0.2 + 0.8 * h) * 0.8); hromada.scale.setScalar(Math.max(0.01, h)); }
+    H_.root.visible = false;                                                // záběr patří výběhu
+    const r = 0;
+    H_.rukaP.rotation.z = r ? -0.3 + Math.sin(t * 12) * 0.12 : H_.rukaP.rotation.z;
+    H_.rukaL.rotation.z = r ? -2.8 - Math.sin(t * 12) * 0.12 : H_.rukaL.rotation.z;
+    const k = ease(u / D);
+    camera.position.set(3.0 - 0.4 * k, 11.0 - 0.8 * k, 16.5 - 1.5 * k);
+    camera.lookAt(6.1, 0.3, 0.1);
+  } else if (AKCE === 'diru' || AKCE === 'zahrab') {   // starosta ve výběhu → spadne do Ferdovy díry; „Ferdo… zahrab to.“
+    const tb = T_BUM ?? ZABER.od + 6, jeDole = AKCE === 'zahrab' || t >= tb + 0.15;
+    if (dira) { dira.scale.set(1, 1, 0.8); hromada.scale.setScalar(1); }
+    H_.root.position.set(2.7, 0, 3.4); H_.root.rotation.y = 0.75; H_.hlava.rotation.y = 0.2;
+    const ms = mluvi(t) === 'starosta';
+    nastavPusu(S_.pusa, ms ? otevreniPusy(t) : 0);
+    nastavMrknuti(S_.vicka, 0.35 + 0.65 * mrknuti(t, 1.3));
+    if (!jeDole) {
+      const p = Math.min(1, u / 1.6), e = 1 - Math.pow(1 - p, 2);              // přijde brankou k díře
+      S_.root.position.set(3.2 + (DIRA.x - 0.15 - 3.2) * e, p < 1 ? Math.abs(Math.sin(t * 11)) * 0.1 : 0, 0.9 + (DIRA.z - 0.55 - 0.9) * e);
+      S_.root.rotation.set(0, p < 1 ? 1.2 : 0.35, p < 1 ? Math.sin(t * 11) * 0.05 : 0);
+      S_.hlava.rotation.y = ms ? Math.sin(t * 7) * 0.3 : 0;
+      S_.rukaL.rotation.z = ms ? -0.9 - Math.abs(Math.sin(t * 8)) * 0.5 : 0;
+      S_.rukaP.rotation.x = -0.9;
+      const tk = casSlova('kdo', ZABER.od);                                   // u „kdo tady vykopal…“ se otočí na díru
+      if (tk !== null && t > tk) { S_.hlava.rotation.y = 0.9; S_.hlava.rotation.x = 0.35; }
+      // Ferda se přikrade zezadu a na konci věty do něj šťouchne
+      const q = Math.min(1, Math.max(0, (t - (tb - 0.9)) / 0.8));
+      F_.root.position.set(DIRA.x - 2.0 + 1.1 * q, q > 0 && q < 1 ? Math.abs(Math.sin(t * 16)) * 0.1 : 0, DIRA.z - 1.6 + 0.6 * q);
+      F_.root.rotation.y = 0.8;
+      if (t > tb - 0.15) S_.root.rotation.z = -0.25 * Math.min(1, (t - tb + 0.15) / 0.25);      // zakymácí se
+    } else {
+      const f = AKCE === 'zahrab' ? 1 : Math.min(1, (t - tb - 0.15) / 0.25);   // propadne se, kouká jen hlava
+      S_.root.position.set(DIRA.x, -2.05 * f * f, DIRA.z); S_.root.rotation.set(0, 0.35, 0);
+      S_.hlava.rotation.set(0, 0, Math.sin(t * 2) * 0.05);
+      S_.rukaL.rotation.set(0, 0, 0); S_.rukaP.rotation.set(0, 0, 0);
+      S_.desky.visible = false;
+      if (!S_.lejstra) {                                                   // desky odletěly na trávu
+        S_.lejstra = group(scene, DIRA.x - 1.2, 0.04, DIRA.z + 0.5, 0.7);
+        box(S_.lejstra, 0.7, 0.05, 0.9, '#7a4f2a', 0, 0, 0); box(S_.lejstra, 0.58, 0.02, 0.7, '#fbfaf4', 0, 0.035, 0);
+      }
+      F_.root.position.set(DIRA.x - 1.0, 0, DIRA.z - 0.7); F_.root.rotation.y = 0.9;
+      if (AKCE === 'zahrab') {                                              // Ferda hrabe hlínu zpátky – starostovi na hlavu
+        F_.root.position.set(DIRA.x - 1.25, 0, DIRA.z - 0.1); F_.root.rotation.y = -1.6;
+        if (u > 0.5) { F_.root.rotation.x = 0.25; hrabani(t, DIRA.x - 1.1, DIRA.z - 0.1, { x: 1, z: 0.05 }, 0.55); }
+        nastavMrknuti(S_.vicka, 0.9);
+      }
+    }
+    const k = ease(u / D);
+    if (AKCE === 'zahrab') { camera.position.set(4.4, 5.6 - 0.3 * k, 10.2 - 0.6 * k); camera.lookAt(DIRA.x - 0.3, 0.5, DIRA.z); }
+    else { camera.position.set(3.4 - 0.3 * k, 7.4 - 0.4 * k, 14.6 - 1.0 * k); camera.lookAt(DIRA.x - 0.6, 1.2, DIRA.z - 0.2); }
   } else if (AKCE === 'odchod') {
     H_.hlava.rotation.y = u < 1.9 ? -0.5 : 0;                                         // „Tak jo, Ferdo…“
     const ot = ease((u - 1.9) / 0.5), jde = Math.max(0, u - 2.3);

@@ -1,7 +1,7 @@
 // Útulek za 1 Kč – scéna UVNITŘ (místnost s kotci, kape střecha).
 import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
   postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, postavFenka, jmenovka, jmenovka2,
-  postavKrecka, postavSurikatu, postavKapustu, postavStarostu,
+  postavKrecka, postavSurikatu, postavKapustu, postavStarostu, postavFretku, VZHLEDY,
   params, mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, konfety } from './kit.js';
 import { titulky, Penize, Banner, pruzina } from './hud.js';
 import { PLAN, ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
@@ -175,20 +175,20 @@ if (ZDI_ROZBITE) {
 // Rozpadlé klece (úroveň klecí 1/10): ohnuté a chybějící mříže, prasklý strop, díra v podlážce, pavučiny.
 const kotce = [];
 let kotecSeed = 11;
-function kotec(x, z, jmeno, volny = false, ry = 0) {
+function kotec(x, z, jmeno, volny = false, ry = 0, sirka = 2.2) {
   const k = group(scene, x, 0, z, ry);
   const rnd = mulberry(kotecSeed++);
-  const sirka = 2.2, hloubka = 1.7, vyska = 1.9;
+  const hloubka = 1.7, vyska = 1.9, mr = sirka / 2 - 0.15;
   box(k, sirka, 0.14, hloubka, '#a7b0b8', 0, 0.07, 0);                      // podlážka
   const bok = KLECE_ROZBITE ? '#b08a5a' : '#c9a06a';
   box(k, 0.1, vyska, hloubka, bok, -sirka / 2, vyska / 2, 0);               // dřevěné boky
   box(k, 0.1, vyska, hloubka, bok, sirka / 2, vyska / 2, 0, 0, 0, KLECE_ROZBITE ? -0.05 : 0);
   if (!KLECE_ROZBITE) {
     box(k, sirka + 0.1, 0.1, hloubka, '#b88f5c', 0, vyska, 0);               // strop
-    for (let i = -0.95; i <= 0.96; i += 0.19) box(k, 0.04, vyska - 0.1, 0.04, '#8d969e', i, vyska / 2, hloubka / 2);  // mříže
+    for (let i = -mr; i <= mr + 0.01; i += 0.19) box(k, 0.04, vyska - 0.1, 0.04, '#8d969e', i, vyska / 2, hloubka / 2);  // mříže
     box(k, sirka, 0.08, 0.08, '#6f7880', 0, 0.95, hloubka / 2 + 0.02);
-    box(k, 0.5, 0.1, 0.3, '#3f7fd6', 0.55, 0.19, -0.4);                     // miska
-    box(k, 0.9, 0.08, 0.7, '#e7c27d', -0.35, 0.18, -0.25);                 // deka
+    box(k, 0.5, 0.1, 0.3, '#3f7fd6', sirka / 2 - 0.55, 0.19, -0.4);         // miska
+    box(k, 0.9, 0.08, 0.7, '#e7c27d', -sirka / 2 + 0.75, 0.18, -0.25);     // deka
   } else {
     // strop prasklý na dvě prkna, jedno visí dolů
     box(k, sirka * 0.55, 0.1, hloubka, '#9c7a4e', -sirka * 0.23, vyska, 0);
@@ -214,19 +214,25 @@ function kotec(x, z, jmeno, volny = false, ry = 0) {
   }
   const cedule = jmenovka(k, jmeno, 0, vyska + 0.32, hloubka / 2 + 0.05,
     volny ? { bg: '#ffe066', fg: '#b3261e', size: 64 } : {});
-  kotce.push({ k, cedule });
+  kotce.push({ k, cedule, sirka });
   return k;
 }
 // počet klecí podle úrovně (4 místa na úroveň): 4 u zadní zdi, od úrovně 2 pět vzadu + tři u levé zdi
-const POCET_KLECI = STAV ? Math.max(4, Math.min(8, STAV.stavby.kotce * 4)) : 4;
+const POCET_KLECI = STAV ? Math.max(4, Math.min(12, STAV.stavby.kotce * 4)) : 4;
 if (POCET_KLECI <= 4) {
   kotec(-3.5, -3.9, 'BOBÍK');
   kotec(-1.1, -3.9, 'MICKA');
   kotec(1.3, -3.9, 'VOLNO!', true);
   kotec(3.7, -3.9, 'KUKY');
-} else {
+} else if (POCET_KLECI <= 8) {
   for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) kotec(x, -3.9, '');
   for (const z of [-1.6, 0.7, 3.0]) kotec(-5.05, z, '', false, Math.PI / 2);
+} else {                                   // 12 klecí: 6 užších u zadní zdi, 3 u levé, 3 u pravé (nová zeď)
+  for (const x of [-4.9, -2.94, -0.98, 0.98, 2.94, 4.9]) kotec(x, -3.9, '', false, 0, 1.9);
+  for (const z of [-1.6, 0.6, 2.8]) kotec(-5.05, z, '', false, Math.PI / 2, 2.0);
+  for (const z of [-1.6, 0.6, 2.8]) kotec(5.05, z, '', false, -Math.PI / 2, 2.0);
+  box(scene, 0.3, 4.4, 11, ZDI_ROZBITE ? '#a9c6b8' : '#bfe0d4', 6.15, 2.2, 0.5);
+  box(scene, 0.06, 1.1, 11, ZDI_ROZBITE ? '#7da897' : '#8fc2b0', 5.98, 0.55, 0.5, 0, 0, 0, { obrys: false });
 }
 
 // zvířata v kotcích
@@ -255,7 +261,7 @@ let morceStolek;
 // pytle s granulemi a krabice vlevo vepředu
 const VELKE = POCET_KLECI > 4;
 {
-  const g = VELKE ? group(scene, 4.9, 0, 3.0, -0.5) : group(scene, -4.6, 0, 1.6, 0.35);
+  const g = POCET_KLECI > 8 ? group(scene, -3.3, 0, 5.0, 0.2) : VELKE ? group(scene, 4.9, 0, 3.0, -0.5) : group(scene, -4.6, 0, 1.6, 0.35);
   const t = textTexture([{ text: 'GRANULE', size: 84, y: 96 }], { w: 400, h: 192, bg: '#d9b77a', fg: '#7a3d14' });
   for (const [x, z, r] of [[0, 0, 0], [0.9, -0.2, 0.2]]) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.5), [mat('#c9a463'), mat('#c9a463'), mat('#bf9a58'), mat('#c9a463'),
@@ -301,14 +307,22 @@ const obyvatele = [];
 if (STAV) {
   const zv = STAV.zvirata.filter(z => z.bydli !== 'bouda');
   const MISTA = { pes: 1, kocka: 0.5, liska: 0.5, kralik: 0.25, morce: 0.25, krecek: 0.1, fretka: 0.25, surikata: 0.25 };
-  const poradi = [...zv].sort((a, b) => (MISTA[b.druh] || 1) - (MISTA[a.druh] || 1));
-  const klece = kotce.map(k => ({ k, zv: [], volno: 1 }));
-  for (const z of poradi) {
-    const m = MISTA[z.druh] || 1;
-    const c = klece.find(c => c.volno >= m - 1e-6 && c.zv.length < 4);
-    if (!c) continue;
-    c.zv.push(z); c.volno -= m;
-  }
+  // rozdělení: nejnovější nováčci každý do své klece, psi taky, ostatní se rozdělí tak, aby žádná klec nebyla prázdná
+  // pořadí plnění: nejdřív prostřední klece u zadní zdi (nováčci jsou pak dobře vidět), potom kraje a boční
+  const klece = kotce.map(k => ({ k, zv: [], volno: 1 }))
+    .sort((a, b) => (Math.abs(a.k.k.rotation.y) > 0.1) - (Math.abs(b.k.k.rotation.y) > 0.1) || Math.abs(a.k.k.position.x) - Math.abs(b.k.k.position.x));
+  const nejnovejsi = Math.max(...zv.map(z => z.od_dilu || 0));
+  const novi = zv.filter(z => (z.od_dilu || 0) === nejnovejsi && nejnovejsi > 0);
+  const vlastni = [...novi, ...zv.filter(z => z.druh === 'pes' && !novi.includes(z))];
+  const zbytek = zv.filter(z => !vlastni.includes(z)).sort((a, b) => (MISTA[b.druh] || 1) - (MISTA[a.druh] || 1));
+  let ci = 0;
+  for (const z of vlastni) { if (ci >= klece.length) break; klece[ci].zv.push(z); klece[ci].volno = 0; klece[ci].sam = true; ci++; }
+  const sdilene = klece.slice(ci);
+  zbytek.forEach((z, i) => {
+    const pool = sdilene.length ? sdilene : klece.filter(c => !c.sam || c.zv.every(x => x.druh !== 'pes'));
+    const c = [...pool].sort((a, b) => a.zv.length - b.zv.length)[0];
+    if (c && c.zv.length < 4) c.zv.push(z);
+  });
   // každé zvíře jinak (vzhled podle jména, dva stejné nikdy vedle sebe); psi NESMÍ vypadat jako Ferda (hnědý s páskou)
   const PSI = [
     { telo: '#2b2b2e', tmava: '#2b2b2e', cumak: '#f4efe6', usi: 'svesene', obojek: '#3f8fe6' },                       // černý labrador
@@ -325,9 +339,9 @@ if (STAV) {
     { telo: '#f4f1ea', prouzek: '#e6e1d6' },                                                    // bílá
   ];
   // zvířata s konkrétním vzhledem (podle komentáře diváka)
-  const JORKSIR = { telo: '#a3adb8', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#efcf9c', nohyBarva: '#d9a35b', hrud: '#d9a35b', usi: 'stojate', masle: '#e5484d', velikost: 0.62 };
+  const _JORKSIR_STARY = { telo: '#a3adb8', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#efcf9c', nohyBarva: '#d9a35b', hrud: '#d9a35b', usi: 'stojate', masle: '#e5484d', velikost: 0.62 };
   const JEZEVCIK = { telo: '#7a3f1d', tmava: '#5a2c12', cumak: '#a8643a', usi: 'svesene', obojek: '#f5b82e', meritko: [0.72, 0.62, 1.22] };
-  const PODLE_JMENA = { '@kukirin_driver': JORKSIR, '@SamuelZuskin': JEZEVCIK, '@a_eberhartovaaa': { telo: '#f0a04b', prouzek: '#c9752a' } };
+  const PODLE_JMENA = VZHLEDY;
   const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const pouzite = { pes: new Set(), kocka: new Set() };
   const vzhled = (druh, jmeno, sada) => {
@@ -344,7 +358,7 @@ if (STAV) {
     c.k.cedule.visible = false;
     const n = c.zv.length, K = c.k.k;                         // vše v souřadnicích klece (klec může být i u boční zdi)
     c.zv.forEach((z, i) => {
-      const x = OFS[n][i], zz = 0.15;
+      const x = OFS[n][i] * (c.k.sirka / 2.2), zz = 0.15;
       let o;
       if (z.druh === 'pes') o = postavPsa(K, x, 0.14, zz, 0.15 - i * 0.3, vzhled('pes', z.jmeno, PSI));
       else if (z.druh === 'kocka') o = postavKocku(K, x, 0.16, zz, i ? -0.4 : 0.3, vzhled('kocka', z.jmeno, KOCKY));
@@ -357,9 +371,10 @@ if (STAV) {
       else if (z.druh === 'morce') o = postavMorce(K, x, 0.14, zz, 0.2);
       else if (z.druh === 'krecek') o = postavKrecka(K, x, 0.14, zz, 0.2);
       else if (z.druh === 'surikata') o = postavSurikatu(K, x, 0.14, zz, 0.1);
+      else if (z.druh === 'fretka') o = postavFretku(K, x, 0.14, zz, 0.3);
       else o = postavPsa(K, x, 0.14, zz, 0.1);
       o.root.scale.multiplyScalar(MER[n]);
-      const w = n === 1 ? 1.6 : n === 2 ? 1.04 : 0.98;
+      const w = (n === 1 ? 1.6 : n === 2 ? 1.04 : 0.98) * Math.min(1, c.k.sirka / 2.2);
       const py = 2.22 + (n >= 3 ? (i % 2) * 0.42 : 0), rz = n >= 3 ? 0 : (i ? 0.03 : -0.03);
       let ced;
       if (z.prezdivka) ced = jmenovka2(K, z.prezdivka.toUpperCase(), z.jmeno, x, py + 0.08, 0.93, { w, h: 0.5, rz });
@@ -545,8 +560,11 @@ function planPose(t) {
     }
     casy.sort((a, b) => a.t - b.t);
     const poz = c => {                                          // kamera před klecí (podle toho, kam klec kouká)
-      const d = c.blizko ? 7.4 : 9.4, bok = new THREE.Vector3(c.ob.smer.z, 0, -c.ob.smer.x);
-      return { cam: c.ob.kotva.clone().addScaledVector(c.ob.smer, d).addScaledVector(bok, -0.5).setY(c.blizko ? 2.9 : 3.4), cil: c.ob.kotva.clone().setY(1.25) };
+      const bocni = Math.abs(c.ob.smer.x) > 0.5;
+      const d = bocni ? 6.4 : (c.blizko ? 7.4 : 9.4), bok = new THREE.Vector3(c.ob.smer.z, 0, -c.ob.smer.x);
+      const cam = c.ob.kotva.clone().addScaledVector(c.ob.smer, d).addScaledVector(bok, -0.5).setY(c.blizko ? 2.9 : 3.4);
+      if (!bocni && POCET_KLECI > 8) cam.x = Math.max(-3.0, Math.min(3.0, cam.x));     // ať kamera nestojí za bočními klecemi
+      return { cam, cil: c.ob.kotva.clone().setY(1.25) };
     };
     let cur = casy.length ? poz(casy[0]) : { cam: new THREE.Vector3(0, 3.6, 8.2), cil: new THREE.Vector3(0, 1.3, -3.6) };
     for (const c of casy) {

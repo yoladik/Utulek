@@ -1,0 +1,437 @@
+{
+ "dil": 4,
+ "nahravka": "hra/audio/dil-04/raw.mp3",
+ "prepis": "hra/audio/dil-04/prepis.json",
+ "stav": "vizual3d/stav/po-dilu-03.json",
+ "zkratit_pauzy": 0.22,
+ "repliky": {
+  "01": {
+   "od": 0.0,
+   "do": 4.98,
+   "kdo": "honza",
+   "text": "Lidi… sto dvacet osm tisíc korun! Vy jste fakt šílení!"
+  },
+  "02": {
+   "od": 4.98,
+   "do": 8.9,
+   "kdo": "honza",
+   "text": "A vyhrál výběh! Takže zvířata konečně můžou ven!"
+  },
+  "03": {
+   "od": 8.9,
+   "do": 13.55,
+   "kdo": "honza",
+   "text": "A koupil jsem ještě čtyři nový klece… pro čtyři nový nájemníky!"
+  },
+  "04": {
+   "od": 13.55,
+   "do": 19.55,
+   "kdo": "honza",
+   "text": "Německej ovčák Attila… fretka Lili… a křeček Lumpík. Ten je tu taky na památku."
+  },
+  "05": {
+   "od": 19.55,
+   "do": 22.55,
+   "kdo": "honza",
+   "text": "A někdo chtěl modrou kočku. Tak tady je!"
+  },
+  "06": {
+   "od": 22.55,
+   "do": 28.85,
+   "kdo": "honza",
+   "text": "Rybičky, želvy a papoušci… na ty pořád nemáme. Ale na terárium už skoro jo!"
+  },
+  "08": {
+   "od": 28.85,
+   "do": 38.3,
+   "kdo": "honza",
+   "text": "Takže hlasujte! Áčko: opravíme konečně ty rozpadlý zdi. Béčko: terárium, ať k nám můžou želvy. Napište jenom jedno písmeno!"
+  },
+  "09yt": {
+   "od": 38.3,
+   "do": 43.45,
+   "kdo": "honza",
+   "text": "A do komentářů napište, jaký zvíře byste chtěli bejt. Příště losujeme znova!"
+  },
+  "09tt": {
+   "od": 43.45,
+   "do": 46.95,
+   "kdo": "honza",
+   "text": "A jestli chcete bydlet v útulku… mrkněte do profilu!"
+  },
+  "10": {
+   "od": 46.95,
+   "do": 48.8,
+   "kdo": "honza",
+   "text": "Ferdo… zahrab to."
+  },
+  "07": {
+   "od": 48.8,
+   "do": 55.95,
+   "kdo": "starosta",
+   "text": "Mladej muži! Výběh?! Tady už to vypadá jak v zoo! A kdo tady vykopal tu díru—"
+  },
+  "07b": {
+   "od": 56.1,
+   "do": 58.45,
+   "kdo": "starosta",
+   "text": "…Já se z toho nevyhrabu."
+  },
+  "cenik": {
+   "od": 20.0,
+   "do": 26.65,
+   "kdo": "honza",
+   "nahravka": "hra/audio/dil-01/raw.mp3",
+   "prepis": "hra/audio/dil-01/prepis.json",
+   "text": "Každej lajk je deset korun do kasy. Komentář padesát, sdílení stovka a sledování dvě stě."
+  }
+ },
+ "verze": {
+  "yt": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   {
+    "pauza": 0.35
+   },
+   "07",
+   {
+    "pauza": 0.8,
+    "zvuk": "bum"
+   },
+   "07b",
+   {
+    "pauza": 0.25
+   },
+   "cenik",
+   {
+    "pauza": 0.15
+   },
+   "08",
+   "09yt",
+   "10",
+   {
+    "pauza": 2.6,
+    "konec": true
+   }
+  ],
+  "tt": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   {
+    "pauza": 0.35
+   },
+   "07",
+   {
+    "pauza": 0.8,
+    "zvuk": "bum"
+   },
+   "07b",
+   {
+    "pauza": 0.25
+   },
+   "cenik",
+   {
+    "pauza": 0.15
+   },
+   "08",
+   "09tt",
+   "10",
+   {
+    "pauza": 2.6,
+    "konec": true
+   }
+  ]
+ },
+ "prichody": [
+  {
+   "jmeno": "@SKJundrov20",
+   "slovo": "německej"
+  },
+  {
+   "jmeno": "@MoniHr-k4p",
+   "slovo": "fretka"
+  },
+  {
+   "jmeno": "@Lucie-n7j",
+   "slovo": "křeček"
+  },
+  {
+   "jmeno": "@radekvejda137",
+   "slovo": "modrou"
+  }
+ ],
+ "zabery": [
+  {
+   "od_repliky": "01",
+   "scena": "venku",
+   "akce": "kasa"
+  },
+  {
+   "od_repliky": "02",
+   "scena": "venku",
+   "akce": "vybeh"
+  },
+  {
+   "od_repliky": "03",
+   "scena": "vnitrek",
+   "akce": "klece"
+  },
+  {
+   "od_repliky": "04",
+   "scena": "vnitrek",
+   "akce": "najemnici"
+  },
+  {
+   "od_repliky": "06",
+   "scena": "vnitrek",
+   "akce": "prani"
+  },
+  {
+   "od_repliky": "07",
+   "scena": "venku",
+   "akce": "diru",
+   "zacit_driv": 0.3
+  },
+  {
+   "od_repliky": "cenik",
+   "scena": "vnitrek",
+   "akce": "cenik"
+  },
+  {
+   "od_repliky": "08",
+   "scena": "vnitrek",
+   "akce": "hlasovani"
+  },
+  {
+   "od_repliky": [
+    "09yt",
+    "09tt"
+   ],
+   "scena": "vnitrek",
+   "akce": "volny"
+  },
+  {
+   "od_repliky": "10",
+   "scena": "venku",
+   "akce": "zahrab"
+  }
+ ],
+ "hud": [
+  {
+   "typ": "penize",
+   "replika": "01",
+   "od": 0.4,
+   "zacatek": 74520,
+   "zdroje": [
+    {
+     "text": "YOUTUBE",
+     "castka": 15550,
+     "barva": "#e5302b",
+     "x": 330,
+     "y": 420,
+     "rot": -4,
+     "minci": 5
+    },
+    {
+     "text": "INSTAGRAM",
+     "castka": 11260,
+     "barva": "#c13584",
+     "x": 740,
+     "y": 580,
+     "rot": 3,
+     "minci": 4
+    },
+    {
+     "text": "TIKTOK",
+     "castka": 101190,
+     "barva": "#1b1b1f",
+     "x": 360,
+     "y": 760,
+     "rot": -2,
+     "minci": 14
+    }
+   ]
+  },
+  {
+   "typ": "odecet",
+   "replika": "01",
+   "od": 4.2,
+   "castka": 6530,
+   "popis": "krmení a provoz"
+  },
+  {
+   "typ": "vyhra",
+   "replika": "02",
+   "slovo": "vyhrál",
+   "pismeno": "B",
+   "text": "VÝBĚH<br>VENKU",
+   "razitko": "VYHRÁLO! 84 %"
+  },
+  {
+   "typ": "odecet",
+   "replika": "02",
+   "slovo": "výběh",
+   "castka": 24000,
+   "popis": "výběh venku"
+  },
+  {
+   "typ": "panel",
+   "replika": "03",
+   "od": 0.1,
+   "do": 4.3,
+   "data": {
+    "Budova": 3,
+    "Klece": 2,
+    "Výběh": 2,
+    "Veterina": 0
+   },
+   "zmena": {
+    "Klece": [
+     2,
+     3,
+     "klece"
+    ]
+   }
+  },
+  {
+   "typ": "odecet",
+   "replika": "03",
+   "slovo": "klece",
+   "castka": 51000,
+   "popis": "4 nové klece"
+  },
+  {
+   "typ": "napis",
+   "replika": "03",
+   "slovo": "nájemníky",
+   "text": "4 <span class=\"hl\">NOVÁČCI!</span>",
+   "trvani": 1.5
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "německej",
+   "castka": 1500,
+   "popis": "veterina – pes"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "fretka",
+   "castka": 800,
+   "popis": "veterina – fretka"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "křeček",
+   "castka": 400,
+   "popis": "veterina – křeček"
+  },
+  {
+   "typ": "odecet",
+   "replika": "05",
+   "slovo": "modrou",
+   "castka": 1500,
+   "popis": "veterina – kočka"
+  },
+  {
+   "typ": "prani",
+   "replika": "06",
+   "polozky": [
+    {
+     "emoji": "🐟",
+     "jmeno": "@KlaraPilchova",
+     "slovo": "rybičky"
+    },
+    {
+     "emoji": "🐢",
+     "jmeno": "aRa – želva Lucky",
+     "slovo": "želvy"
+    },
+    {
+     "emoji": "🦜",
+     "jmeno": "@AnnaNawratová",
+     "slovo": "papoušci"
+    }
+   ],
+   "razitko": {
+    "text": "SKORO! 😅",
+    "slovo": "skoro"
+   }
+  },
+  {
+   "typ": "cenik",
+   "replika": "cenik",
+   "polozky": [
+    {
+     "slovo": "lajk",
+     "ikona": "❤️",
+     "text": "LAJK",
+     "castka": 10,
+     "barva": "#e5484d"
+    },
+    {
+     "slovo": "komentář",
+     "ikona": "💬",
+     "text": "KOMENTÁŘ",
+     "castka": 50,
+     "barva": "#3f8fe6"
+    },
+    {
+     "slovo": "sdílení",
+     "ikona": "🔁",
+     "text": "SDÍLENÍ",
+     "castka": 100,
+     "barva": "#46c25a"
+    },
+    {
+     "slovo": "sledování",
+     "ikona": "➕",
+     "text": "SLEDOVÁNÍ",
+     "castka": 200,
+     "barva": "#8a4fe0"
+    }
+   ]
+  },
+  {
+   "typ": "ab",
+   "replika": "08",
+   "a": "OPRAVIT<br>ZDI",
+   "b": "TERÁRIUM<br>ŽELVY",
+   "slovo_a": "áčko",
+   "slovo_b": "béčko"
+  },
+  {
+   "typ": "napis",
+   "replika": "08",
+   "slovo": "písmeno",
+   "text": "JEN <span class=\"hl\">A</span>, NEBO <span class=\"hl\">B</span>! ☝️",
+   "trvani": 1.6
+  },
+  {
+   "typ": "konec",
+   "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇",
+   "a": "OPRAVIT<br>ZDI",
+   "b": "TERÁRIUM<br>ŽELVY"
+  }
+ ],
+ "volba": {
+  "A": {
+   "id": "budova",
+   "popis": "opravit zdi"
+  },
+  "B": {
+   "id": "terarium",
+   "popis": "terárium pro želvy"
+  }
+ }
+}

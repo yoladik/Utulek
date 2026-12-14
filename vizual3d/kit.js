@@ -356,6 +356,7 @@ export function postavPsa(parent, x, y, z, ry, b = {}) {
   if (b.vousy) box(hlava, 0.4, 0.14, 0.1, b.vousy, 0, -0.08, 0.56);         // vousy (knírač)
   for (const [sx, sy, sz] of b.skvrny || []) box(p, 0.12, 0.14, 0.14, b.skvrnaBarva || '#1d1d1d', sx, sy, sz, 0, 0, 0, { obrys: false });
   if (b.obojek) box(p, 0.5, 0.1, 0.18, b.obojek, 0, 0.88, 0.5);
+  if (b.sedlo) box(p, 0.66, 0.16, 0.78, b.sedlo, 0, 1.0, -0.12, 0, 0, 0, { obrys: false });   // černé sedlo (ovčák)
   if (b.masle) box(hlava, 0.18, 0.12, 0.12, b.masle, 0, 0.5, 0.1);         // mašlička na hlavě (jorkšír)
   if (b.velikost) p.scale.setScalar(b.velikost);
   if (b.meritko) p.scale.set(...b.meritko);                                 // např. jezevčík: nízký a dlouhý
@@ -457,6 +458,33 @@ export function postavSurikatu(parent, x, y, z, ry, b = {}) {
   }
   return { root: s, ocas, hlava };
 }
+
+// Fretka – dlouhé nízké tělo, krémová s tmavou maskou a nožkami
+export function postavFretku(parent, x, y, z, ry, b = {}) {
+  const telo = b.telo || '#ecdcc0', tm = b.tmava || '#5a4232';
+  const f = group(parent, x, y, z, ry);
+  box(f, 0.3, 0.26, 0.85, telo, 0, 0.24, 0);
+  for (const [fx, fz] of [[-0.1, 0.3], [0.1, 0.3], [-0.1, -0.3], [0.1, -0.3]]) box(f, 0.09, 0.16, 0.1, tm, fx, 0.08, fz);
+  const ocas = group(f, 0, 0.26, -0.42);
+  box(ocas, 0.1, 0.1, 0.4, tm, 0, 0, -0.18, 0.2, 0, 0);
+  const hlava = group(f, 0, 0.3, 0.46);
+  box(hlava, 0.26, 0.22, 0.26, telo, 0, 0.02, 0.04);
+  box(hlava, 0.28, 0.08, 0.2, tm, 0, 0.06, 0.06, 0, 0, 0, { obrys: false });   // maska přes oči
+  box(hlava, 0.14, 0.1, 0.12, '#fbf3e6', 0, -0.03, 0.18);
+  box(hlava, 0.05, 0.04, 0.03, '#e88a8a', 0, 0.0, 0.25);
+  for (const sx of [-0.06, 0.06]) box(hlava, 0.04, 0.04, 0.03, '#1d1d1d', sx, 0.07, 0.17, 0, 0, 0, { obrys: false });
+  for (const sx of [-0.11, 0.11]) box(hlava, 0.07, 0.07, 0.04, telo, sx, 0.15, -0.02);
+  return { root: f, ocas, hlava };
+}
+
+// Vzhledy konkrétních zvířat od diváků (sdílí scéna uvnitř i venku)
+export const VZHLEDY = {
+  '@kukirin_driver': { telo: '#a3adb8', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#efcf9c', nohyBarva: '#d9a35b', hrud: '#d9a35b', usi: 'stojate', masle: '#e5484d', velikost: 0.62 },   // jorkšír Tomas
+  '@SamuelZuskin': { telo: '#7a3f1d', tmava: '#5a2c12', cumak: '#a8643a', usi: 'svesene', obojek: '#f5b82e', meritko: [0.72, 0.62, 1.22] },   // jezevčík
+  '@SKJundrov20': { telo: '#c98a4b', tmava: '#2b2420', hlavaBarva: '#d29a5c', cumak: '#4a3628', usi: 'stojate', obojek: '#e5484d', sedlo: '#2b2420', velikost: 1.1 },   // německý ovčák Attila
+  '@a_eberhartovaaa': { telo: '#f0a04b', prouzek: '#c9752a' },                         // oranžová kočka
+  '@radekvejda137': { telo: '#6f93d6', prouzek: '#4f73b8' },                           // modrá kočka
+};
 
 // Hlávka kapusty (zajíc Patrik Kapustička ji má u sebe)
 export function postavKapustu(parent, x, y, z) {
