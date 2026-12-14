@@ -205,7 +205,7 @@ for (const [x, y, z, s] of [[-8, 13, -20, 1.4], [7, 15, -24, 1.8], [0, 18, -30, 
 const IDX = PLAN && ZABER ? PLAN.zabery.indexOf(ZABER) : -1;
 const I_VYBEH = PLAN ? PLAN.zabery.findIndex(z => z.akce === 'vybeh') : -1;
 const VYBEH = !!(STAV && STAV.stavby.vybeh >= 2) && !(I_VYBEH >= 0 && IDX >= 0 && IDX < I_VYBEH);
-const V = { x0: 4.0, x1: 8.6, z0: -3.0, z1: 2.9 };
+const V = { x0: 3.9, x1: 8.7, z0: -3.9, z1: 3.9 };
 const DIRA = { x: 5.2, z: 1.0 };
 const vybehZvirata = [];
 let dira = null, hromada = null;
@@ -223,18 +223,18 @@ if (VYBEH) {
     }
   };
   strana(V.x0, V.z0, V.x1, V.z0); strana(V.x1, V.z0, V.x1, V.z1); strana(V.x0, V.z1, V.x1, V.z1);
-  strana(V.x0, V.z0, V.x0, V.z1, 4);                                     // vlevo branka (mezera)
+  strana(V.x0, V.z0, V.x0, V.z1, 5);                                     // vlevo branka (mezera)
   // domeček na spaní, tunel a míček
-  const d = group(v, 7.6, 0, -2.2, -0.5);
+  const d = group(v, 7.4, 0, -2.9, -0.5); d.scale.setScalar(1.5);
   box(d, 1.2, 0.8, 1.0, '#e0b072', 0, 0.4, 0); box(d, 0.5, 0.5, 0.05, '#5a3a22', 0, 0.3, 0.51);
   box(d, 1.4, 0.1, 0.75, '#c0563b', 0, 0.95, 0.25, 0.55, 0, 0); box(d, 1.4, 0.1, 0.75, '#c0563b', 0, 0.95, -0.25, -0.55, 0, 0);
-  const t = group(v, 7.3, 0, 1.6, 0.9);
+  const t = group(v, 7.5, 0, 2.4, 0.9); t.scale.setScalar(1.6);
   for (let i = 0; i < 5; i++) box(t, 0.12, 0.55, 0.7, i % 2 ? '#3f8fe6' : '#e5484d', -0.3 + i * 0.15, 0.3, 0, 0, 0, 0);
-  box(v, 0.3, 0.3, 0.3, '#f5c542', 6.2, 0.15, -0.8);
+  box(v, 0.45, 0.45, 0.45, '#f5c542', 5.6, 0.23, -1.9);
   // cedulka VÝBĚH
-  const c = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, 0.08), [mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
+  const c = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.7, 0.08), [mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
     new THREE.MeshStandardMaterial({ map: textTexture([{ text: 'VÝBĚH', size: 110, y: 100 }], { w: 512, h: 192, bg: '#fff6dc', fg: '#2a6f5b' }), roughness: 0.9 }), mat('#8a5a2b')]);
-  c.position.set(7.7, 1.1, V.z1 + 0.12); v.add(c);
+  c.position.set(7.3, 1.25, V.z1 + 0.12); v.add(c);
   // Ferdova díra + hromádka hlíny
   dira = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.04, 20), new THREE.MeshStandardMaterial({ color: '#2a1c12', roughness: 1 }));
   dira.position.set(DIRA.x, 0.035, DIRA.z); dira.scale.z = 0.8; scene.add(dira);
@@ -249,7 +249,7 @@ if (VYBEH) {
     else if (z.druh === 'fretka') o = postavFretku(scene, 0, 0, 0, 0);
     else o = postavKralika(scene, 0, 0, 0, 0, /kapust/i.test(z.prezdivka || '') ? { telo: '#a98462' } : {});
     if (z.druh === 'pes' && !VZHLEDY[z.jmeno]) o.root.scale.setScalar(0.8);
-    const kruh = { cx: 7.3, cz: -1.55, rx: 1.0, rz: 0.85, w: 1.4, f: i * Math.PI * 2 / kdo.length, smer: 1 };
+    const kruh = { cx: 6.9, cz: -1.3, rx: 1.4, rz: 1.1, w: 1.4, f: i * Math.PI * 2 / kdo.length, smer: 1 };
     vybehZvirata.push({ z, o, kruh });
   });
 }
@@ -494,7 +494,7 @@ function planPose(t) {
       }
     }
     const k = ease(u / D);
-    if (AKCE === 'zahrab') { camera.position.set(4.4, 5.6 - 0.3 * k, 10.2 - 0.6 * k); camera.lookAt(DIRA.x - 0.3, 0.5, DIRA.z); }
+    if (AKCE === 'zahrab') { camera.position.set(2.2, 4.6 - 0.3 * k, 9.6 - 0.6 * k); camera.lookAt(DIRA.x - 0.4, 0.6, DIRA.z); }
     else { camera.position.set(3.4 - 0.3 * k, 7.4 - 0.4 * k, 14.6 - 1.0 * k); camera.lookAt(DIRA.x - 0.6, 1.2, DIRA.z - 0.2); }
   } else if (AKCE === 'odchod') {
     H_.hlava.rotation.y = u < 1.9 ? -0.5 : 0;                                         // „Tak jo, Ferdo…“

@@ -228,9 +228,9 @@ if (POCET_KLECI <= 4) {
   for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) kotec(x, -3.9, '');
   for (const z of [-1.6, 0.7, 3.0]) kotec(-5.05, z, '', false, Math.PI / 2);
 } else {                                   // 12 klecí: 6 užších u zadní zdi, 3 u levé, 3 u pravé (nová zeď)
-  for (const x of [-4.9, -2.94, -0.98, 0.98, 2.94, 4.9]) kotec(x, -3.9, '', false, 0, 1.9);
-  for (const z of [-1.6, 0.6, 2.8]) kotec(-5.05, z, '', false, Math.PI / 2, 2.0);
-  for (const z of [-1.6, 0.6, 2.8]) kotec(5.05, z, '', false, -Math.PI / 2, 2.0);
+  for (const x of [-4.65, -2.79, -0.93, 0.93, 2.79, 4.65]) kotec(x, -3.9, '', false, 0, 1.8);
+  for (const z of [-0.8, 1.45, 3.7]) kotec(-5.05, z, '', false, Math.PI / 2, 2.0);       // boční klece dál od rohů, ať jdou otevřít
+  for (const z of [-0.8, 1.45, 3.7]) kotec(5.05, z, '', false, -Math.PI / 2, 2.0);
   box(scene, 0.3, 4.4, 11, ZDI_ROZBITE ? '#a9c6b8' : '#bfe0d4', 6.15, 2.2, 0.5);
   box(scene, 0.06, 1.1, 11, ZDI_ROZBITE ? '#7da897' : '#8fc2b0', 5.98, 0.55, 0.5, 0, 0, 0, { obrys: false });
 }
@@ -261,7 +261,7 @@ let morceStolek;
 // pytle s granulemi a krabice vlevo vepředu
 const VELKE = POCET_KLECI > 4;
 {
-  const g = POCET_KLECI > 8 ? group(scene, -3.3, 0, 5.0, 0.2) : VELKE ? group(scene, 4.9, 0, 3.0, -0.5) : group(scene, -4.6, 0, 1.6, 0.35);
+  const g = POCET_KLECI > 8 ? group(scene, -2.6, 0, 5.4, 0.2) : VELKE ? group(scene, 4.9, 0, 3.0, -0.5) : group(scene, -4.6, 0, 1.6, 0.35);
   const t = textTexture([{ text: 'GRANULE', size: 84, y: 96 }], { w: 400, h: 192, bg: '#d9b77a', fg: '#7a3d14' });
   for (const [x, z, r] of [[0, 0, 0], [0.9, -0.2, 0.2]]) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.5), [mat('#c9a463'), mat('#c9a463'), mat('#bf9a58'), mat('#c9a463'),
