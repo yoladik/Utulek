@@ -445,7 +445,10 @@ def je_v_utulku(stav, autor, jmeno):
 
 def komentare_platformy(dil, plat_cil):
     kom = []
-    for plat, soubory in dil.get("hlasovani", {}).get("soubory", {}).items():
+    zdroje = dict(dil.get("hlasovani", {}).get("soubory", {}))
+    for plat, soubory in dil.get("komentare", {}).items():           # komentáře jen pro zvířata (hlasy zadané ručně)
+        zdroje.setdefault(plat, soubory)
+    for plat, soubory in zdroje.items():
         if platforma(plat) != plat_cil:
             continue
         for s in ([soubory] if isinstance(soubory, str) else soubory):
