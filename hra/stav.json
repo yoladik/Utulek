@@ -1,8 +1,8 @@
 {
-  "kasa": 74520.0,
+  "kasa": 110190.0,
   "stavby": {
-    "kotce": 2,
-    "vybeh": 1,
+    "kotce": 3,
+    "vybeh": 2,
     "veterina": 0,
     "budova": 3
   },
@@ -116,12 +116,67 @@
       "autor": "@NatalieAnniePíšťková",
       "prezdivka": "Bublina",
       "platforma": "youtube"
+    },
+    {
+      "jmeno": "@SKJundrov20",
+      "druh": "pes",
+      "od_dilu": 3,
+      "autor": "@SKJundrov20"
+    },
+    {
+      "jmeno": "@radekvejda137",
+      "druh": "kocka",
+      "od_dilu": 3,
+      "autor": "@radekvejda137"
+    },
+    {
+      "jmeno": "@MoniHr-k4p",
+      "druh": "fretka",
+      "od_dilu": 3,
+      "autor": "@MoniHr-k4p"
+    },
+    {
+      "jmeno": "@AničkaŠmejkalova-g5j",
+      "druh": "kocka",
+      "od_dilu": 3,
+      "autor": "@AničkaŠmejkalova-g5j"
+    },
+    {
+      "jmeno": "@mynameisstella-e1k",
+      "druh": "morce",
+      "od_dilu": 3,
+      "autor": "@mynameisstella-e1k"
+    },
+    {
+      "jmeno": "@sarkadolezalova3684",
+      "druh": "pes",
+      "od_dilu": 3,
+      "autor": "@sarkadolezalova3684"
+    },
+    {
+      "jmeno": "@Eliška-u8i",
+      "druh": "kocka",
+      "od_dilu": 3,
+      "autor": "@Eliška-u8i"
+    },
+    {
+      "jmeno": "@petr78931",
+      "druh": "kocka",
+      "od_dilu": 3,
+      "autor": "@petr78931"
+    },
+    {
+      "jmeno": "@Lucie-n7j",
+      "druh": "krecek",
+      "od_dilu": 3,
+      "autor": "@Lucie-n7j"
     }
   ],
   "fronta": [],
   "odehrane_dily": [
     1,
-    2
+    2,
+    3
   ],
   "historie": [
     {
@@ -135,6 +190,12 @@
       "kasa": 74520.0,
       "prijem": 157010.0,
       "vitez": "A"
+    },
+    {
+      "dil": 3,
+      "kasa": 110190.0,
+      "prijem": 128000.0,
+      "vitez": "B"
     }
   ]
 }

@@ -1,0 +1,210 @@
+{
+  "dil": 3,
+  "kasa_pred": 74520.0,
+  "prijem": 128000.0,
+  "prijem_po_platformach": {
+    "youtube": 15550.0,
+    "instagram": 11260.0,
+    "tiktok": 101190.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 6530.0,
+  "pohromy": 0,
+  "kasa_po": 110190.0,
+  "hlasovani": {
+    "po_platformach": {
+      "youtube": {
+        "A": 12,
+        "B": 40
+      },
+      "tiktok": {
+        "A": 16,
+        "B": 103
+      },
+      "instagram": {
+        "A": 4,
+        "B": 22
+      }
+    },
+    "vazene": {
+      "A": 32,
+      "B": 165
+    },
+    "procenta": {
+      "A": 16,
+      "B": 84
+    },
+    "vitez": "B",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "kotce",
+        "popis": "další klece"
+      },
+      "B": {
+        "id": "vybeh",
+        "popis": "výběh venku"
+      }
+    },
+    "volba_id": "vybeh"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo B (výběh venku) – většinou, 16 % : 84 %",
+    "+ Do stavby: Výběh 2/10 za 24 000 Kč",
+    "+ Do stavby: Klece 3/10 za 51 000 Kč",
+    "🔨 Hotovo: Výběh 2/10",
+    "🔨 Hotovo: Klece 3/10",
+    "✓ Nastěhoval se @SKJundrov20 (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @radekvejda137 (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @MoniHr-k4p (fretka), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @AničkaŠmejkalova-g5j (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @mynameisstella-e1k (morče), vstupní prohlídka 600 Kč",
+    "✓ Nastěhoval se @sarkadolezalova3684 (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @Eliška-u8i (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @petr78931 (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @Lucie-n7j (křeček), vstupní prohlídka 400 Kč",
+    "✗ @NatálieMrázková-h6w chce být ryba – chybí Akvárium (háček do videa)",
+    "✗ @FilipFábera chce být ryba – chybí Akvárium (háček do videa)",
+    "✗ @KlaraPilchova chce být ryba – chybí Akvárium (háček do videa)",
+    "  … a dalších 17 nesplněných přání"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "@SKJundrov20",
+      "autor": "@SKJundrov20",
+      "druh": "pes",
+      "text": "Prosím Attilu německého ovčáka"
+    },
+    {
+      "jmeno": "@radekvejda137",
+      "autor": "@radekvejda137",
+      "druh": "kocka",
+      "text": "Modrou kočku 😂"
+    },
+    {
+      "jmeno": "@MoniHr-k4p",
+      "autor": "@MoniHr-k4p",
+      "druh": "fretka",
+      "text": "Brosim fretku lili"
+    },
+    {
+      "jmeno": "@AničkaŠmejkalova-g5j",
+      "autor": "@AničkaŠmejkalova-g5j",
+      "druh": "kocka",
+      "text": "😭😭😭😭Prosím😢 kočičku skitlesku a kočičku myšku a obě mi umřeli😢😢😢😢😭😭😭 obě jsou bílo zrzavé"
+    },
+    {
+      "jmeno": "@mynameisstella-e1k",
+      "autor": "@mynameisstella-e1k",
+      "druh": "morce",
+      "text": "B prosím a morče pepíčka"
+    },
+    {
+      "jmeno": "@sarkadolezalova3684",
+      "autor": "@sarkadolezalova3684",
+      "druh": "pes",
+      "text": "B pes"
+    },
+    {
+      "jmeno": "@Eliška-u8i",
+      "autor": "@Eliška-u8i",
+      "druh": "kocka",
+      "text": "Prosìm kočku  mìnu je vše barevná ❤"
+    },
+    {
+      "jmeno": "@petr78931",
+      "autor": "@petr78931",
+      "druh": "kocka",
+      "text": "Prosím kočku Maxe zemřel mi😢😢"
+    },
+    {
+      "jmeno": "@Lucie-n7j",
+      "autor": "@Lucie-n7j",
+      "druh": "krecek",
+      "text": "B ale prosím mohl by tam být křeček lumpík umřel mi 😢😢😢😢"
+    }
+  ],
+  "nesplnena_prani": [
+    {
+      "jmeno": "@NatálieMrázková-h6w",
+      "autor": "@NatálieMrázková-h6w",
+      "druh": "ryba",
+      "text": "A rybička která tu s náma už není",
+      "duvod": "chybí Akvárium"
+    },
+    {
+      "jmeno": "@FilipFábera",
+      "autor": "@FilipFábera",
+      "druh": "ryba",
+      "text": "Chtěl bych být ryba",
+      "duvod": "chybí Akvárium"
+    },
+    {
+      "jmeno": "@KlaraPilchova",
+      "autor": "@KlaraPilchova",
+      "druh": "ryba",
+      "text": "Prosím A ......a může tam být ryba 🐟 Věrka?❤❤",
+      "duvod": "chybí Akvárium"
+    },
+    {
+      "jmeno": "@AnnaNawratová",
+      "autor": "@AnnaNawratová",
+      "druh": "papousek",
+      "text": "B a mohla by tam být andulka Pepíček",
+      "duvod": "chybí Voliéra"
+    },
+    {
+      "jmeno": "@BarboraDvorakova-k6z",
+      "autor": "@BarboraDvorakova-k6z",
+      "druh": "pes",
+      "text": "Pes chase",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@veronikahondlova2884",
+      "autor": "@veronikahondlova2884",
+      "druh": "pes",
+      "text": "Pls dej tam mi ho psa kterej umřel jeho meno bylo farin pls 😢😢",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@Mrazak69",
+      "autor": "@Mrazak69",
+      "druh": "panda",
+      "text": "Panda",
+      "duvod": "chybí Pavilon šelem"
+    },
+    {
+      "jmeno": "@TomášStrejček-y7o",
+      "autor": "@TomášStrejček-y7o",
+      "druh": "kocka",
+      "text": "Já vybírám a prosím kočičku Viktorku❤❤❤🎉🎉🎉🎉🎉❤",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@MatyPešl",
+      "autor": "@MatyPešl",
+      "druh": "tygr",
+      "text": "B tygr",
+      "duvod": "chybí Pavilon šelem"
+    },
+    {
+      "jmeno": "@trašta480",
+      "autor": "@trašta480",
+      "druh": "pes",
+      "text": "Prosím přidej psa Morgana 😢",
+      "duvod": "v Klece není místo"
+    }
+  ],
+  "ukazatele": {
+    "Klece": 3,
+    "Výběh": 2,
+    "Veterina": 0,
+    "Budova": 3,
+    "Obyvatelé": 10
+  },
+  "pocet_zvirat": 24,
+  "rozestaveno": []
+}

@@ -56,7 +56,9 @@
   "komentare": {
     "youtube": "hra/komentare/dil-03-yt.csv"
   },
-  "nakupy": [],
+  "nakupy": [
+    "kotce"
+  ],
   "pohromy": [],
   "adopce": [],
   "nova_zvirata": "auto",
