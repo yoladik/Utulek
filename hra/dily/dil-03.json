@@ -1,6 +1,6 @@
 {
   "dil": 3,
-  "_poznamka": "14. 12. – z exportu komentářů od autora. YT: 105 lajků, 93 komentářů = 70 lidí, odběratelé 161 → 216 (+55), sdílení neznámé (0). TT: 744 lajků, 313 komentářů (303 v exportu = 261 lidí), 123 sdílení, 63 uložení, sledující 335 → 677 (+342). IG: 141 lajků, 43 komentářů, 11 repostů + 12 sdílení, sledující 125 → 152 (+27). Hlasy jeden na člověka, kdo psal A i B, neplatí: YT A12 B40, TT A16 B103, IG A4 B22 (IG bez jmen).",
+  "_poznamka": "14. 12. – z exportu komentářů od autora. YT: 105 lajků, 93 komentářů = 70 lidí, odběratelé 161 → 216 (+55), sdílení neznámé (0). TT: 744 lajků, 313 komentářů (303 v exportu = 261 lidí), 123 sdílení, 63 uložení, sledující 335 → 677 (+342). IG: 141 lajků, 43 komentářů, 11 repostů + 12 sdílení, sledující 125 → 152 (+27). Hlasy jeden na člověka, kdo psal A i B, neplatí: YT A12 B40, TT A16 B103, IG A4 B22 (IG bez jmen). Nováčci vybraní ručně (4): ovčák Attila, fretka Lili, křeček Lumpík, modrá kočka.",
   "statistiky": {
     "youtube": {
       "lajky": 105,
@@ -61,6 +61,38 @@
   ],
   "pohromy": [],
   "adopce": [],
-  "nova_zvirata": "auto",
+  "nova_zvirata": [
+    {
+      "jmeno": "@SKJundrov20",
+      "autor": "@SKJundrov20",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Prosím Attilu německého ovčáka",
+      "prezdivka": "Attila"
+    },
+    {
+      "jmeno": "@MoniHr-k4p",
+      "autor": "@MoniHr-k4p",
+      "druh": "fretka",
+      "platforma": "youtube",
+      "text": "Brosim fretku lili",
+      "prezdivka": "Lili"
+    },
+    {
+      "jmeno": "@Lucie-n7j",
+      "autor": "@Lucie-n7j",
+      "druh": "krecek",
+      "platforma": "youtube",
+      "text": "B ale prosím mohl by tam být křeček lumpík umřel mi 😢😢😢😢",
+      "prezdivka": "Lumpík"
+    },
+    {
+      "jmeno": "@radekvejda137",
+      "autor": "@radekvejda137",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Modrou kočku 😂"
+    }
+  ],
   "zlata_kost": false
 }
