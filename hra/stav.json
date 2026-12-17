@@ -152,31 +152,39 @@
       "jmeno": "@gubby-gu",
       "druh": "pes",
       "od_dilu": 4,
-      "autor": "@gubby-gu"
+      "autor": "@gubby-gu",
+      "prezdivka": "Štěňátko",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@stanislavpruzinec4071",
       "druh": "krecek",
       "od_dilu": 4,
-      "autor": "@stanislavpruzinec4071"
+      "autor": "@stanislavpruzinec4071",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@laurielka_1",
       "druh": "kralik",
       "od_dilu": 4,
-      "autor": "@laurielka_1"
+      "autor": "@laurielka_1",
+      "prezdivka": "Affi",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@Kubi_cola",
       "druh": "pes",
       "od_dilu": 4,
-      "autor": "@Kubi_cola"
+      "autor": "@Kubi_cola",
+      "platforma": "youtube"
     },
     {
       "jmeno": "@Adax775",
       "druh": "morce",
       "od_dilu": 4,
-      "autor": "@Adax775"
+      "autor": "@Adax775",
+      "prezdivka": "Midy",
+      "platforma": "youtube"
     }
   ],
   "fronta": [],

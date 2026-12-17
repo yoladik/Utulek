@@ -505,6 +505,12 @@ function planPose(t) {
     const k = ease(u / D);
     if (AKCE === 'zahrab') { camera.position.set(2.2, 4.6 - 0.3 * k, 9.6 - 0.6 * k); camera.lookAt(DIRA.x - 0.4, 0.6, DIRA.z); }
     else { camera.position.set(3.4 - 0.3 * k, 7.4 - 0.4 * k, 14.6 - 1.0 * k); camera.lookAt(DIRA.x - 0.6, 1.2, DIRA.z - 0.2); }
+  } else if (AKCE === 'okna') {                   // nová okna a čistá omítka venku
+    H_.root.position.set(-0.3, 0, 1.4); H_.root.rotation.y = 0.6; F_.root.position.set(-1.4, 0, 2.2);
+    const uk = ease((u - 0.6) / 0.4); H_.rukaP.rotation.set(-0.3 * uk, 0, -2.95 + 1.6 * uk); H_.hlava.rotation.y = 0.6 * uk;
+    const k = ease(u / D);
+    camera.position.set(2.6 - 0.4 * k, 3.6, 12.0 - 1.2 * k);
+    camera.lookAt(1.6, 2.0, -3.2);
   } else if (AKCE === 'odchod') {
     H_.hlava.rotation.y = u < 1.9 ? -0.5 : 0;                                         // „Tak jo, Ferdo…“
     const ot = ease((u - 1.9) / 0.5), jde = Math.max(0, u - 2.3);

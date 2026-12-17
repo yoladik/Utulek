@@ -537,6 +537,8 @@ export const VZHLEDY = {
   '@SKJundrov20': { telo: '#c98a4b', tmava: '#2b2420', hlavaBarva: '#d29a5c', cumak: '#4a3628', cumakDelka: 1.7, usi: 'stojate', obojek: '#e5484d', sedlo: '#2b2420', velikost: 1.1 },   // německý ovčák Attila
   '@a_eberhartovaaa': { telo: '#f0a04b', prouzek: '#c9752a' },                         // oranžová kočka
   '@radekvejda137': { telo: '#6f93d6', prouzek: '#4f73b8' },                           // modrá kočka
+  '@gubby-gu': { telo: '#f2d9a8', tmava: '#c98a4b', cumak: '#fff4e0', usi: 'svesene', obojek: '#46c25a', velikost: 0.6 },   // štěňátko
+  '@Kubi_cola': { telo: '#ffffff', tmava: '#2b2b2e', cumak: '#ffffff', usi: 'stojate', skvrny: [[0.32, 0.78, 0.1], [-0.32, 0.7, -0.2], [0.1, 0.99, -0.25]], obojek: '#8a4fe0' },   // pes od Kubiho
 };
 
 // Hlávka kapusty (zajíc Patrik Kapustička ji má u sebe)

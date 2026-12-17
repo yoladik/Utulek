@@ -58,10 +58,6 @@
     "✓ Nastěhoval se @laurielka_1 (králík), vstupní prohlídka 800 Kč",
     "✓ Nastěhoval se @Kubi_cola (pes), vstupní prohlídka 1 500 Kč",
     "✓ Nastěhoval se @Adax775 (morče), vstupní prohlídka 600 Kč",
-    "✗ @DanaDlouhá-d2p chce být kůň – chybí Stáj (háček do videa)",
-    "✗ @TeodorSvědík chce být tygr – chybí Pavilon šelem (háček do videa)",
-    "✗ @ilonamala9078 chce být papoušek – chybí Voliéra (háček do videa)",
-    "  … a dalších 37 nesplněných přání",
     "  - nová okna: 20 000 Kč",
     "  - Paťo – plat uklízeče: 2 000 Kč"
   ],
@@ -71,105 +67,42 @@
       "jmeno": "@gubby-gu",
       "autor": "@gubby-gu",
       "druh": "pes",
-      "text": "Šťeňe pls"
+      "platforma": "youtube",
+      "text": "Šťeňe pls",
+      "prezdivka": "Štěňátko"
     },
     {
       "jmeno": "@stanislavpruzinec4071",
       "autor": "@stanislavpruzinec4071",
       "druh": "krecek",
+      "platforma": "youtube",
       "text": "A křeček sirský"
     },
     {
       "jmeno": "@laurielka_1",
       "autor": "@laurielka_1",
       "druh": "kralik",
-      "text": "Králík affi"
+      "platforma": "youtube",
+      "text": "Králík affi",
+      "prezdivka": "Affi"
     },
     {
       "jmeno": "@Kubi_cola",
       "autor": "@Kubi_cola",
       "druh": "pes",
+      "platforma": "youtube",
       "text": "Pes"
     },
     {
       "jmeno": "@Adax775",
       "autor": "@Adax775",
       "druh": "morce",
-      "text": "Prosím mohl bych mít morče jmenuje se Midy je černo bílí a B"
+      "platforma": "youtube",
+      "text": "Prosím mohl bych mít morče jmenuje se Midy je černo bílí a B",
+      "prezdivka": "Midy"
     }
   ],
-  "nesplnena_prani": [
-    {
-      "jmeno": "@DanaDlouhá-d2p",
-      "autor": "@DanaDlouhá-d2p",
-      "druh": "kun",
-      "text": "Koně pls ❤❤🐎🐎",
-      "duvod": "chybí Stáj"
-    },
-    {
-      "jmeno": "@TeodorSvědík",
-      "autor": "@TeodorSvědík",
-      "druh": "tygr",
-      "text": "Tygra a krokodýla pls a hlasuju b",
-      "duvod": "chybí Pavilon šelem"
-    },
-    {
-      "jmeno": "@ilonamala9078",
-      "autor": "@ilonamala9078",
-      "druh": "papousek",
-      "text": "PAPOUŠEK",
-      "duvod": "chybí Voliéra"
-    },
-    {
-      "jmeno": "@Radim45-c6z",
-      "autor": "@Radim45-c6z",
-      "druh": "lev",
-      "text": "Lva 🦁",
-      "duvod": "chybí Pavilon šelem"
-    },
-    {
-      "jmeno": "@JanaFischerova-ep2nx",
-      "autor": "@JanaFischerova-ep2nx",
-      "druh": "pes",
-      "text": "Pls přidej mě pes filip 4 😂😂😂😂😂😂",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@petr78931",
-      "autor": "@petr78931",
-      "druh": "kocka",
-      "text": "Prosím kočku jméno Maxe zemřel mi je černej😢",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@DominikaUrbašová",
-      "autor": "@DominikaUrbašová",
-      "druh": "liska",
-      "text": "Lišku Elí❤❤❤🦊🦊🦊",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@OndřejKAREL-m8m",
-      "autor": "@OndřejKAREL-m8m",
-      "druh": "kocka",
-      "text": "Oranžová kočka",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@ZdeněkHejtman-c4h",
-      "autor": "@ZdeněkHejtman-c4h",
-      "druh": "pes",
-      "text": "Pes",
-      "duvod": "v Klece není místo"
-    },
-    {
-      "jmeno": "@FilipFábera",
-      "autor": "@FilipFábera",
-      "druh": "pes",
-      "text": "Pes se 4 ušima",
-      "duvod": "v Klece není místo"
-    }
-  ],
+  "nesplnena_prani": [],
   "ukazatele": {
     "Klece": 3,
     "Výběh": 2,

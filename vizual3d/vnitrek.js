@@ -1,7 +1,7 @@
 // Útulek za 1 Kč – scéna UVNITŘ (místnost s kotci, kape střecha).
 import { THREE, STYL, OBLE, NALADA, W, H, vytvorRenderer, mat, box, group, textTexture, mulberry,
   postavHonzu, postavFerdu, postavPsa, postavKocku, postavKralika, postavMorce, postavFenka, jmenovka, jmenovka2,
-  postavKrecka, postavSurikatu, postavKapustu, postavStarostu, postavFretku, VZHLEDY,
+  postavKrecka, postavSurikatu, postavKapustu, postavStarostu, postavFretku, VZHLEDY, postavPata, postavKybl,
   params, mrknuti, nastavMrknuti, otevreniPusy, nastavPusu, konfety } from './kit.js';
 import { titulky, Penize, Banner, pruzina } from './hud.js';
 import { PLAN, ZABER, mluvi, casSlova, lok, delkaZaberu, ease } from './plan.js';
@@ -313,16 +313,20 @@ if (STAV) {
     .sort((a, b) => (Math.abs(a.k.k.rotation.y) > 0.1) - (Math.abs(b.k.k.rotation.y) > 0.1) || Math.abs(a.k.k.position.x) - Math.abs(b.k.k.position.x));
   const nejnovejsi = Math.max(...zv.map(z => z.od_dilu || 0));
   const novi = zv.filter(z => (z.od_dilu || 0) === nejnovejsi && nejnovejsi > 0);
-  const vlastni = [...novi, ...zv.filter(z => z.druh === 'pes' && !novi.includes(z))];
-  const zbytek = zv.filter(z => !vlastni.includes(z)).sort((a, b) => (MISTA[b.druh] || 1) - (MISTA[a.druh] || 1));
+  const psi = zv.filter(z => z.druh === 'pes');
+  const vlastni = psi.length + novi.filter(z => z.druh !== 'pes').length <= klece.length
+    ? [...novi.filter(z => z.druh === 'pes'), ...novi.filter(z => z.druh !== 'pes'), ...psi.filter(z => !novi.includes(z))]
+    : [...novi.filter(z => z.druh === 'pes'), ...psi.filter(z => !novi.includes(z))];          // když klecí není dost, malá zvířata se dělí
+  const zbytek = zv.filter(z => !vlastni.includes(z)).sort((a, b) => (novi.includes(b) - novi.includes(a)) || (MISTA[b.druh] || 1) - (MISTA[a.druh] || 1));
   let ci = 0;
   for (const z of vlastni) { if (ci >= klece.length) break; klece[ci].zv.push(z); klece[ci].volno = 0; klece[ci].sam = true; ci++; }
   const sdilene = klece.slice(ci);
   zbytek.forEach((z, i) => {
-    const pool = sdilene.length ? sdilene : klece.filter(c => !c.sam || c.zv.every(x => x.druh !== 'pes'));
+    const pool = sdilene.length ? sdilene : klece.filter(c => c.zv.every(x => x.druh !== 'pes'));
     const c = [...pool].sort((a, b) => a.zv.length - b.zv.length)[0];
     if (c && c.zv.length < 4) c.zv.push(z);
   });
+  if (zbytek.length > sdilene.length * 4) console.warn('nevešlo se', zbytek.length - sdilene.length * 4);
   // každé zvíře jinak (vzhled podle jména, dva stejné nikdy vedle sebe); psi NESMÍ vypadat jako Ferda (hnědý s páskou)
   const PSI = [
     { telo: '#2b2b2e', tmava: '#2b2b2e', cumak: '#f4efe6', usi: 'svesene', obojek: '#3f8fe6' },                       // černý labrador
@@ -447,6 +451,28 @@ for (const [x, y, z] of [[0.2, 0.55, 0.3], [-0.25, 0.62, -0.2], [0.05, 0.45, -0.
 bahno.visible = I_BLATO >= 0 && IDX > I_BLATO;
 if (bahno.visible) for (const sl of slapoty) sl.g.visible = true;
 
+// --- Paťo, uklízeč (od dílu 5): stojí s koštětem, hromádka smetí, kýbl
+const I_PATO = idxAkce('pato');
+const PATO_VIDET = PLAN && I_PATO >= 0 && IDX >= I_PATO;
+const PT = postavPata(scene, 1.9, 0, 3.4, -0.5);
+PT.root.visible = PATO_VIDET && !['najemnici', 'klece'].includes(ZABER && ZABER.akce);
+const KYBL = postavKybl(scene, 2.8, 0, 3.9); KYBL.root.visible = PT.root.visible;
+const SMETI = [];
+{ const r = mulberry(91);
+  for (let i = 0; i < 26; i++) { const m = box(scene, 0.12 + r() * 0.12, 0.04, 0.1 + r() * 0.12, ['#e9e4d6', '#b86b2a', '#8d8a3a', '#d9d2c0'][i % 4], 0, 0, 0, r() * 3, r() * 3, 0, { obrys: false });
+    const a = r() * 6.28, d = r() * 0.35; SMETI.push({ m, x0: 0.4 + Math.cos(a) * d, z0: 3.2 + Math.sin(a) * d, vx: (r() - 0.5) * 6, vz: (r() - 0.3) * 4, vy: 2 + r() * 3 }); m.visible = false; } }
+function smetiPoz(t, tRozhoz) {                                       // hromádka, po Ferdově průběhu se rozletí
+  for (const s of SMETI) {
+    s.m.visible = true;
+    const q = tRozhoz === null ? -1 : t - tRozhoz;
+    if (q <= 0) s.m.position.set(s.x0, 0.03 + Math.abs(Math.sin(s.x0 * 9)) * 0.08, s.z0);
+    else { const tt = Math.min(q, 0.9); s.m.position.set(s.x0 + s.vx * tt * 0.6, Math.max(0.03, s.vy * tt - 4.9 * tt * tt), s.z0 + s.vz * tt * 0.6); }
+  }
+}
+const VODA = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.02, 20), new THREE.MeshStandardMaterial({ color: '#7fc4ef', roughness: 0.05, transparent: true, opacity: 0.85 }));
+VODA.position.set(-1.8, 0.02, 3.4); VODA.scale.set(0.001, 1, 0.001); scene.add(VODA);
+const KAPKY = []; for (let i = 0; i < 14; i++) { const m = box(scene, 0.09, 0.09, 0.09, '#8fd0ff', 0, -5, 0, 0, 0, 0, { obrys: false, stin: false }); KAPKY.push(m); }
+
 // starosta uvnitř u rozbité levé zdi + kus omítky, který mu spadne na hlavu
 const ST = postavStarostu(scene, -3.6, 0, 4.5, 0.7);
 ST.root.visible = false;
@@ -464,6 +490,7 @@ KUS.visible = false;
 const PRACH = group(scene, -3.6, 3.3, 4.5);
 for (let k = 0; k < 10; k++) { const u = k / 10 * Math.PI * 2; box(PRACH, 0.3, 0.3, 0.3, '#efe9dc', Math.cos(u) * 0.6, Math.sin(u) * 0.3, Math.sin(u * 2) * 0.3, u, u, 0, { obrys: false, stin: false }); }
 PRACH.visible = false;
+const T_SPLACH = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'splach') || {}).od ?? null) : null;
 const T_BUM = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'bum') || {}).od ?? null) : null;
 
 // --- DEMO (?demo=1): Honza mluví → peníze letí do kasy → nový obyvatel s jmenovkou diváka
@@ -620,6 +647,57 @@ function planPose(t) {
     const k = ease(u / D);
     camera.position.set(-0.6 - 0.2 * k, 3.7 - 0.2 * k, 14.2 - 1.4 * k);
     camera.lookAt(-3.3, 2.5, 3.9);
+  } else if (AKCE === 'zdi') {                     // opravené zdi: pomalý průjezd po čistém útulku
+    H_.root.visible = false; F_.root.visible = false;
+    const k = ease(u / D);
+    camera.position.set(-2.0 + 3.2 * k, 6.4 - 0.6 * k, 12.5 - 1.0 * k);
+    camera.lookAt(-1.4 + 2.6 * k, 2.0, -3.0);
+  } else if (AKCE === 'pato' || AKCE === 'pato2') {  // Paťo zametá, Ferda mu proběhne hromádkou smetí
+    const tp = casSlova('paťo', ZABER.od) ?? ZABER.od + 1;
+    const mava = AKCE === 'pato' && t > tp && t < tp + 1.6;
+    PT.root.position.set(1.4, 0, 3.3); PT.root.rotation.y = -0.6;
+    PT.rukaL.rotation.z = mava ? -2.6 + Math.sin(t * 12) * 0.25 : -0.08;
+    PT.rukaP.rotation.x = mava ? 0 : -0.35 + Math.sin(t * 5) * 0.35;           // zametání
+    PT.hlava.rotation.y = mava ? 0.6 : 0;
+    const tr = AKCE === 'pato' ? (PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'plesk' && o.od >= ZABER.od) || {}).od ?? null : ZABER.od - 5;
+    smetiPoz(t, tr === null ? null : (AKCE === 'pato' ? tr + 0.6 : tr));
+    H_.root.position.set(-1.0, 0, 3.0); H_.root.rotation.y = 0.5; H_.hlava.rotation.y = 0.5;
+    if (tr !== null && AKCE === 'pato') {                                 // Ferda proběhne zleva doprava přes hromádku
+      const q = (t - tr) / 1.25;
+      if (q > 0 && q < 1) { F_.root.position.set(-3 + 6 * q, Math.abs(Math.sin(t * 16)) * 0.12, 3.15); F_.root.rotation.y = Math.PI / 2; }
+      else if (q >= 1) { F_.root.position.set(3.0, 0, 3.7); F_.root.rotation.y = -0.5; }
+      else F_.root.position.set(-4.5, 0, 3.15);
+      if (t > tr + 0.7) { PT.rukaP.rotation.x = 0; PT.hlava.rotation.y = -0.8; PT.root.rotation.z = Math.sin(t * 6) * 0.03; }
+    }
+    if (AKCE === 'pato2') {                                               // Ferda se válí ve smetí, Paťo kroutí hlavou
+      F_.root.position.set(0.9, 0, 3.4); F_.root.rotation.set(0, 0.3, Math.sin(t * 5) * 0.6);
+      PT.hlava.rotation.y = Math.sin(t * 4) * 0.35; PT.rukaP.rotation.x = 0;
+      H_.root.position.set(-1.2, 0, 3.0);
+    }
+    const k = ease(u / D);
+    camera.position.set(0.6, 4.6 - 0.3 * k, 14.2 - 1.0 * k);
+    camera.lookAt(0.6, 1.3, 2.8);
+  } else if (AKCE === 'kybl') {                    // starosta nadává, Paťo se otočí a vyleje mu kýbl na boty
+    ST.root.visible = true; ST.root.position.set(-1.8, 0, 3.2); ST.root.rotation.y = 0.7;
+    PT.root.position.set(0.0, 0, 3.6); PT.root.rotation.y = -1.2;
+    H_.root.position.set(1.8, 0, 2.6); H_.root.rotation.y = -0.4; H_.hlava.rotation.y = -0.5;
+    F_.root.position.set(2.8, 0, 3.6);
+    const ms = mluvi(t) === 'starosta';
+    nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
+    ST.rukaL.rotation.z = ms ? -0.9 - Math.abs(Math.sin(t * 8)) * 0.5 : 0;
+    ST.hlava.rotation.y = ms ? Math.sin(t * 6) * 0.25 : 0;
+    const tb = T_SPLACH ?? ZABER.od + 6;
+    KYBL.root.visible = true;
+    const ot = ease((t - tb + 0.6) / 0.4);                                  // Paťo se otočí s kýblem, kýbl se převrhne
+    PT.root.rotation.y = -1.2 - 0.5 * ot;
+    KYBL.root.position.set(-0.75 + 0.1 * ot, 0.9 * ot, 3.55); KYBL.root.rotation.z = 1.9 * ease((t - tb + 0.2) / 0.25);
+    const po = t - tb;
+    VODA.scale.set(po > 0 ? Math.min(1, po * 3) * 0.9 : 0.001, 1, po > 0 ? Math.min(1, po * 3) * 0.7 : 0.001);
+    KAPKY.forEach((m, i) => { const q = po - i * 0.015; if (q > 0 && q < 0.6) m.position.set(-1.0 - q * (1 + i % 4 * 0.3), 1.0 + 2.5 * q - 6 * q * q, 3.4 + (i % 5 - 2) * 0.12); else m.position.y = -5; });
+    if (po > 0.3) { ST.hlava.rotation.x = 0.45; ST.rukaL.rotation.z = 0; nastavMrknuti(ST.vicka, 0.6); }   // kouká na mokré boty
+    const k = ease(u / D);
+    camera.position.set(0.6, 4.6 - 0.3 * k, 14.0 - 1.0 * k);
+    camera.lookAt(-0.7, 1.4, 3.1);
   } else if (AKCE === 'tlapky') {                  // „Ferdo… ty tlapky.“ – blátivé šlápoty, Ferda vrtí ocasem
     H_.hlava.rotation.x = 0.22; H_.hlava.rotation.y = -0.55;
     F_.hlava.rotation.x = -0.2;

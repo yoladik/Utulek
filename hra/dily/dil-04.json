@@ -59,7 +59,46 @@
   "nakupy": [],
   "pohromy": [],
   "adopce": [],
-  "nova_zvirata": "auto",
+  "nova_zvirata": [
+    {
+      "jmeno": "@gubby-gu",
+      "autor": "@gubby-gu",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Šťeňe pls",
+      "prezdivka": "Štěňátko"
+    },
+    {
+      "jmeno": "@stanislavpruzinec4071",
+      "autor": "@stanislavpruzinec4071",
+      "druh": "krecek",
+      "platforma": "youtube",
+      "text": "A křeček sirský"
+    },
+    {
+      "jmeno": "@laurielka_1",
+      "autor": "@laurielka_1",
+      "druh": "kralik",
+      "platforma": "youtube",
+      "text": "Králík affi",
+      "prezdivka": "Affi"
+    },
+    {
+      "jmeno": "@Kubi_cola",
+      "autor": "@Kubi_cola",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Pes"
+    },
+    {
+      "jmeno": "@Adax775",
+      "autor": "@Adax775",
+      "druh": "morce",
+      "platforma": "youtube",
+      "text": "Prosím mohl bych mít morče jmenuje se Midy je černo bílí a B",
+      "prezdivka": "Midy"
+    }
+  ],
   "zlata_kost": false,
   "vydaje": [
     {

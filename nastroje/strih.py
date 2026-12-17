@@ -64,6 +64,11 @@ def efekt(typ):
         rana = np.sin(2 * np.pi * (45 + 70 * np.exp(-x * 25)) * x) * np.exp(-x * 9)
         drobky = np.convolve(rng.normal(0, 1, len(x)), np.ones(6) / 6, "same") * np.exp(-((x - 0.25) / 0.22) ** 2) * 0.35
         return (rana + drobky + rng.normal(0, 0.5, len(x)) * np.exp(-x * 50)) * 0.9
+    if typ == "splach":                                  # vylitý kýbl vody
+        x = t(1.0); rng = np.random.default_rng(13)
+        sum_ = np.convolve(rng.normal(0, 1, len(x)), np.ones(4) / 4, "same") * (np.exp(-((x - 0.12) / 0.1) ** 2) + 0.35 * np.exp(-x * 4))
+        kapky = sum(np.sin(2 * np.pi * (900 + 400 * k) * np.clip(x - 0.2 - k * 0.07, 0, None)) * np.exp(-np.clip(x - 0.2 - k * 0.07, 0, None) * 40) * (x > 0.2 + k * 0.07) * 0.15 for k in range(6))
+        return (sum_ * 0.8 + kapky)
     if typ == "plesk":                                   # blátivé tlapky (mlaskavé kroky)
         out = np.zeros(int(1.6 * SR)); rng = np.random.default_rng(4)
         for i in range(9):
@@ -282,7 +287,7 @@ def zpracuj(cfg_cesta, verze):
     hudba = hudba[:len(mix)] if len(hudba) >= len(mix) else np.pad(hudba, (0, len(mix) - len(hudba)))
     mix += hudba * zvuk_cfg["hlasitost_pod_hlasem"]
     for z in zvuky:
-        e = efekt(z["typ"]) * (0.9 if z["typ"] in ("stek", "razitko", "bum") else 0.6)
+        e = efekt(z["typ"]) * (0.9 if z["typ"] in ("stek", "razitko", "bum", "splach") else 0.6)
         a = int(z["t"] * SR); b = min(len(mix), a + len(e)); mix[a:b] += e[:b - a]
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     adr = os.path.join(KOREN, f"hra/audio/dil-{dil:02d}"); os.makedirs(adr, exist_ok=True)
