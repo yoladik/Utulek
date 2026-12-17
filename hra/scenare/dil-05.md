@@ -8,15 +8,14 @@ Nastěhovalo se 5 (veterina 4 800 Kč): **štěně** (@gubby-gu), **pes** (@Kubi
 Nová volba: **A = krb** (40 000 Kč, teplo na zimu) · **B = nové pelíšky a deky** (12 000 Kč).
 
 ## HONZA
-01 *(nadšeně)* Lidi… dalších osmdesát tři tisíc! A YouTube úplně jede!
+01 *(nadšeně)* Lidi… dalších osmdesát tři tisíc!
 02 *(hrdě)* Vyhrálo Áčko, takže jsme opravili zdi… a když už jsme u toho, tak i ty rozbitý okna!
 03 *(vesele)* A máme pět nových nájemníků!
 04 *(rychle)* Štěňátko, křeček, králík Affi, morče Midy… a pes od Kubiho. Ten o něj prosil už potřetí!
 05 *(představuje)* A taky máme novýho uklízeče. Tohle je Paťo!
 06 *(úlevně)* Konečně po Ferdovi někdo uklidí…
 *(Paťo zametá, Ferda mu za zády hned všechno zase rozhrabe)*
-07 *(suše)* …nebo taky ne.
-08 *(snílek)* Koně, želvy a papoušci… na ty zatím šetříme. Hlavně na koně!
+08 *(snílek)* Koně, želvy a papoušci… na ty zatím šetříme.
 
 ## STAROSTA
 09 *(rozčileně)* Mladej muži! Vy máte uklízeče?! A kdo mu to platí, co?! Já vám—
