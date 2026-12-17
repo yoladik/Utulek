@@ -8,7 +8,7 @@ Nastěhovalo se 5 (veterina 4 800 Kč): **štěně** (@gubby-gu), **pes** (@Kubi
 Nová volba: **A = krb** (40 000 Kč, teplo na zimu) · **B = nové pelíšky a deky** (12 000 Kč).
 
 ## HONZA
-01 *(nadšeně)* Lidi… dalších osmdesát tři tisíc!
+01 *(nadšeně)* Lidi… dalších osmdesát tři tisíc! Děkuju!
 02 *(hrdě)* Vyhrálo Áčko, takže jsme opravili zdi… a když už jsme u toho, tak i ty rozbitý okna!
 03 *(vesele)* A máme pět nových nájemníků!
 04 *(rychle)* Štěňátko, křeček, králík Affi, morče Midy… a pes od Kubiho. Ten o něj prosil už potřetí!
