@@ -125,6 +125,18 @@
       "cena": 40000000,
       "kapacita": 2,
       "efekt": "ubytování pro slony"
+    },
+    "krb": {
+      "nazev": "Krb",
+      "cena": 40000,
+      "kapacita": 0,
+      "popis": "teplo pro zvířata v zimě"
+    },
+    "pelisky": {
+      "nazev": "Nové pelíšky a deky",
+      "cena": 12000,
+      "kapacita": 0,
+      "popis": "nové pelíšky a deky pro všechna zvířata"
     }
   },
   "druhy": {
