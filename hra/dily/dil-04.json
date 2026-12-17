@@ -60,5 +60,11 @@
   "pohromy": [],
   "adopce": [],
   "nova_zvirata": "auto",
-  "zlata_kost": false
+  "zlata_kost": false,
+  "vydaje": [
+    {
+      "popis": "nová okna",
+      "castka": 6000
+    }
+  ]
 }

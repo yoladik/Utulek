@@ -80,8 +80,10 @@ function opravStrechu(ano) { strechaDira.forEach(m => { m.visible = !ano; }); za
   box(b, 7, 3.2, 4, '#eadbb8', 0, 1.6, 0);                       // zdi
   box(b, 7.2, 0.35, 4.2, '#b9a27a', 0, 0.17, 0);                  // sokl
   // fleky a oprýskaná omítka
-  [[-2.6, 2.2, '#d8c39a', 1.1, 0.7], [1.9, 0.9, '#cdb68c', 1.4, 0.6], [-0.6, 2.7, '#dccaa2', 0.8, 0.4], [2.8, 2.5, '#c7ae82', 0.6, 0.9]]
-    .forEach(([x, y, c, w, h]) => box(b, w, h, 0.05, c, x, y, 2.01));
+  const _st = (window.__plan && window.__plan.stav) || window.__stav || null;
+  if (!(_st && _st.stavby.budova >= 4))
+    [[-2.6, 2.2, '#d8c39a', 1.1, 0.7], [1.9, 0.9, '#cdb68c', 1.4, 0.6], [-0.6, 2.7, '#dccaa2', 0.8, 0.4], [2.8, 2.5, '#c7ae82', 0.6, 0.9]]
+      .forEach(([x, y, c, w, h]) => box(b, w, h, 0.05, c, x, y, 2.01));
   // střecha – dvě šikmé plochy, v jedné díra
   const roof = group(b, 0, 3.2, 0);
   box(roof, 7.8, 0.25, 2.6, '#a8553a', 0, 0.75, 1.15, 0.62, 0, 0);
@@ -101,12 +103,19 @@ function opravStrechu(ano) { strechaDira.forEach(m => { m.visible = !ano; }); za
   // okna – jedno rozbité
   box(b, 1.2, 1, 0.1, '#5f8fb3', -2.3, 1.8, 2.02);
   box(b, 1.4, 0.12, 0.14, '#ffffff', -2.3, 1.25, 2.05);
-  box(b, 1.2, 1, 0.1, '#2c3440', 2.3, 1.8, 2.02);
   box(b, 1.4, 0.12, 0.14, '#ffffff', 2.3, 1.25, 2.05);
-  box(b, 0.08, 1.1, 0.12, '#cfe3ef', 2.1, 1.8, 2.06, 0, 0, 0.7);    // praskliny
-  box(b, 0.08, 0.7, 0.12, '#cfe3ef', 2.5, 1.95, 2.06, 0, 0, -0.5);
-  box(b, 1.3, 0.1, 0.12, '#8a6a45', 2.3, 1.8, 2.08, 0, 0, 0.25);    // přibité prkno
-  box(b, 1.3, 0.1, 0.12, '#8a6a45', 2.3, 1.6, 2.09, 0, 0, -0.2);
+  const STAV_ = (window.__plan && window.__plan.stav) || window.__stav || null;
+  if (STAV_ && STAV_.stavby.budova >= 4) {                          // budova 4: nová okna a omítka
+    box(b, 1.2, 1, 0.1, '#5f8fb3', 2.3, 1.8, 2.02);
+    box(b, 0.08, 1.0, 0.12, '#ffffff', 2.3, 1.8, 2.05); box(b, 1.2, 0.08, 0.12, '#ffffff', 2.3, 1.8, 2.05);
+    box(b, 0.08, 1.0, 0.12, '#ffffff', -2.3, 1.8, 2.05); box(b, 1.2, 0.08, 0.12, '#ffffff', -2.3, 1.8, 2.05);
+  } else {
+    box(b, 1.2, 1, 0.1, '#2c3440', 2.3, 1.8, 2.02);
+    box(b, 0.08, 1.1, 0.12, '#cfe3ef', 2.1, 1.8, 2.06, 0, 0, 0.7);    // praskliny
+    box(b, 0.08, 0.7, 0.12, '#cfe3ef', 2.5, 1.95, 2.06, 0, 0, -0.5);
+    box(b, 1.3, 0.1, 0.12, '#8a6a45', 2.3, 1.8, 2.08, 0, 0, 0.25);    // přibité prkno
+    box(b, 1.3, 0.1, 0.12, '#8a6a45', 2.3, 1.6, 2.09, 0, 0, -0.2);
+  }
   // cedule
   const cedule = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.05, 0.12), [
     mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'), mat('#8a5a2b'),
