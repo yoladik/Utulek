@@ -477,6 +477,59 @@ export function postavFretku(parent, x, y, z, ry, b = {}) {
   return { root: f, ocas, hlava };
 }
 
+// Paťo – uklízeč (divák z Instagramu): hnědá kožešinová ušanka, tmavá bunda, šedé tepláky, koště
+export function postavPata(parent, x, y, z, ry, { koste = true } = {}) {
+  const kuze = '#f0c29a', bunda = '#2f3540', bundaTm = '#252a33', kalhoty = '#6b7078', kozich = '#7a5536', kozichSv = '#9a7350';
+  const p = group(parent, x, y, z, ry);
+  box(p, 0.36, 0.95, 0.4, kalhoty, -0.22, 0.6, 0); box(p, 0.36, 0.95, 0.4, kalhoty, 0.22, 0.6, 0);
+  box(p, 0.4, 0.18, 0.55, '#1d1d1d', -0.22, 0.09, 0.06); box(p, 0.4, 0.18, 0.55, '#1d1d1d', 0.22, 0.09, 0.06);
+  box(p, 1.04, 1.1, 0.64, bunda, 0, 1.6, 0);                                   // zimní bunda
+  box(p, 0.05, 1.0, 0.04, '#9aa4ad', 0, 1.6, 0.33);                            // zip
+  box(p, 1.06, 0.2, 0.66, kozich, 0, 2.08, 0);                                 // kožešinový límec
+  box(p, 0.3, 0.2, 0.04, bundaTm, -0.28, 1.3, 0.33); box(p, 0.3, 0.2, 0.04, bundaTm, 0.28, 1.3, 0.33);   // kapsy
+  const rukaL = group(p, -0.62, 2.0, 0);
+  box(rukaL, 0.32, 0.9, 0.36, bunda, -0.05, -0.38, 0); box(rukaL, 0.26, 0.24, 0.28, '#3a3a3a', -0.07, -0.92, 0);
+  rukaL.rotation.z = -0.08;
+  const rukaP = group(p, 0.62, 2.0, 0);
+  box(rukaP, 0.32, 0.9, 0.36, bunda, 0.05, -0.38, 0); box(rukaP, 0.26, 0.24, 0.28, '#3a3a3a', 0.07, -0.92, 0);
+  rukaP.rotation.z = 0.08;
+  let kost = null;
+  if (koste) {                                                                   // koště v pravé ruce
+    kost = group(rukaP, 0.07, -0.92, 0.22);
+    box(kost, 0.07, 2.3, 0.07, '#a0703f', 0, 0.25, 0);
+    box(kost, 0.6, 0.4, 0.22, '#e2b84f', 0, -1.05, 0); box(kost, 0.64, 0.09, 0.24, '#c0563b', 0, -0.83, 0);
+  }
+  const hl = group(p, 0, 2.15, 0);
+  box(hl, 0.95, 0.9, 0.85, kuze, 0, 0.5, 0);
+  const vicka = [];
+  for (const sx of [-0.22, 0.22]) {
+    box(hl, 0.24, 0.26, 0.04, '#ffffff', sx, 0.56, 0.43);
+    box(hl, 0.12, 0.14, 0.04, '#2a1a10', sx + 0.02, 0.54, 0.455);
+    box(hl, 0.05, 0.05, 0.02, '#ffffff', sx + 0.05, 0.58, 0.475);
+    const vg = group(hl, sx, 0.7, 0.47); box(vg, 0.27, 0.29, 0.03, kuze, 0, -0.145, 0, 0, 0, 0, { obrys: false, stin: false }); vg.scale.y = 0.001; vicka.push(vg);
+    box(hl, 0.24, 0.06, 0.04, '#3a2416', sx, 0.74, 0.44);                       // obočí
+  }
+  box(hl, 0.14, 0.16, 0.12, '#e3a982', 0, 0.42, 0.47);                          // nos
+  const pusa = group(hl, 0, 0.2, 0.43); box(pusa, 0.26, 0.07, 0.04, '#7a2e22', 0, 0, 0);
+  box(hl, 0.16, 0.1, 0.03, '#ef8f86', -0.34, 0.33, 0.43); box(hl, 0.16, 0.1, 0.03, '#ef8f86', 0.34, 0.33, 0.43);
+  box(hl, 0.97, 0.12, 0.2, '#3a2416', 0, 0.84, 0.36);                           // ofina pod čepicí
+  // ušanka: kožešinový lem dokola, látkový vršek, klapky přes uši
+  box(hl, 1.1, 0.26, 1.0, kozich, 0, 0.98, 0);
+  box(hl, 1.12, 0.22, 0.22, kozichSv, 0, 1.0, 0.45);                           // přední ohrnutý okraj
+  box(hl, 0.98, 0.3, 0.9, '#5a3e2a', 0, 1.24, 0);                               // vršek
+  box(hl, 0.14, 0.62, 0.62, kozich, -0.56, 0.6, -0.02); box(hl, 0.14, 0.62, 0.62, kozich, 0.56, 0.6, -0.02);   // klapky
+  for (let i = 0; i < 14; i++) box(hl, 0.12, 0.1, 0.12, i % 2 ? kozichSv : '#8a6444', -0.5 + (i % 7) * 0.17, 1.12 + Math.floor(i / 7) * 0.05, 0.5, 0, 0, 0, { obrys: false, stin: false });   // chlupy
+  return { root: p, rukaL, rukaP, hlava: hl, vicka, pusa, koste: kost };
+}
+
+// Kýbl s mopem
+export function postavKybl(parent, x, y, z) {
+  const k = group(parent, x, y, z);
+  box(k, 0.55, 0.55, 0.55, '#3f8fe6', 0, 0.28, 0); box(k, 0.45, 0.05, 0.45, '#9fd3f2', 0, 0.54, 0, 0, 0, 0, { obrys: false });
+  box(k, 0.06, 1.5, 0.06, '#a0703f', 0.1, 1.0, 0, 0, 0, 0.15);
+  return { root: k };
+}
+
 // Vzhledy konkrétních zvířat od diváků (sdílí scéna uvnitř i venku)
 export const VZHLEDY = {
   '@kukirin_driver': { telo: '#a3adb8', tmava: '#c98a4b', hlavaBarva: '#d9a35b', cumak: '#efcf9c', nohyBarva: '#d9a35b', hrud: '#d9a35b', usi: 'stojate', masle: '#e5484d', velikost: 0.62 },   // jorkšír Tomas

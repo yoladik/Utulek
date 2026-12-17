@@ -1,5 +1,5 @@
 // Útulek za 1 Kč – „ateliér“: jedna postava na čistém pozadí (návrhy vzhledu).
-import { THREE, NALADA, W, H, params, vytvorRenderer, box, group, postavHonzu, postavFerdu, HONZA_VARIANTY,
+import { THREE, NALADA, W, H, params, vytvorRenderer, box, group, postavHonzu, postavFerdu, HONZA_VARIANTY, postavPata, postavKybl,
   mrknuti, nastavMrknuti } from './kit.js';
 
 export const renderer = vytvorRenderer();
@@ -26,6 +26,7 @@ podstavec.position.y = -0.125; podstavec.receiveShadow = true; scene.add(podstav
 
 const varianta = HONZA_VARIANTY[params.get('varianta') || 'A'];
 const honza = postavHonzu(scene, 0.35, 0, 0.2, -0.25, varianta);
+if (params.get('pato')) { honza.root.visible = false; const pt = postavPata(scene, 0.4, 0, 0.2, -0.3); postavKybl(scene, -1.1, 0, 0.6); }
 honza.rukaP.rotation.z = -0.35;
 const ferda = params.get('ferda') ? postavFerdu(scene, -1.1, 0, 0.9, 0.5) : null;
 
