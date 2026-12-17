@@ -1,10 +1,10 @@
 {
-  "kasa": 116790.0,
+  "kasa": 137140.0,
   "stavby": {
     "kotce": 3,
     "vybeh": 2,
     "veterina": 0,
-    "budova": 3
+    "budova": 4
   },
   "projekty": [],
   "zvirata": [
@@ -147,13 +147,44 @@
       "od_dilu": 3,
       "autor": "@radekvejda137",
       "platforma": "youtube"
+    },
+    {
+      "jmeno": "@gubby-gu",
+      "druh": "pes",
+      "od_dilu": 4,
+      "autor": "@gubby-gu"
+    },
+    {
+      "jmeno": "@stanislavpruzinec4071",
+      "druh": "krecek",
+      "od_dilu": 4,
+      "autor": "@stanislavpruzinec4071"
+    },
+    {
+      "jmeno": "@laurielka_1",
+      "druh": "kralik",
+      "od_dilu": 4,
+      "autor": "@laurielka_1"
+    },
+    {
+      "jmeno": "@Kubi_cola",
+      "druh": "pes",
+      "od_dilu": 4,
+      "autor": "@Kubi_cola"
+    },
+    {
+      "jmeno": "@Adax775",
+      "druh": "morce",
+      "od_dilu": 4,
+      "autor": "@Adax775"
     }
   ],
   "fronta": [],
   "odehrane_dily": [
     1,
     2,
-    3
+    3,
+    4
   ],
   "historie": [
     {
@@ -173,6 +204,12 @@
       "kasa": 116790.0,
       "prijem": 128000.0,
       "vitez": "B"
+    },
+    {
+      "dil": 4,
+      "kasa": 137140.0,
+      "prijem": 78720.0,
+      "vitez": "A"
     }
   ]
 }

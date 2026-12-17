@@ -1,0 +1,180 @@
+{
+  "dil": 4,
+  "kasa_pred": 116790.0,
+  "prijem": 78720.0,
+  "prijem_po_platformach": {
+    "youtube": 52750.0,
+    "tiktok": 19390.0,
+    "instagram": 6580.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 7570.0,
+  "pohromy": 0,
+  "kasa_po": 137140.0,
+  "hlasovani": {
+    "po_platformach": {
+      "youtube": {
+        "A": 61,
+        "B": 25
+      },
+      "tiktok": {
+        "A": 11,
+        "B": 0
+      },
+      "instagram": {
+        "A": 8,
+        "B": 1
+      }
+    },
+    "vazene": {
+      "A": 80,
+      "B": 26
+    },
+    "procenta": {
+      "A": 75,
+      "B": 25
+    },
+    "vitez": "A",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "budova",
+        "popis": "opravit zdi"
+      },
+      "B": {
+        "id": "terarium",
+        "popis": "terárium pro želvy"
+      }
+    },
+    "volba_id": "budova"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo A (opravit zdi) – většinou, 75 % : 25 %",
+    "+ Do stavby: Budova 4/10 za 46 000 Kč",
+    "🔨 Hotovo: Budova 4/10",
+    "✓ Nastěhoval se @gubby-gu (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @stanislavpruzinec4071 (křeček), vstupní prohlídka 400 Kč",
+    "✓ Nastěhoval se @laurielka_1 (králík), vstupní prohlídka 800 Kč",
+    "✓ Nastěhoval se @Kubi_cola (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @Adax775 (morče), vstupní prohlídka 600 Kč",
+    "✗ @DanaDlouhá-d2p chce být kůň – chybí Stáj (háček do videa)",
+    "✗ @TeodorSvědík chce být tygr – chybí Pavilon šelem (háček do videa)",
+    "✗ @ilonamala9078 chce být papoušek – chybí Voliéra (háček do videa)",
+    "  … a dalších 37 nesplněných přání"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "@gubby-gu",
+      "autor": "@gubby-gu",
+      "druh": "pes",
+      "text": "Šťeňe pls"
+    },
+    {
+      "jmeno": "@stanislavpruzinec4071",
+      "autor": "@stanislavpruzinec4071",
+      "druh": "krecek",
+      "text": "A křeček sirský"
+    },
+    {
+      "jmeno": "@laurielka_1",
+      "autor": "@laurielka_1",
+      "druh": "kralik",
+      "text": "Králík affi"
+    },
+    {
+      "jmeno": "@Kubi_cola",
+      "autor": "@Kubi_cola",
+      "druh": "pes",
+      "text": "Pes"
+    },
+    {
+      "jmeno": "@Adax775",
+      "autor": "@Adax775",
+      "druh": "morce",
+      "text": "Prosím mohl bych mít morče jmenuje se Midy je černo bílí a B"
+    }
+  ],
+  "nesplnena_prani": [
+    {
+      "jmeno": "@DanaDlouhá-d2p",
+      "autor": "@DanaDlouhá-d2p",
+      "druh": "kun",
+      "text": "Koně pls ❤❤🐎🐎",
+      "duvod": "chybí Stáj"
+    },
+    {
+      "jmeno": "@TeodorSvědík",
+      "autor": "@TeodorSvědík",
+      "druh": "tygr",
+      "text": "Tygra a krokodýla pls a hlasuju b",
+      "duvod": "chybí Pavilon šelem"
+    },
+    {
+      "jmeno": "@ilonamala9078",
+      "autor": "@ilonamala9078",
+      "druh": "papousek",
+      "text": "PAPOUŠEK",
+      "duvod": "chybí Voliéra"
+    },
+    {
+      "jmeno": "@Radim45-c6z",
+      "autor": "@Radim45-c6z",
+      "druh": "lev",
+      "text": "Lva 🦁",
+      "duvod": "chybí Pavilon šelem"
+    },
+    {
+      "jmeno": "@JanaFischerova-ep2nx",
+      "autor": "@JanaFischerova-ep2nx",
+      "druh": "pes",
+      "text": "Pls přidej mě pes filip 4 😂😂😂😂😂😂",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@petr78931",
+      "autor": "@petr78931",
+      "druh": "kocka",
+      "text": "Prosím kočku jméno Maxe zemřel mi je černej😢",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@DominikaUrbašová",
+      "autor": "@DominikaUrbašová",
+      "druh": "liska",
+      "text": "Lišku Elí❤❤❤🦊🦊🦊",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@OndřejKAREL-m8m",
+      "autor": "@OndřejKAREL-m8m",
+      "druh": "kocka",
+      "text": "Oranžová kočka",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@ZdeněkHejtman-c4h",
+      "autor": "@ZdeněkHejtman-c4h",
+      "druh": "pes",
+      "text": "Pes",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@FilipFábera",
+      "autor": "@FilipFábera",
+      "druh": "pes",
+      "text": "Pes se 4 ušima",
+      "duvod": "v Klece není místo"
+    }
+  ],
+  "ukazatele": {
+    "Klece": 3,
+    "Výběh": 2,
+    "Veterina": 0,
+    "Budova": 4,
+    "Obyvatelé": 10
+  },
+  "pocet_zvirat": 24,
+  "rozestaveno": []
+}

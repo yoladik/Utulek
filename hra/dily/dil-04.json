@@ -1,6 +1,6 @@
 {
   "dil": 4,
-  "_poznamka": "17. 12. – staženo samo (vidIQ): YT 6 279 zhl., 480 lajků, 171 komentářů = 143 lidí, hlasy A61 B25 (kdo psal A i B neplatí). TT 319 zhl., 42 lajků, 37 komentářů, 37 sdílení, 9 uložení, sledující 677 → 744 (+67). Čeká se: YT odběratelé a sdílení, IG čísla a hlasy, TT hlasy. Doplněno: YT odběratelé 216 → 410 (+194), 20 sdílení. TT 44 lajků, hlasy A11 B0. IG jen komentáře (15, hlasy A8 B1), ostatní IG čísla chybí.",
+  "_poznamka": "17. 12. – staženo samo (vidIQ): YT 6 279 zhl., 480 lajků, 171 komentářů = 143 lidí, hlasy A61 B25 (kdo psal A i B neplatí). TT 319 zhl., 42 lajků, 37 komentářů, 37 sdílení, 9 uložení, sledující 677 → 744 (+67). Čeká se: YT odběratelé a sdílení, IG čísla a hlasy, TT hlasy. Doplněno: YT odběratelé 216 → 410 (+194), 20 sdílení. TT 44 lajků, hlasy A11 B0. IG 1,4 tis. zhl., 108 lajků, 46 komentářů, 8 repostů + 24 sdílení, hlasy A8 B1, sledující nezadané (0).",
   "statistiky": {
     "youtube": {
       "lajky": 480,
@@ -15,9 +15,9 @@
       "followy": 67
     },
     "instagram": {
-      "lajky": 0,
-      "komentare": 15,
-      "sdileni": 0,
+      "lajky": 108,
+      "komentare": 46,
+      "sdileni": 32,
       "followy": 0
     },
     "facebook": {
