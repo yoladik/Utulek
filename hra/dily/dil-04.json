@@ -1,0 +1,56 @@
+{
+  "dil": 4,
+  "_poznamka": "17. 12. – staženo samo (vidIQ): YT 6 279 zhl., 480 lajků, 171 komentářů = 143 lidí, hlasy A61 B25 (kdo psal A i B neplatí). TT 319 zhl., 42 lajků, 37 komentářů, 37 sdílení, 9 uložení, sledující 677 → 744 (+67). Čeká se: YT odběratelé a sdílení, IG čísla a hlasy, TT hlasy.",
+  "statistiky": {
+    "youtube": {
+      "lajky": 480,
+      "komentare": 143,
+      "sdileni": 0,
+      "followy": 0
+    },
+    "tiktok": {
+      "lajky": 42,
+      "komentare": 37,
+      "sdileni": 37,
+      "followy": 67
+    },
+    "instagram": {
+      "lajky": 0,
+      "komentare": 0,
+      "sdileni": 0,
+      "followy": 0
+    },
+    "facebook": {
+      "lajky": 0,
+      "komentare": 0,
+      "sdileni": 0,
+      "followy": 0
+    }
+  },
+  "hlasovani": {
+    "moznosti": {
+      "A": {
+        "id": "budova",
+        "popis": "opravit zdi"
+      },
+      "B": {
+        "id": "terarium",
+        "popis": "terárium pro želvy"
+      }
+    },
+    "hlasy": {
+      "youtube": {
+        "A": 61,
+        "B": 25
+      }
+    }
+  },
+  "komentare": {
+    "youtube": "hra/komentare/dil-04-yt.csv"
+  },
+  "nakupy": [],
+  "pohromy": [],
+  "adopce": [],
+  "nova_zvirata": "auto",
+  "zlata_kost": false
+}
