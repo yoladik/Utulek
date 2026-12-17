@@ -45,7 +45,8 @@
       "rust": 1.6,
       "efekt": "bouřky a vytopení levnější o 8 % za úroveň",
       "ceny_urovni": {
-        "3": 36000
+        "3": 36000,
+        "4": 60000
       },
       "popis_urovni": {
         "2": "opravená střecha",
