@@ -1,0 +1,489 @@
+{
+ "dil": 6,
+ "nahravka": "hra/audio/dil-06/raw.mp3",
+ "prepis": "hra/audio/dil-06/prepis.json",
+ "stav": "vizual3d/stav/po-dilu-05.json",
+ "zkratit_pauzy": 0.22,
+ "repliky": {
+  "01": {
+   "od": 0.0,
+   "do": 3.9,
+   "kdo": "honza",
+   "text": "Lidi… osmdesát šest tisíc! Děkuju!"
+  },
+  "02": {
+   "od": 3.9,
+   "do": 6.6,
+   "kdo": "honza",
+   "text": "Vyhrál krb! Tak jsme ho postavili…"
+  },
+  "02b": {
+   "od": 6.6,
+   "do": 9.85,
+   "kdo": "honza",
+   "text": "…a když už jsme u toho, tak i čtyři nový klece!"
+  },
+  "03": {
+   "od": 9.85,
+   "do": 12.6,
+   "kdo": "honza",
+   "text": "Protože máme šest nových nájemníků!"
+  },
+  "04": {
+   "od": 12.6,
+   "do": 18.65,
+   "kdo": "honza",
+   "text": "Morče Timmy… a pak Sandy, Max, Dydynka, Bella, Vivi a Utara."
+  },
+  "04b": {
+   "od": 18.65,
+   "do": 22.7,
+   "kdo": "honza",
+   "text": "Ti už nejsou s námi… tak u nás budou mít navždy teplý místo."
+  },
+  "05": {
+   "od": 22.7,
+   "do": 25.35,
+   "kdo": "honza",
+   "text": "A krb už má i první fanoušky…"
+  },
+  "06": {
+   "od": 25.35,
+   "do": 27.95,
+   "kdo": "honza",
+   "text": "…teda jednoho. Ferdo, uhni!"
+  },
+  "07": {
+   "od": 27.95,
+   "do": 30.95,
+   "kdo": "honza",
+   "text": "Koně a želvy… na ty zatím šetříme."
+  },
+  "09": {
+   "od": 30.95,
+   "do": 39.6,
+   "kdo": "honza",
+   "text": "A teď hlasujte! Áčko: terárium pro želvy. Béčko: nová bouda pro Ferdu. Napište jenom jedno písmeno!"
+  },
+  "10yt": {
+   "od": 39.6,
+   "do": 44.8,
+   "kdo": "honza",
+   "text": "A do komentářů napište, jaký zvíře byste chtěli bejt. Příště losujeme znova!"
+  },
+  "10tt": {
+   "od": 44.8,
+   "do": 48.05,
+   "kdo": "honza",
+   "text": "A jestli chcete bydlet v útulku… mrkněte do profilu!"
+  },
+  "11": {
+   "od": 48.1,
+   "do": 50.85,
+   "kdo": "honza",
+   "text": "Ferdo… to není tvůj koberec."
+  },
+  "08": {
+   "od": 50.95,
+   "do": 58.2,
+   "kdo": "starosta",
+   "text": "Mladej muži! Krb bez revize?! To je nebezpečný! Já to musím okamžitě uhasit—"
+  },
+  "08b": {
+   "od": 58.3,
+   "do": 59.95,
+   "kdo": "starosta",
+   "text": "…Byl prošlej."
+  },
+  "cenik": {
+   "od": 20.0,
+   "do": 26.65,
+   "kdo": "honza",
+   "nahravka": "hra/audio/dil-01/raw.mp3",
+   "prepis": "hra/audio/dil-01/prepis.json",
+   "text": "Každej lajk je deset korun do kasy. Komentář padesát, sdílení stovka a sledování dvě stě."
+  }
+ },
+ "verze": {
+  "yt": [
+   "01",
+   "02",
+   "02b",
+   "03",
+   "04",
+   "04b",
+   "05",
+   {
+    "pauza": 1.1
+   },
+   "06",
+   "07",
+   {
+    "pauza": 0.35
+   },
+   "08",
+   {
+    "pauza": 0.9,
+    "zvuk": "pssst"
+   },
+   "08b",
+   {
+    "pauza": 0.25
+   },
+   "cenik",
+   {
+    "pauza": 0.15
+   },
+   "09",
+   "10yt",
+   "11",
+   {
+    "pauza": 2.6,
+    "konec": true
+   }
+  ],
+  "tt": [
+   "01",
+   "02",
+   "02b",
+   "03",
+   "04",
+   "04b",
+   "05",
+   {
+    "pauza": 1.1
+   },
+   "06",
+   "07",
+   {
+    "pauza": 0.35
+   },
+   "08",
+   {
+    "pauza": 0.9,
+    "zvuk": "pssst"
+   },
+   "08b",
+   {
+    "pauza": 0.25
+   },
+   "cenik",
+   {
+    "pauza": 0.15
+   },
+   "09",
+   "10tt",
+   "11",
+   {
+    "pauza": 2.6,
+    "konec": true
+   }
+  ]
+ },
+ "prichody": [
+  {
+   "jmeno": "@Jan-c8y",
+   "slovo": "timmy"
+  },
+  {
+   "jmeno": "@Lucie-m7c",
+   "slovo": "sandy"
+  },
+  {
+   "jmeno": "@petr78931",
+   "slovo": "max"
+  },
+  {
+   "jmeno": "@Ríša_a_Ruda",
+   "slovo": "dydynka"
+  },
+  {
+   "jmeno": "@KateřinaKoutskáLadyKate83",
+   "slovo": "bella"
+  },
+  {
+   "jmeno": "Vivi a Utara",
+   "slovo": "vivi"
+  }
+ ],
+ "zabery": [
+  {
+   "od_repliky": "01",
+   "scena": "venku",
+   "akce": "kasa"
+  },
+  {
+   "od_repliky": "02",
+   "scena": "vnitrek",
+   "akce": "krb"
+  },
+  {
+   "od_repliky": "02b",
+   "scena": "vnitrek",
+   "akce": "klece"
+  },
+  {
+   "od_repliky": "03",
+   "scena": "vnitrek",
+   "akce": "najemnici"
+  },
+  {
+   "od_repliky": "04b",
+   "scena": "vnitrek",
+   "akce": "pamatka"
+  },
+  {
+   "od_repliky": "05",
+   "scena": "vnitrek",
+   "akce": "ferdakrb"
+  },
+  {
+   "od_repliky": "07",
+   "scena": "vnitrek",
+   "akce": "prani"
+  },
+  {
+   "od_repliky": "08",
+   "scena": "vnitrek",
+   "akce": "hasicak",
+   "zacit_driv": 0.3
+  },
+  {
+   "od_repliky": "cenik",
+   "scena": "vnitrek",
+   "akce": "cenik"
+  },
+  {
+   "od_repliky": "09",
+   "scena": "vnitrek",
+   "akce": "hlasovani"
+  },
+  {
+   "od_repliky": [
+    "10yt",
+    "10tt"
+   ],
+   "scena": "vnitrek",
+   "akce": "volny"
+  },
+  {
+   "od_repliky": "11",
+   "scena": "vnitrek",
+   "akce": "spinkani"
+  }
+ ],
+ "hud": [
+  {
+   "typ": "penize",
+   "replika": "01",
+   "od": 0.4,
+   "zacatek": 105740,
+   "zdroje": [
+    {
+     "text": "YOUTUBE",
+     "castka": 55280,
+     "barva": "#e5302b",
+     "x": 330,
+     "y": 420,
+     "rot": -4,
+     "minci": 12
+    },
+    {
+     "text": "TIKTOK",
+     "castka": 21480,
+     "barva": "#1b1b1f",
+     "x": 740,
+     "y": 580,
+     "rot": 3,
+     "minci": 5
+    },
+    {
+     "text": "INSTAGRAM",
+     "castka": 9320,
+     "barva": "#c13584",
+     "x": 360,
+     "y": 760,
+     "rot": -2,
+     "minci": 4
+    }
+   ]
+  },
+  {
+   "typ": "odecet",
+   "replika": "01",
+   "od": 3.2,
+   "castka": 8810,
+   "popis": "krmení a provoz"
+  },
+  {
+   "typ": "vyhra",
+   "replika": "02",
+   "slovo": "krb",
+   "pismeno": "A",
+   "text": "KRB 🔥",
+   "razitko": "VYHRÁLO! 55 %"
+  },
+  {
+   "typ": "odecet",
+   "replika": "02",
+   "slovo": "postavili",
+   "castka": 40000,
+   "popis": "krb"
+  },
+  {
+   "typ": "odecet",
+   "replika": "02b",
+   "slovo": "klece",
+   "castka": 82000,
+   "popis": "4 nové klece"
+  },
+  {
+   "typ": "napis",
+   "replika": "03",
+   "slovo": "nájemníků",
+   "text": "6 <span class=\"hl\">NOVÁČKŮ!</span>",
+   "trvani": 1.4
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "timmy",
+   "castka": 600,
+   "popis": "veterina – morče"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "sandy",
+   "castka": 1500,
+   "popis": "veterina – pes"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "max",
+   "castka": 1500,
+   "popis": "veterina – kocour"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "dydynka",
+   "castka": 1500,
+   "popis": "veterina – pes"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "bella",
+   "castka": 1500,
+   "popis": "veterina – pes"
+  },
+  {
+   "typ": "odecet",
+   "replika": "04",
+   "slovo": "vivi",
+   "castka": 400,
+   "popis": "veterina – křečci"
+  },
+  {
+   "typ": "napis",
+   "replika": "04b",
+   "slovo": "nejsou",
+   "text": "NA <span class=\"hl\">PAMÁTKU</span> ❤️",
+   "trvani": 2.4
+  },
+  {
+   "typ": "odecet",
+   "replika": "05",
+   "od": 0.2,
+   "castka": 2000,
+   "popis": "Paťo – plat"
+  },
+  {
+   "typ": "prani",
+   "replika": "07",
+   "polozky": [
+    {
+     "emoji": "🐴",
+     "jmeno": "@horsegirl_forever",
+     "slovo": "koně"
+    },
+    {
+     "emoji": "🐢",
+     "jmeno": "@DavidMarak-fw6vl",
+     "slovo": "želvy"
+    }
+   ],
+   "razitko": {
+    "text": "ŠETŘÍME! 🐴",
+    "slovo": "šetříme"
+   }
+  },
+  {
+   "typ": "cenik",
+   "replika": "cenik",
+   "polozky": [
+    {
+     "slovo": "lajk",
+     "ikona": "❤️",
+     "text": "LAJK",
+     "castka": 10,
+     "barva": "#e5484d"
+    },
+    {
+     "slovo": "komentář",
+     "ikona": "💬",
+     "text": "KOMENTÁŘ",
+     "castka": 50,
+     "barva": "#3f8fe6"
+    },
+    {
+     "slovo": "sdílení",
+     "ikona": "🔁",
+     "text": "SDÍLENÍ",
+     "castka": 100,
+     "barva": "#46c25a"
+    },
+    {
+     "slovo": "sledování",
+     "ikona": "➕",
+     "text": "SLEDOVÁNÍ",
+     "castka": 200,
+     "barva": "#8a4fe0"
+    }
+   ]
+  },
+  {
+   "typ": "ab",
+   "replika": "09",
+   "a": "TERÁRIUM 🐢",
+   "b": "BOUDA<br>PRO FERDU",
+   "slovo_a": "áčko",
+   "slovo_b": "béčko"
+  },
+  {
+   "typ": "napis",
+   "replika": "09",
+   "slovo": "písmeno",
+   "text": "JEN <span class=\"hl\">A</span>, NEBO <span class=\"hl\">B</span>! ☝️",
+   "trvani": 1.6
+  },
+  {
+   "typ": "konec",
+   "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇",
+   "a": "TERÁRIUM 🐢",
+   "b": "BOUDA<br>PRO FERDU"
+  }
+ ],
+ "volba": {
+  "A": {
+   "id": "terarium",
+   "popis": "terárium pro želvy"
+  },
+  "B": {
+   "id": "bouda_ferda",
+   "popis": "nová bouda pro Ferdu"
+  }
+ }
+}

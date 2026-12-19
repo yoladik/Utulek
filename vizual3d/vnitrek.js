@@ -248,6 +248,7 @@ if (POCET_KLECI <= 4) {
 
 // --- krb (vyhrál v hlasování dílu 5): kamenný, uprostřed zadní zdi, oheň plápolá, před ním kobereček
 const OHEN = [];
+let OHEN_SILA = 1;
 let krbSvetlo = null, krbSkupina = null;
 if (KRB) {
   const g = krbSkupina = group(scene, 0, 0, -4.55);
@@ -280,6 +281,11 @@ if (KRB) {
   box(g, 0.32, 0.4, 0.05, '#f2e6c9', 0.85, 2.33, 0.35, -0.12, 0, 0);
   box(g, 0.24, 0.3, 0.02, '#e6b98f', 0.85, 2.34, 0.385, -0.12, 0, 0, { obrys: false });
   box(g, 0.09, 0.22, 0.09, '#fff6dc', 0.3, 2.22, 0.35);
+  box(g, 0.05, 0.08, 0.05, '#ffb02e', 0.3, 2.37, 0.35, 0, 0, 0, { obrys: false });
+  for (const fx of [-0.9, 0.85]) {                                   // srdíčka na fotkách (zvířátka na památku)
+    box(g, 0.08, 0.08, 0.02, '#e5484d', fx - 0.04, 2.37, 0.4, -0.12, 0, 0.78, { obrys: false });
+    box(g, 0.08, 0.08, 0.02, '#e5484d', fx + 0.04, 2.37, 0.4, -0.12, 0, -0.78, { obrys: false });
+  }
   // kobereček před krbem
   box(scene, 2.4, 0.03, 1.4, '#c0392b', 0, 0.02, -2.35, 0, 0, 0, { obrys: false });
   box(scene, 2.0, 0.035, 1.0, '#e9b44c', 0, 0.025, -2.35, 0, 0, 0, { obrys: false });
@@ -361,8 +367,10 @@ if (STAV) {
   const MISTA = { pes: 1, kocka: 0.5, liska: 0.5, kralik: 0.25, morce: 0.25, krecek: 0.1, fretka: 0.25, surikata: 0.25 };
   // rozdělení: nejnovější nováčci každý do své klece, psi taky, ostatní se rozdělí tak, aby žádná klec nebyla prázdná
   // pořadí plnění: nejdřív prostřední klece u zadní zdi (nováčci jsou pak dobře vidět), potom kraje a boční
+  const bocni_ = c => Math.abs(c.k.k.rotation.y) > 0.1;
+  const poradi = c => VELKA ? (bocni_(c) ? 1 : Math.abs(c.k.k.position.x) > 5 ? 2 : 0) : (bocni_(c) ? 1 : 0);   // velká místnost: rohové klece vzadu až nakonec (jsou za bočními)
   const klece = kotce.map(k => ({ k, zv: [], volno: 1 }))
-    .sort((a, b) => (Math.abs(a.k.k.rotation.y) > 0.1) - (Math.abs(b.k.k.rotation.y) > 0.1) || Math.abs(a.k.k.position.x) - Math.abs(b.k.k.position.x));
+    .sort((a, b) => poradi(a) - poradi(b) || Math.abs(a.k.k.position.x) - Math.abs(b.k.k.position.x) || a.k.k.position.z - b.k.k.position.z);
   const nejnovejsi = Math.max(...zv.map(z => z.od_dilu || 0));
   const novi = zv.filter(z => (z.od_dilu || 0) === nejnovejsi && nejnovejsi > 0);
   const psi = zv.filter(z => z.druh === 'pes');
@@ -474,6 +482,7 @@ if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false;
 const IDX = PLAN && ZABER ? PLAN.zabery.indexOf(ZABER) : -1;
 const idxAkce = a => (PLAN ? PLAN.zabery.findIndex(z => z.akce === a) : -1);
 const NOVI = new Set(((PLAN && PLAN.prichody) || []).map(p => p.jmeno));
+const I_FK = idxAkce('ferdakrb');
 const I_NAJ = idxAkce('najemnici'), I_BLATO = idxAkce('blato');
 if (I_NAJ >= 0 && IDX >= 0 && IDX < I_NAJ)                         // nováčci před představením ještě nebydlí
   for (const ob of obyvatele) if (NOVI.has(ob.z.jmeno)) { ob.o.root.visible = false; ob.ced.visible = false; }
@@ -544,6 +553,23 @@ const PRACH = group(scene, -3.6, 3.3, 4.5);
 for (let k = 0; k < 10; k++) { const u = k / 10 * Math.PI * 2; box(PRACH, 0.3, 0.3, 0.3, '#efe9dc', Math.cos(u) * 0.6, Math.sin(u) * 0.3, Math.sin(u * 2) * 0.3, u, u, 0, { obrys: false, stin: false }); }
 PRACH.visible = false;
 const T_SPLACH = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'splach') || {}).od ?? null) : null;
+const T_PSSST = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'pssst') || {}).od ?? null) : null;
+// hasicí přístroj ve starostově ruce (hubice míří omylem na něj) + pěna
+const HASICAK = group(ST.rukaL, 0, -1.0, 0.15);
+box(HASICAK, 0.3, 0.75, 0.3, '#d3302b', 0, -0.2, 0);
+box(HASICAK, 0.16, 0.16, 0.16, '#2b2b2e', 0, 0.24, 0);
+box(HASICAK, 0.06, 0.06, 0.45, '#2b2b2e', 0, 0.3, -0.25, 0.5, 0, 0);
+box(HASICAK, 0.22, 0.3, 0.02, '#ffffff', 0, -0.15, 0.16, 0, 0, 0, { obrys: false });
+HASICAK.visible = false;
+const PENA = group(ST.root);                                         // bílá pěna na starostovi
+{ const r = mulberry(55);
+  for (let i = 0; i < 26; i++) {
+    const naHlave = i < 11, sz = 0.2 + r() * 0.22;
+    box(PENA, sz, sz * 0.8, sz, '#ffffff', (r() - 0.5) * (naHlave ? 1.0 : 1.3), naHlave ? 2.6 + r() * 0.6 : 0.7 + r() * 1.5, (naHlave ? 0.1 : 0.35) + (r() - 0.3) * 0.4, r(), r(), r(), { obrys: false });
+  } }
+PENA.visible = false;
+const SPREJ = [];
+for (let i = 0; i < 22; i++) { const m = box(scene, 0.16, 0.16, 0.16, '#ffffff', 0, -5, 0, i, i * 2, 0, { obrys: false, stin: false }); SPREJ.push(m); }
 const T_BUM = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'bum') || {}).od ?? null) : null;
 
 // --- DEMO (?demo=1): Honza mluví → peníze letí do kasy → nový obyvatel s jmenovkou diváka
@@ -584,6 +610,15 @@ export const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
 const look = new THREE.Vector3(0, 1.6, -1.2);
 
 const AKCE = ZABER ? ZABER.akce : null;
+// Ferda doběhne ke krbu a rozvalí se na koberečku (q 0..1), pak tam leží a oddychuje
+function ferdaLehni(t, q) {
+  const beh = Math.min(1, q / 0.6), pad = ease((q - 0.6) / 0.4);
+  F_.root.position.set(-2.4 + 2.4 * beh, beh < 1 ? Math.abs(Math.sin(t * 16)) * 0.12 : -0.42 * pad, 0.6 - 2.9 * beh);
+  F_.root.rotation.set(0, beh < 1 ? Math.atan2(2.4, -2.9) : 0.35 + 0.9 * pad, 0);
+  F_.root.scale.set(1 + 0.08 * pad, 1 + (pad > 0.99 ? Math.sin(t * 2.4) * 0.03 : 0), 1 + 0.1 * pad);
+  F_.hlava.rotation.set(0.25 * pad, 0, 0.35 * pad);
+  F_.ocas.rotation.y = Math.sin(t * (pad > 0.99 ? 3 : 16)) * 0.5;
+}
 function planPose(t) {
   const u = lok(t), D = delkaZaberu();
   const m = mluvi(t) === 'honza';
@@ -592,6 +627,7 @@ function planPose(t) {
   H_.rukaL.rotation.set(m ? -0.2 * Math.abs(Math.sin(t * 2.1 + 1)) : 0, 0, -0.08);
   H_.hlava.rotation.set(0, 0, m ? Math.sin(t * 2.4) * 0.05 : 0);
   H_.root.position.y = 0; H_.root.scale.y = 1 + Math.sin(t * 2.2) * 0.008;
+  OHEN_SILA = 1;
   if (AKCE === 'rozpad') {
     // „Jo, má to háček“ – pokrčí rameny (obě ruce do stran)
     const th = casSlova('háček');
@@ -607,6 +643,7 @@ function planPose(t) {
   } else if (AKCE === 'cenik' || AKCE === 'hlasovani' || AKCE === 'prani') {
     // Áčko – zvedne levou ruku, Béčko – pravou
     for (const ob of obyvatele) ob.plno.visible = AKCE === 'hlasovani';
+    if (I_FK >= 0 && IDX > I_FK) ferdaLehni(t, 1);                    // po dílu 6: Ferda leží u krbu
     if (AKCE === 'prani') {                                 // pokrčí rameny u „nemáme“
       const tn = casSlova('nemáme'), kr = tn !== null ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - tn + 0.2) / 1.2)) * Math.PI)) : 0;
       H_.rukaP.rotation.z = -2.95 + 0.9 * kr; H_.rukaL.rotation.z = -0.08 - 0.9 * kr; H_.hlava.rotation.z += 0.15 * kr;
@@ -656,8 +693,13 @@ function planPose(t) {
   } else if (AKCE === 'klece') {                   // nové větší klece: pomalý průjezd od levé zdi k zadní
     H_.root.visible = false; F_.root.visible = false;
     const k = ease(u / D);
-    camera.position.set(-2.6 + 5.0 * k, 5.4 - 0.4 * k, 8.4 - 1.6 * k);
-    camera.lookAt(-4.0 + 6.0 * k, 1.3, -0.8 - 2.6 * k);
+    if (VELKA) {                                    // 16 klecí: od levé řady přes zadní stěnu k pravé
+      camera.position.set(-0.6, 3.6, 7.2 - 2.2 * k);
+      camera.lookAt(-6.0, 1.1, 6.0 - 7.5 * k);
+    } else {
+      camera.position.set(-2.6 + 5.0 * k, 5.4 - 0.4 * k, 8.4 - 1.6 * k);
+      camera.lookAt(-4.0 + 6.0 * k, 1.3, -0.8 - 2.6 * k);
+    }
   } else if (AKCE === 'blato') {                   // nová podlaha → Ferda přiběhne s blátem
     const t0 = (casSlova('podlahu', ZABER.od) ?? ZABER.od + 2) + 0.35, p = Math.min(1, Math.max(0, (t - t0) / 2.3));
     bahno.visible = t >= t0;
@@ -769,7 +811,63 @@ function planPose(t) {
     const k = ease(u / D);
     camera.position.set(1.0 + 0.4 * k, 4.3, 9.6 - 0.8 * k);
     camera.lookAt(-0.8, 1.3, -2.8);
+  } else if (AKCE === 'krb') {                     // krb: kamera najede, oheň se rozhoří u „postavili“
+    H_.root.visible = false; F_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
+    const tz = casSlova('postavili', ZABER.od) ?? ZABER.od + 1;
+    OHEN_SILA = ease((t - tz + 0.3) / 0.9);
+    const k = ease(u / D);
+    camera.position.set(0.4 - 0.4 * k, 3.6 - 1.2 * k, 6.5 - 3.6 * k);
+    camera.lookAt(0, 1.5 - 0.2 * k, -4.4);
+  } else if (AKCE === 'pamatka') {                 // „Ti už nejsou s námi…“ – fotky a svíčka na římse krbu
+    H_.root.visible = false; F_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
+    const k = ease(u / D);
+    camera.position.set(-0.3 + 0.6 * k, 3.3 - 0.1 * k, 3.4 - 0.8 * k);
+    camera.lookAt(0, 1.9, -4.3);
+  } else if (AKCE === 'ferdakrb' || AKCE === 'hasicak' || AKCE === 'spinkani') {
+    // Ferda se rozvalí na koberečku před krbem; starosta s hasičákem; na konci Ferda chrápe
+    PT.root.visible = false; KYBL.root.visible = false;
+    H_.root.position.set(2.5, 0, 0.4); H_.root.rotation.y = -0.8; H_.hlava.rotation.y = AKCE === 'hasicak' ? -0.3 : -0.2;
+    const lehni = q => ferdaLehni(t, q);
+    if (AKCE === 'ferdakrb') {
+      const tf = casSlova('fanoušky', ZABER.od) ?? ZABER.od + 1;
+      lehni(Math.min(1, Math.max(0, (t - tf + 0.6) / 1.6)));
+      const tu = casSlova('uhni', ZABER.od);                           // „Ferdo, uhni!“ – Ferda jen zavrtí ocasem
+      if (tu !== null && t > tu) H_.rukaP.rotation.z = -2.95 + 0.8 * ease((t - tu) / 0.3);
+    } else lehni(1);
+    if (AKCE === 'hasicak') {
+      ST.root.visible = true; ST.root.position.set(-1.7, 0, -0.9); ST.root.rotation.y = 0.55;
+      HASICAK.visible = true;
+      const ms = mluvi(t) === 'starosta';
+      nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
+      ST.hlava.rotation.y = ms ? Math.sin(t * 6) * 0.2 : 0;
+      const tp = T_PSSST ?? ZABER.od + 5.5;
+      const zved = ease((t - (casSlova('uhasit', ZABER.od) ?? tp - 1) + 0.4) / 0.4);
+      ST.rukaL.rotation.set(-1.2 * zved, 0, -0.25 * zved);              // napřáhne hasičák před sebe
+      const po = t - tp;
+      HASICAK.rotation.x = po > 0 ? Math.PI * 0.85 : 0;                // hubice se otočí na něj
+      PENA.visible = po > 0.35;
+      if (PENA.visible) PENA.scale.setScalar(Math.min(1, 0.4 + (po - 0.35) * 2));
+      SPREJ.forEach((m, i) => {                                       // proud pěny do obličeje
+        const q = ((po * 2.2 + i / SPREJ.length) % 1);
+        if (po > 0 && po < 1.2) { m.position.set(-1.25 + 0.1 * Math.sin(i), 1.9 + q * 0.9 + 0.15 * Math.sin(i * 3), -0.3 - 0.35 * q); m.scale.setScalar(0.6 + q); }
+        else m.position.y = -5;
+      });
+      if (po > 0.5) { ST.rukaL.rotation.set(-0.3, 0, -0.1); nastavMrknuti(ST.vicka, 1); ST.hlava.rotation.x = 0.1; }
+      const k = ease(u / D);
+      camera.position.set(0.2, 3.7 - 0.2 * k, 8.2 - 0.8 * k);
+      camera.lookAt(-0.6, 1.6, -1.6);
+    } else if (AKCE === 'spinkani') {
+      H_.hlava.rotation.x = 0.15;
+      const k = ease(u / D);
+      camera.position.set(1.2 - 0.3 * k, 3.0 - 0.3 * k, 5.2 - 0.9 * k);
+      camera.lookAt(0.3, 0.7, -2.4);
+    } else {
+      const k = ease(u / D);
+      camera.position.set(1.4, 3.6 - 0.2 * k, 6.8 - 0.8 * k);
+      camera.lookAt(0.3, 1.0, -1.8);
+    }
   } else if (AKCE === 'volny') {
+    if (I_FK >= 0 && IDX > I_FK) ferdaLehni(t, 1);
     const k = ease(u / 1.6);
     H_.rukaP.rotation.set(-0.35 * k, 0, -2.95 + 2.2 * k);
     H_.hlava.rotation.y = 0.55 * k; H_.hlava.rotation.x = -0.12 * k;
@@ -805,10 +903,10 @@ export function pose(t) {
   const blik = (Math.sin(t * 23) > 0.93 || Math.sin(t * 7.3) > 0.97) ? 0.25 : 1;
   zarovka.intensity = 14 * blik;
   for (const o of OHEN) {                                            // oheň v krbu plápolá
-    const s = 0.75 + 0.35 * Math.sin(t * 11 + o.f) + 0.15 * Math.sin(t * 23 + o.f * 2);
+    const s = (0.75 + 0.35 * Math.sin(t * 11 + o.f) + 0.15 * Math.sin(t * 23 + o.f * 2)) * Math.max(0.001, OHEN_SILA);
     o.m.scale.set(0.9 + 0.2 * Math.sin(t * 7 + o.f), s * 1.6, 0.9); o.m.position.y = o.y0 + s * 0.12;
   }
-  if (krbSvetlo) krbSvetlo.intensity = 6 + Math.sin(t * 13) * 1.2 + Math.sin(t * 29) * 0.6;
+  if (krbSvetlo) krbSvetlo.intensity = (6 + Math.sin(t * 13) * 1.2 + Math.sin(t * 29) * 0.6) * OHEN_SILA;
   banka.material.emissiveIntensity = 2 * blik;
   if (AKCE) return;
   // kamera
