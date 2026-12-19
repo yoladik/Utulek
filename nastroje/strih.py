@@ -148,12 +148,12 @@ def zpracuj(cfg_cesta, verze):
             r = rep[prvek]
             zvuk = nacti_wav(zdroj(r)[0], r["od"], r["do"])
             strihy = []                                   # zkrácení dlouhých pauz mezi slovy (raw intervaly, které se vyhodí)
-            lim = cfg.get("zkratit_pauzy")
+            lim = r.get("zkratit_pauzy", cfg.get("zkratit_pauzy"))     # replika může mít vlastní (false = nezkracovat, např. výčet jmen)
             if lim and not r.get("nahravka"):
                 ws = [w for w in zdroj(r)[1] if r["od"] - 0.05 <= (w["s"] + w["e"]) / 2 <= r["do"] + 0.05]
                 for a, b in zip(ws, ws[1:]):
                     if b["s"] - a["e"] > lim:
-                        ca, cb = a["e"] + lim / 2, b["s"] - lim / 2
+                        ca, cb = a["e"] + max(lim / 2, 0.16), b["s"] - lim / 2   # přepis dává konec slova často brzo → rezerva, ať se neusekne
                         if cb - ca > 0.03: strihy.append((ca, cb))
                 if strihy:
                     kusy_r, pos = [], r["od"]

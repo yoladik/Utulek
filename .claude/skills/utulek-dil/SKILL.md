@@ -36,7 +36,8 @@ stručně a lidsky. Chce, aby se věci **prostě udělaly** (bez zbytečného pt
   **Bydlí v boudě venku** (ne v kleci). **V každém dílu něco provede**: ukradl kladivo (d2), zablátil novou podlahu (d3),
   vyhrabal díru, do které shodil starostu (d4), rozházel Paťovi zametené smetí (d5).
 - **Starosta** – opakovaný gag, je proti, **vždy na konci trapas**: kladivo (d2), omítka na hlavu (d3), spadl do díry (d4),
-  Paťo mu vylil kýbl na nové boty (d5). Obtloustlý, šedý oblek, trikolóra, pleš s šedým věnečkem, knír, desky.
+  Paťo mu vylil kýbl na nové boty (d5), hasičák mu vystříkl pěnu do obličeje – „byl prošlej“ (d6).
+  Rekvizitu, se kterou gag dělá, musí být **jasně vidět v ruce už před pointou** (u hasičáku to uživateli chybělo). Obtloustlý, šedý oblek, trikolóra, pleš s šedým věnečkem, knír, desky.
   Hlas **Honza Bílek** `kOWmvbNszhdJeaeyEzJB`. Formát: nadávka zakončená přerušením „—“ → pauza s efektem → krátká uražená pointa.
 - **Paťo – uklízeč** (od dílu 5, skutečný divák z IG, Slovák): **hnědá kožešinová ušanka** s chlupatým lemem a klapkami,
   **BEZ kukly přes obličej** (výslovně ne), tmavá zimní bunda s kožešinovým límcem a zipem, šedé tepláky, černé rukavice
@@ -106,7 +107,8 @@ Ferda u něj spí / nové barevné deky a pelíšky ve všech klecích). Scéná
    starosta zvlášť (nahrává se na konec), pointa po přerušení oddělená `.........`. Uživatel nahraje sám (v4, stab 50,
    sim 75) a pošle **jedno mp3**.
 5. **Přepis:** `python3 nastroje/prepis.py hra/audio/dil-XX/raw.mp3 hra/audio/dil-XX/prepis.json` (faster-whisper small).
-6. **Střih** `dil-XX-strih.json` (vzor `dil-05-strih.json`): repliky od/do podle časů slov, `zkratit_pauzy: 0.22`,
+6. **Střih** `dil-XX-strih.json` (vzor `dil-06-strih.json`): repliky od/do podle časů slov, `zkratit_pauzy: 0.22`
+   (**výčet jmen nováčků s `"zkratit_pauzy": false`** – uživateli vadilo, že jména byla useknutá/„cutlá“),
    případně `tempo: 1.07`, verze yt/tt (pauzy se zvukem `bum`/`plesk`/`splach` spouští gagy), `prichody`, záběry, hud.
    `python3 nastroje/strih.py hra/dily/dil-XX-strih.json`.
 7. **Náhledy** `cd vizual3d && bash ../nastroje/nahled.sh dil-XX-yt out/n.png 5.5 13 22 …` → Read → opravit → poslat

@@ -555,8 +555,8 @@ PRACH.visible = false;
 const T_SPLACH = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'splach') || {}).od ?? null) : null;
 const T_PSSST = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'pssst') || {}).od ?? null) : null;
 // hasicí přístroj ve starostově ruce (hubice míří omylem na něj) + pěna
-const HASICAK = group(ST.rukaL, 0, -1.0, 0.15);
-box(HASICAK, 0.3, 0.75, 0.3, '#d3302b', 0, -0.2, 0);
+const HASICAK = group(ST.rukaP, 0, -1.0, 0.2);                       // v pravé ruce (k divákovi), desky se schovají
+box(HASICAK, 0.4, 0.95, 0.4, '#d3302b', 0, -0.3, 0);
 box(HASICAK, 0.16, 0.16, 0.16, '#2b2b2e', 0, 0.24, 0);
 box(HASICAK, 0.06, 0.06, 0.45, '#2b2b2e', 0, 0.3, -0.25, 0.5, 0, 0);
 box(HASICAK, 0.22, 0.3, 0.02, '#ffffff', 0, -0.15, 0.16, 0, 0, 0, { obrys: false });
@@ -836,26 +836,31 @@ function planPose(t) {
     } else lehni(1);
     if (AKCE === 'hasicak') {
       ST.root.visible = true; ST.root.position.set(-1.7, 0, -0.9); ST.root.rotation.y = 0.55;
-      HASICAK.visible = true;
+      HASICAK.visible = true; ST.desky.visible = false;
       const ms = mluvi(t) === 'starosta';
       nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
       ST.hlava.rotation.y = ms ? Math.sin(t * 6) * 0.2 : 0;
       const tp = T_PSSST ?? ZABER.od + 5.5;
       const zved = ease((t - (casSlova('uhasit', ZABER.od) ?? tp - 1) + 0.4) / 0.4);
-      ST.rukaL.rotation.set(-1.2 * zved, 0, -0.25 * zved);              // napřáhne hasičák před sebe
+      ST.rukaP.rotation.set(-0.3 - 0.9 * zved, 0, 0.2 * zved);         // napřáhne hasičák před sebe
       const po = t - tp;
       HASICAK.rotation.x = po > 0 ? Math.PI * 0.85 : 0;                // hubice se otočí na něj
       PENA.visible = po > 0.35;
       if (PENA.visible) PENA.scale.setScalar(Math.min(1, 0.4 + (po - 0.35) * 2));
       SPREJ.forEach((m, i) => {                                       // proud pěny do obličeje
         const q = ((po * 2.2 + i / SPREJ.length) % 1);
-        if (po > 0 && po < 1.2) { m.position.set(-1.25 + 0.1 * Math.sin(i), 1.9 + q * 0.9 + 0.15 * Math.sin(i * 3), -0.3 - 0.35 * q); m.scale.setScalar(0.6 + q); }
+        if (po > 0 && po < 1.2) {                                     // z hubice hasičáku rovnou starostovi do obličeje
+          ST.root.updateMatrixWorld(true);
+          const z0 = HASICAK.localToWorld(new THREE.Vector3(0, 0.3, -0.45)), z1 = ST.hlava.localToWorld(new THREE.Vector3(0, 0.45, 0.5));
+          m.position.lerpVectors(z0, z1, q).add(new THREE.Vector3(0.12 * Math.sin(i * 2.3), 0.15 * Math.sin(q * Math.PI) + 0.08 * Math.cos(i), 0.1 * Math.sin(i)));
+          m.scale.setScalar(0.6 + q);
+        }
         else m.position.y = -5;
       });
-      if (po > 0.5) { ST.rukaL.rotation.set(-0.3, 0, -0.1); nastavMrknuti(ST.vicka, 1); ST.hlava.rotation.x = 0.1; }
+      if (po > 0.5) { ST.rukaP.rotation.set(-0.4, 0, 0.1); nastavMrknuti(ST.vicka, 1); ST.hlava.rotation.x = 0.1; }
       const k = ease(u / D);
-      camera.position.set(0.2, 3.7 - 0.2 * k, 8.2 - 0.8 * k);
-      camera.lookAt(-0.6, 1.6, -1.6);
+      camera.position.set(-0.3, 3.7 - 0.2 * k, 8.4 - 0.8 * k);
+      camera.lookAt(-1.0, 1.6, -1.6);
     } else if (AKCE === 'spinkani') {
       H_.hlava.rotation.x = 0.15;
       const k = ease(u / D);
