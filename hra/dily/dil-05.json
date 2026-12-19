@@ -1,0 +1,121 @@
+{
+  "dil": 5,
+  "_poznamka": "19. 12. – YT (vidIQ + vložený seznam): 6 531 zhl., 578 lajků, 253 komentářů = 200 lidí, +187 odběratelů, 21 sdílení, hlasy A69 B53 (neplatné: @DorotkaSykorova, @Sofie-o5v – psali A i B). TT: 466 zhl., 38 lajků, 34 komentářů (~22 lidí), 78 sdílení, 12 uložení, sledující 744 → 805 (+61), hlasy A4 B4 (spam 'aaaa…' nepočítán). IG: 1 384 zhl., 87 lajků, 26 komentářů = 19 lidí, 11 repostů + 2 sdílení, +31 sledujících, hlasy A5 B6.",
+  "statistiky": {
+    "youtube": {
+      "lajky": 578,
+      "komentare": 200,
+      "sdileni": 21,
+      "followy": 187
+    },
+    "tiktok": {
+      "lajky": 38,
+      "komentare": 22,
+      "sdileni": 78,
+      "followy": 61
+    },
+    "instagram": {
+      "lajky": 87,
+      "komentare": 19,
+      "sdileni": 13,
+      "followy": 31
+    },
+    "facebook": {
+      "lajky": 0,
+      "komentare": 0,
+      "sdileni": 0,
+      "followy": 0
+    }
+  },
+  "hlasovani": {
+    "moznosti": {
+      "A": {
+        "id": "krb",
+        "popis": "krb"
+      },
+      "B": {
+        "id": "pelisky",
+        "popis": "nové pelíšky a deky"
+      }
+    },
+    "hlasy": {
+      "youtube": {
+        "A": 69,
+        "B": 53
+      },
+      "tiktok": {
+        "A": 4,
+        "B": 4
+      },
+      "instagram": {
+        "A": 5,
+        "B": 6
+      }
+    }
+  },
+  "komentare": {
+    "youtube": "hra/komentare/dil-05-yt.csv"
+  },
+  "nakupy": [
+    "kotce"
+  ],
+  "pohromy": [],
+  "adopce": [],
+  "nova_zvirata": [
+    {
+      "jmeno": "@Lucie-m7c",
+      "autor": "@Lucie-m7c",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Prosím zlatýho retrívra jménem Sandy to byl můj pes už je v nebi",
+      "prezdivka": "Sandy",
+      "poznamka": "na památku, zlatý retrívr"
+    },
+    {
+      "jmeno": "@petr78931",
+      "autor": "@petr78931",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Prosím kocoura Maxe zemřel mi prosimmmmmm na pamatku",
+      "prezdivka": "Max",
+      "poznamka": "na památku, kocour"
+    },
+    {
+      "jmeno": "@Ríša_a_Ruda",
+      "autor": "@Ríša_a_Ruda",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Černého pejska na památku 😢 a je to dydynka",
+      "prezdivka": "Dydynka",
+      "poznamka": "na památku, černá fenka"
+    },
+    {
+      "jmeno": "@KateřinaKoutskáLadyKate83",
+      "autor": "@KateřinaKoutskáLadyKate83",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "B a prosím pejska basetku Bellu(byl to náš pejsek😢",
+      "prezdivka": "Bella",
+      "poznamka": "na památku, baset"
+    },
+    {
+      "jmeno": "@Jan-c8y",
+      "autor": "@Jan-c8y",
+      "druh": "morce",
+      "platforma": "youtube",
+      "text": "Pls morče timmy😊😊. A",
+      "prezdivka": "Timmy"
+    }
+  ],
+  "zlata_kost": false,
+  "vydaje": [],
+  "personal": [
+    {
+      "jmeno": "Paťo",
+      "role": "uklízeč",
+      "plat": 2000,
+      "od_dilu": 5,
+      "zdroj": "divák z Instagramu, ušanka"
+    }
+  ]
+}
