@@ -219,5 +219,14 @@
       "prijem": 83320.0,
       "vitez": "A"
     }
+  ],
+  "personal": [
+    {
+      "jmeno": "Paťo",
+      "role": "uklízeč",
+      "plat": 2000,
+      "od_dilu": 5,
+      "zdroj": "divák z Instagramu, ušanka"
+    }
   ]
 }

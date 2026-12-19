@@ -453,9 +453,10 @@ if (bahno.visible) for (const sl of slapoty) sl.g.visible = true;
 
 // --- Paťo, uklízeč (od dílu 5): stojí s koštětem, hromádka smetí, kýbl
 const I_PATO = idxAkce('pato');
-const PATO_VIDET = PLAN && I_PATO >= 0 && IDX >= I_PATO;
+const PATO_VIDET = PLAN ? (I_PATO >= 0 ? IDX >= I_PATO : !!(STAV && (STAV.personal || []).length)) : !!(STAV && (STAV.personal || []).length);
 const PT = postavPata(scene, 1.9, 0, 3.4, -0.5);
 PT.root.visible = PATO_VIDET && !['najemnici', 'klece'].includes(ZABER && ZABER.akce);
+if (params.get('bezpostav')) PT.root.visible = false;
 const KYBL = postavKybl(scene, 2.8, 0, 3.9); KYBL.root.visible = PT.root.visible;
 const SMETI = [];
 { const r = mulberry(91);

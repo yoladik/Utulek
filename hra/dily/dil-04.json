@@ -109,5 +109,14 @@
       "popis": "Paťo – plat uklízeče",
       "castka": 2000
     }
+  ],
+  "personal": [
+    {
+      "jmeno": "Paťo",
+      "role": "uklízeč",
+      "plat": 2000,
+      "od_dilu": 5,
+      "zdroj": "divák z Instagramu, ušanka"
+    }
   ]
 }

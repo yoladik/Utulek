@@ -655,6 +655,17 @@ def cmd_dil(pr, args):
     # 7) stavby z fronty
     zaplat_frontu(pr, stav, zaznam)
 
+    # 7a) nový personál z dílu ("personal": [{"jmeno","role","plat","od_dilu"}])
+    for os_ in dil.get("personal", []):
+        if not any(x["jmeno"] == os_["jmeno"] for x in stav.setdefault("personal", [])):
+            stav["personal"].append(os_); zaznam.append(f"👷 Nový {os_['role']}: {os_['jmeno']} (plat {kc(os_['plat'])} za díl)")
+
+    # 7b) personál (uklízeč Paťo…) – plat každý díl, od dílu uvedeného v "od_dilu"
+    for os_ in stav.get("personal", []):
+        if cislo >= os_.get("od_dilu", 0):
+            stav["kasa"] -= os_["plat"]
+            zaznam.append(f"  - {os_['jmeno']} ({os_['role']}) – plat: {kc(os_['plat'])}")
+
     # 8) drobné výdaje dílu (granule, pelíšky…) – ručně v dil-XX.json: "vydaje": [{"popis": "...", "castka": 2000}]
     for v in dil.get("vydaje", []):
         stav["kasa"] -= v["castka"]
