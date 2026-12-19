@@ -143,6 +143,12 @@
       "cena": 15000,
       "kapacita": 0,
       "popis": "stromeček s ozdobami a dárky pro všechna zvířata"
+    },
+    "bouda_ferda": {
+      "nazev": "Nová bouda pro Ferdu",
+      "cena": 15000,
+      "kapacita": 0,
+      "popis": "nová zateplená bouda pro Ferdu (stará je rozpadlá)"
     }
   },
   "druhy": {

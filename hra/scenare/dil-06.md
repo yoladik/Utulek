@@ -5,7 +5,7 @@ Hlasování **A 55 % : B 45 %** (YT A69 B53, TT A4 B4, IG A5 B6) → **krb** (40
 Nastěhovalo se 6 (veterina 7 000 Kč), z toho 4 na památku: **zlatý retrívr Sandy** (@Lucie-m7c), **kocour Max** (@petr78931),
 **černá fenka Dydynka** (@Ríša_a_Ruda), **basetka Bella** (@KateřinaKoutskáLadyKate83), **morče Timmy** (@Jan-c8y),
 z TikToku **Vivi a Utara** (Kristýna Šímová, na památku). Paťo −2 000 Kč. **V kase zbylo 52 010 Kč.**
-Nová volba: **A = terárium pro želvy** (120 000 Kč, velký cíl) · **B = vánoční stromeček a dárky** (15 000 Kč).
+Nová volba: **A = terárium pro želvy** (120 000 Kč, velký cíl) · **B = nová bouda pro Ferdu** (15 000 Kč). Vánoční stromeček a dárky až příští díl.
 
 ## HONZA
 01 *(nadšeně)* Lidi… osmdesát šest tisíc! Děkuju!
@@ -24,7 +24,7 @@ Nová volba: **A = terárium pro želvy** (120 000 Kč, velký cíl) · **B = v�
 
 ## HONZA
 *(ceník – hlas z dílu 1)*
-09 *(do kamery)* A teď hlasujte! Áčko: terárium pro želvy. Béčko: vánoční stromeček a dárky pro zvířátka. Napište jenom jedno písmeno!
+09 *(do kamery)* A teď hlasujte! Áčko: terárium pro želvy. Béčko: nová bouda pro Ferdu. Napište jenom jedno písmeno!
 10-YT *(tajemně)* A do komentářů napište, jaký zvíře byste chtěli bejt. Příště losujeme znova!
 10-TT *(tajemně)* A jestli chcete bydlet v útulku… mrkněte do profilu!
 11 *(unaveně)* Ferdo… to není tvůj koberec.
@@ -33,5 +33,5 @@ Nová volba: **A = terárium pro želvy** (120 000 Kč, velký cíl) · **B = v�
 Obraz: 01 kasa, mince · 02 krb vzadu uprostřed (oheň se rozhoří), odečty −40 000 krb, −82 000 klece, průjezd novými klecemi ·
 03–04 nováčci naskakují v klecích (Timmy, Sandy, Max, Dydynka, Bella, Vivi a Utara), u památkových svíčka/srdíčko, fotky na římse ·
 05–06 Ferda doběhne ke krbu a rozvalí se na koberečku, natáhne tlapky · 07 bubliny kůň/želva + razítko „ŠETŘÍME!“ ·
-08 starosta u krbu, hasicí přístroj vystříkne dozadu (pauza `pssst`), starosta celý bílý · ceník · 09 karty A TERÁRIUM / B STROMEČEK ·
+08 starosta u krbu, hasicí přístroj vystříkne dozadu (pauza `pssst`), starosta celý bílý · ceník · 09 karty A TERÁRIUM / B BOUDA PRO FERDU ·
 11 Ferda chrápe na koberečku, oheň praská.
