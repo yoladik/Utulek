@@ -1,0 +1,232 @@
+{
+  "kasa": 105740.0,
+  "stavby": {
+    "kotce": 3,
+    "vybeh": 2,
+    "veterina": 0,
+    "budova": 4
+  },
+  "projekty": [],
+  "zvirata": [
+    {
+      "jmeno": "Ferda",
+      "druh": "pes",
+      "od_dilu": 0,
+      "poznamka": "14 let, slepý na jedno oko, nejrychlejší pes v okrese",
+      "neadoptovatelny": true,
+      "bydli": "bouda"
+    },
+    {
+      "jmeno": "@lenkaslezakova3136",
+      "druh": "kocka",
+      "od_dilu": 1,
+      "autor": "@lenkaslezakova3136"
+    },
+    {
+      "jmeno": "@studio_kammi4573",
+      "druh": "kocka",
+      "od_dilu": 1,
+      "autor": "@studio_kammi4573"
+    },
+    {
+      "jmeno": "@KlaudiaBestSMP",
+      "druh": "kralik",
+      "od_dilu": 1,
+      "autor": "@KlaudiaBestSMP"
+    },
+    {
+      "jmeno": "@Martin-n6x4p",
+      "druh": "pes",
+      "od_dilu": 1,
+      "autor": "@Martin-n6x4p"
+    },
+    {
+      "jmeno": "@LOSThamster11",
+      "druh": "pes",
+      "od_dilu": 1,
+      "autor": "@LOSThamster11",
+      "prezdivka": "Patrik",
+      "vlajka": "sk"
+    },
+    {
+      "jmeno": "@ValenCzech",
+      "druh": "liska",
+      "od_dilu": 1,
+      "autor": "@ValenCzech"
+    },
+    {
+      "jmeno": "@tmatias250",
+      "druh": "kralik",
+      "od_dilu": 2,
+      "autor": "@tmatias250",
+      "prezdivka": "Patrik Kapustička",
+      "platforma": "tiktok"
+    },
+    {
+      "jmeno": "@a_eberhartovaaa",
+      "druh": "kocka",
+      "od_dilu": 2,
+      "autor": "@a_eberhartovaaa",
+      "barva": "oranzova",
+      "platforma": "instagram"
+    },
+    {
+      "jmeno": "@kukirin_driver",
+      "druh": "pes",
+      "od_dilu": 2,
+      "autor": "@kukirin_driver",
+      "poznamka": "jorkšír, na památku pejska, co mu umřel",
+      "prezdivka": "Tomas",
+      "platforma": "tiktok"
+    },
+    {
+      "jmeno": "@lenkagaviotaholubova4829",
+      "druh": "krecek",
+      "od_dilu": 2,
+      "autor": "@lenkagaviotaholubova4829",
+      "prezdivka": "Aleš",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Monster-z6p",
+      "druh": "kralik",
+      "od_dilu": 2,
+      "autor": "@Monster-z6p",
+      "prezdivka": "Ráš",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@SamuelZuskin",
+      "druh": "pes",
+      "od_dilu": 2,
+      "autor": "@SamuelZuskin",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@janamacikova7541",
+      "druh": "surikata",
+      "od_dilu": 2,
+      "autor": "@janamacikova7541",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@NatalieAnniePíšťková",
+      "druh": "morce",
+      "od_dilu": 2,
+      "autor": "@NatalieAnniePíšťková",
+      "prezdivka": "Bublina",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@SKJundrov20",
+      "druh": "pes",
+      "od_dilu": 3,
+      "autor": "@SKJundrov20",
+      "prezdivka": "Attila",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@MoniHr-k4p",
+      "druh": "fretka",
+      "od_dilu": 3,
+      "autor": "@MoniHr-k4p",
+      "prezdivka": "Lili",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Lucie-n7j",
+      "druh": "krecek",
+      "od_dilu": 3,
+      "autor": "@Lucie-n7j",
+      "prezdivka": "Lumpík",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@radekvejda137",
+      "druh": "kocka",
+      "od_dilu": 3,
+      "autor": "@radekvejda137",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@gubby-gu",
+      "druh": "pes",
+      "od_dilu": 4,
+      "autor": "@gubby-gu",
+      "prezdivka": "Štěňátko",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@stanislavpruzinec4071",
+      "druh": "krecek",
+      "od_dilu": 4,
+      "autor": "@stanislavpruzinec4071",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@laurielka_1",
+      "druh": "kralik",
+      "od_dilu": 4,
+      "autor": "@laurielka_1",
+      "prezdivka": "Affi",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Kubi_cola",
+      "druh": "pes",
+      "od_dilu": 4,
+      "autor": "@Kubi_cola",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Adax775",
+      "druh": "morce",
+      "od_dilu": 4,
+      "autor": "@Adax775",
+      "prezdivka": "Midy",
+      "platforma": "youtube"
+    }
+  ],
+  "fronta": [],
+  "odehrane_dily": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "historie": [
+    {
+      "dil": 1,
+      "kasa": 1080.0,
+      "prijem": 31880.0,
+      "vitez": "A"
+    },
+    {
+      "dil": 2,
+      "kasa": 74520.0,
+      "prijem": 157010.0,
+      "vitez": "A"
+    },
+    {
+      "dil": 3,
+      "kasa": 116790.0,
+      "prijem": 128000.0,
+      "vitez": "B"
+    },
+    {
+      "dil": 4,
+      "kasa": 105740.0,
+      "prijem": 83320.0,
+      "vitez": "A"
+    }
+  ],
+  "personal": [
+    {
+      "jmeno": "Paťo",
+      "role": "uklízeč",
+      "plat": 2000,
+      "od_dilu": 5,
+      "zdroj": "divák z Instagramu, ušanka"
+    }
+  ]
+}

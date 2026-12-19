@@ -35,12 +35,17 @@ const ROZBITE = STAV ? STAV.stavby.budova < 3
 const ZDI_ROZBITE = STAV ? STAV.stavby.budova < 4 : ROZBITE;    // budova 3 = nová podlaha, zdi se opravují až na 4
 const KLECE_ROZBITE = STAV ? STAV.stavby.kotce <= 1 : ROZBITE;     // klece úroveň 1 = malé rozbité
 const ZATEKA = STAV ? STAV.stavby.budova < 2 : true;              // budova 2 = opravená střecha, už nekape
+// počet klecí podle úrovně (4 místa na úroveň); od 16 klecí je místnost větší (širší a hlubší) a vzadu uprostřed krb
+const POCET_KLECI = STAV ? Math.max(4, Math.min(16, STAV.stavby.kotce * 4)) : 4;
+const VELKA = POCET_KLECI > 12;
+const XW = VELKA ? 7 : 6, ZF = VELKA ? 8 : 6;                     // vnitřní polovina šířky, přední okraj místnosti
+const KRB = !!(STAV && (STAV.projekty || []).includes('krb'));
 const volneMisto = (x, z) => Math.hypot(x - 0.7, z - 2.6) < 1.3 || Math.hypot(x + 0.9, z - 3.3) < 1.1;   // Honza a Ferda
 
 // --- podlaha: dlaždice, pár prasklých
-if (ROZBITE) box(scene, 12, 0.1, 11, '#6f665a', 0, -0.13, 0.5, 0, 0, 0, { obrys: false });   // beton pod dlažbou
-for (let ix = -6; ix < 6; ix++) {
-  for (let iz = -5; iz < 6; iz++) {
+if (ROZBITE) box(scene, 2 * XW, 0.1, ZF + 5, '#6f665a', 0, -0.13, (ZF - 5) / 2, 0, 0, 0, { obrys: false });   // beton pod dlažbou
+for (let ix = -XW; ix < XW; ix++) {
+  for (let iz = -5; iz < ZF; iz++) {
     const svetla = (ix + iz) % 2 === 0;
     let c = svetla ? '#ece0c8' : '#d8c6a4';
     if (!ROZBITE) {
@@ -83,10 +88,10 @@ if (ROZBITE) {
 
 // --- zdi: zadní a levá, spodní pruh tmavší, oprýskaná omítka
 const zed = ZDI_ROZBITE ? '#a9c6b8' : '#bfe0d4', pruh = ZDI_ROZBITE ? '#7da897' : '#8fc2b0';
-box(scene, 12, 4.4, 0.3, zed, 0, 2.2, -5.15);
-box(scene, 12, 1.1, 0.06, pruh, 0, 0.55, -4.98, 0, 0, 0, { obrys: false });
-box(scene, 0.3, 4.4, 11, zed, -6.15, 2.2, 0.5);
-box(scene, 0.06, 1.1, 11, pruh, -5.98, 0.55, 0.5, 0, 0, 0, { obrys: false });
+box(scene, 2 * XW, 4.4, 0.3, zed, 0, 2.2, -5.15);
+box(scene, 2 * XW, 1.1, 0.06, pruh, 0, 0.55, -4.98, 0, 0, 0, { obrys: false });
+box(scene, 0.3, 4.4, ZF + 5, zed, -XW - 0.15, 2.2, (ZF - 5) / 2);
+box(scene, 0.06, 1.1, ZF + 5, pruh, -XW + 0.02, 0.55, (ZF - 5) / 2, 0, 0, 0, { obrys: false });
 for (const [x, y, w, h] of [[-4.6, 3.8, 1.0, 0.5], [2.9, 3.9, 0.7, 0.4], [5.2, 2.9, 0.6, 0.8]]) box(scene, w, h, 0.04, '#e9e2cf', x, y, -4.98, 0, 0, 0, { obrys: false });
 box(scene, 0.06, 1.2, 0.04, '#7a8f86', 0.4, 3.6, -4.97, 0, 0, 0.5, { obrys: false });   // praskliny
 box(scene, 0.06, 0.8, 0.04, '#7a8f86', 0.75, 3.05, -4.97, 0, 0, -0.4, { obrys: false });
@@ -159,9 +164,10 @@ if (ZDI_ROZBITE) {
 }
 
 // okno na levé zdi + sluneční paprsek
-box(scene, 0.12, 1.5, 1.8, '#9fd6f5', -5.97, 2.7, 0.6);
-box(scene, 0.16, 0.12, 2.0, '#ffffff', -5.95, 1.9, 0.6);
-box(scene, 0.16, 1.6, 0.1, '#ffffff', -5.95, 2.7, 0.6);
+const OKNO_Z = VELKA ? 1.95 : 0.6;                                   // okno mezi klecemi (nad nimi)
+box(scene, 0.12, 1.5, 1.8, '#9fd6f5', -XW + 0.03, 2.7, OKNO_Z);
+box(scene, 0.16, 0.12, 2.0, '#ffffff', -XW + 0.05, 1.9, OKNO_Z);
+box(scene, 0.16, 1.6, 0.1, '#ffffff', -XW + 0.05, 2.7, OKNO_Z);
 if (ZDI_ROZBITE) {
   box(scene, 0.05, 0.7, 0.9, '#2b3a44', -5.9, 3.0, 0.15, 0.3, 0, 0, { obrys: false });                // vytlučené sklo
   box(scene, 0.1, 0.2, 2.2, '#8a6a45', -5.85, 2.9, 0.6, 0.5, 0, 0);                                    // zatlučené prkny křížem
@@ -217,8 +223,7 @@ function kotec(x, z, jmeno, volny = false, ry = 0, sirka = 2.2) {
   kotce.push({ k, cedule, sirka });
   return k;
 }
-// počet klecí podle úrovně (4 místa na úroveň): 4 u zadní zdi, od úrovně 2 pět vzadu + tři u levé zdi
-const POCET_KLECI = STAV ? Math.max(4, Math.min(12, STAV.stavby.kotce * 4)) : 4;
+// rozmístění: 4 u zadní zdi; 8 = pět vzadu + tři vlevo; 12 = šest vzadu + 3 + 3; 16 = 3 + krb + 3 vzadu, 5 + 5 po stranách
 if (POCET_KLECI <= 4) {
   kotec(-3.5, -3.9, 'BOBÍK');
   kotec(-1.1, -3.9, 'MICKA');
@@ -227,12 +232,59 @@ if (POCET_KLECI <= 4) {
 } else if (POCET_KLECI <= 8) {
   for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) kotec(x, -3.9, '');
   for (const z of [-1.6, 0.7, 3.0]) kotec(-5.05, z, '', false, Math.PI / 2);
+} else if (VELKA) {                        // 16 klecí: větší místnost, vzadu uprostřed krb
+  for (const x of [-6.0, -4.2, -2.4, 2.4, 4.2, 6.0]) kotec(x, -3.9, '', false, 0, 1.75);
+  for (const z of [-0.9, 1.0, 2.9, 4.8, 6.7]) kotec(-XW + 0.95, z, '', false, Math.PI / 2, 1.8);
+  for (const z of [-0.9, 1.0, 2.9, 4.8, 6.7]) kotec(XW - 0.95, z, '', false, -Math.PI / 2, 1.8);
+  box(scene, 0.3, 4.4, ZF + 5, ZDI_ROZBITE ? '#a9c6b8' : '#bfe0d4', XW + 0.15, 2.2, (ZF - 5) / 2);
+  box(scene, 0.06, 1.1, ZF + 5, ZDI_ROZBITE ? '#7da897' : '#8fc2b0', XW - 0.02, 0.55, (ZF - 5) / 2, 0, 0, 0, { obrys: false });
 } else {                                   // 12 klecí: 6 užších u zadní zdi, 3 u levé, 3 u pravé (nová zeď)
   for (const x of [-4.65, -2.79, -0.93, 0.93, 2.79, 4.65]) kotec(x, -3.9, '', false, 0, 1.8);
   for (const z of [-0.8, 1.45, 3.7]) kotec(-5.05, z, '', false, Math.PI / 2, 2.0);       // boční klece dál od rohů, ať jdou otevřít
   for (const z of [-0.8, 1.45, 3.7]) kotec(5.05, z, '', false, -Math.PI / 2, 2.0);
   box(scene, 0.3, 4.4, 11, ZDI_ROZBITE ? '#a9c6b8' : '#bfe0d4', 6.15, 2.2, 0.5);
   box(scene, 0.06, 1.1, 11, ZDI_ROZBITE ? '#7da897' : '#8fc2b0', 5.98, 0.55, 0.5, 0, 0, 0, { obrys: false });
+}
+
+// --- krb (vyhrál v hlasování dílu 5): kamenný, uprostřed zadní zdi, oheň plápolá, před ním kobereček
+const OHEN = [];
+let krbSvetlo = null, krbSkupina = null;
+if (KRB) {
+  const g = krbSkupina = group(scene, 0, 0, -4.55);
+  const kamen = ['#b9b1a4', '#a79f92', '#c7c0b4', '#9d9588'];
+  const r = mulberry(303);
+  box(g, 2.7, 0.25, 1.3, '#8f877b', 0, 0.12, 0.25);                                   // podstavec
+  for (let y = 0.25; y < 1.95; y += 0.34) for (let x = -1.2; x <= 1.21; x += 0.48) {   // kamenné obložení
+    const pres = Math.floor(y / 0.34) % 2 ? 0.24 : 0;
+    const xx = x + pres; if (xx > 1.25) continue;
+    if (Math.abs(xx) < 0.6 && y < 1.3) continue;                                        // otvor
+    box(g, 0.46, 0.32, 0.75, kamen[Math.floor(r() * 4)], xx, y + 0.16, 0.12, 0, 0, 0, { obrys: false });
+  }
+  box(g, 1.3, 1.1, 0.3, '#2b2320', 0, 0.8, -0.12, 0, 0, 0, { obrys: false });           // černý vnitřek
+  box(g, 3.0, 0.16, 0.95, '#7a4a28', 0, 2.03, 0.2);                                    // dřevěná římsa
+  box(g, 1.5, 2.4, 0.6, '#b3aa9c', 0, 3.3, -0.1);                                      // komín do stropu
+  for (let y = 2.3; y < 4.4; y += 0.36) box(g, 1.52, 0.03, 0.62, '#a79f92', 0, y, -0.1, 0, 0, 0, { obrys: false, stin: false });
+  // polena
+  box(g, 0.9, 0.16, 0.16, '#6b4226', 0, 0.34, 0.35, 0, 0.3, 0);
+  box(g, 0.9, 0.16, 0.16, '#5a3620', 0, 0.34, 0.35, 0, -0.3, 0);
+  // plameny (kostky, které se mihotají)
+  const barvy = ['#ff7a1a', '#ffb02e', '#ffd84a', '#ff5a1f'];
+  for (let i = 0; i < 9; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.2), new THREE.MeshStandardMaterial({ color: barvy[i % 4], emissive: barvy[i % 4], emissiveIntensity: 1.6 }));
+    m.position.set(-0.36 + (i % 5) * 0.18 + (i > 4 ? 0.09 : 0), 0.55, 0.38 + (i > 4 ? -0.1 : 0)); g.add(m);
+    OHEN.push({ m, f: r() * 6.28, y0: 0.55 + (i > 4 ? 0.12 : 0) });
+  }
+  // na římse: fotky zvířat na památku a svíčka
+  box(g, 0.32, 0.4, 0.05, '#f2e6c9', -0.9, 2.33, 0.35, -0.12, 0, 0);
+  box(g, 0.24, 0.3, 0.02, '#8fb7d9', -0.9, 2.34, 0.385, -0.12, 0, 0, { obrys: false });
+  box(g, 0.32, 0.4, 0.05, '#f2e6c9', 0.85, 2.33, 0.35, -0.12, 0, 0);
+  box(g, 0.24, 0.3, 0.02, '#e6b98f', 0.85, 2.34, 0.385, -0.12, 0, 0, { obrys: false });
+  box(g, 0.09, 0.22, 0.09, '#fff6dc', 0.3, 2.22, 0.35);
+  // kobereček před krbem
+  box(scene, 2.4, 0.03, 1.4, '#c0392b', 0, 0.02, -2.35, 0, 0, 0, { obrys: false });
+  box(scene, 2.0, 0.035, 1.0, '#e9b44c', 0, 0.025, -2.35, 0, 0, 0, { obrys: false });
+  krbSvetlo = new THREE.PointLight('#ff9a3c', 6, 7, 2);
+  krbSvetlo.position.set(0, 0.9, -3.6); scene.add(krbSvetlo);
 }
 
 // zvířata v kotcích
@@ -752,6 +804,11 @@ export function pose(t) {
   lampa.rotation.z = Math.sin(t * 1.8) * 0.08;
   const blik = (Math.sin(t * 23) > 0.93 || Math.sin(t * 7.3) > 0.97) ? 0.25 : 1;
   zarovka.intensity = 14 * blik;
+  for (const o of OHEN) {                                            // oheň v krbu plápolá
+    const s = 0.75 + 0.35 * Math.sin(t * 11 + o.f) + 0.15 * Math.sin(t * 23 + o.f * 2);
+    o.m.scale.set(0.9 + 0.2 * Math.sin(t * 7 + o.f), s * 1.6, 0.9); o.m.position.y = o.y0 + s * 0.12;
+  }
+  if (krbSvetlo) krbSvetlo.intensity = 6 + Math.sin(t * 13) * 1.2 + Math.sin(t * 29) * 0.6;
   banka.material.emissiveIntensity = 2 * blik;
   if (AKCE) return;
   // kamera

@@ -117,5 +117,16 @@
       "od_dilu": 5,
       "zdroj": "divák z Instagramu, ušanka"
     }
+  ],
+  "zvirata_navic": [
+    {
+      "jmeno": "Vivi a Utara",
+      "autor": "Kristýna Šímová Valenčinová",
+      "druh": "krecek",
+      "platforma": "tiktok",
+      "text": "prosím (fotka Vivi a Utara, na památku)",
+      "prezdivka": "Vivi a Utara",
+      "poznamka": "na památku, z TikToku, dva křečci v jedné kleci"
+    }
   ]
 }

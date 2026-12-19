@@ -1,12 +1,14 @@
 {
-  "kasa": 105740.0,
+  "kasa": 52010.0,
   "stavby": {
-    "kotce": 3,
+    "kotce": 4,
     "vybeh": 2,
     "veterina": 0,
     "budova": 4
   },
-  "projekty": [],
+  "projekty": [
+    "krb"
+  ],
   "zvirata": [
     {
       "jmeno": "Ferda",
@@ -185,6 +187,59 @@
       "autor": "@Adax775",
       "prezdivka": "Midy",
       "platforma": "youtube"
+    },
+    {
+      "jmeno": "Vivi a Utara",
+      "druh": "krecek",
+      "od_dilu": 5,
+      "autor": "Kristýna Šímová Valenčinová",
+      "poznamka": "na památku, z TikToku, dva křečci v jedné kleci",
+      "prezdivka": "Vivi a Utara",
+      "platforma": "tiktok"
+    },
+    {
+      "jmeno": "@Lucie-m7c",
+      "druh": "pes",
+      "od_dilu": 5,
+      "autor": "@Lucie-m7c",
+      "poznamka": "na památku, zlatý retrívr",
+      "prezdivka": "Sandy",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@petr78931",
+      "druh": "kocka",
+      "od_dilu": 5,
+      "autor": "@petr78931",
+      "poznamka": "na památku, kocour",
+      "prezdivka": "Max",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Ríša_a_Ruda",
+      "druh": "pes",
+      "od_dilu": 5,
+      "autor": "@Ríša_a_Ruda",
+      "poznamka": "na památku, černá fenka",
+      "prezdivka": "Dydynka",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@KateřinaKoutskáLadyKate83",
+      "druh": "pes",
+      "od_dilu": 5,
+      "autor": "@KateřinaKoutskáLadyKate83",
+      "poznamka": "na památku, baset",
+      "prezdivka": "Bella",
+      "platforma": "youtube"
+    },
+    {
+      "jmeno": "@Jan-c8y",
+      "druh": "morce",
+      "od_dilu": 5,
+      "autor": "@Jan-c8y",
+      "prezdivka": "Timmy",
+      "platforma": "youtube"
     }
   ],
   "fronta": [],
@@ -192,7 +247,8 @@
     1,
     2,
     3,
-    4
+    4,
+    5
   ],
   "historie": [
     {
@@ -217,6 +273,12 @@
       "dil": 4,
       "kasa": 105740.0,
       "prijem": 83320.0,
+      "vitez": "A"
+    },
+    {
+      "dil": 5,
+      "kasa": 52010.0,
+      "prijem": 86080.0,
       "vitez": "A"
     }
   ],

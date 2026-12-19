@@ -1,0 +1,132 @@
+{
+  "dil": 5,
+  "kasa_pred": 105740.0,
+  "prijem": 86080.0,
+  "prijem_po_platformach": {
+    "youtube": 55280.0,
+    "tiktok": 21480.0,
+    "instagram": 9320.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 8810.0,
+  "pohromy": 0,
+  "kasa_po": 52010.0,
+  "hlasovani": {
+    "po_platformach": {
+      "youtube": {
+        "A": 69,
+        "B": 53
+      },
+      "tiktok": {
+        "A": 4,
+        "B": 4
+      },
+      "instagram": {
+        "A": 5,
+        "B": 6
+      }
+    },
+    "vazene": {
+      "A": 78,
+      "B": 63
+    },
+    "procenta": {
+      "A": 55,
+      "B": 45
+    },
+    "vitez": "A",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "krb",
+        "popis": "krb"
+      },
+      "B": {
+        "id": "pelisky",
+        "popis": "nové pelíšky a deky"
+      }
+    },
+    "volba_id": "krb"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo A (krb) – většinou, 55 % : 45 %",
+    "+ Do stavby: Krb za 40 000 Kč",
+    "+ Do stavby: Klece 4/10 za 82 000 Kč",
+    "🔨 Hotovo: Krb",
+    "🔨 Hotovo: Klece 4/10",
+    "✓ Nastěhoval se Vivi a Utara (křeček), vstupní prohlídka 400 Kč",
+    "✓ Nastěhoval se @Lucie-m7c (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @petr78931 (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @Ríša_a_Ruda (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @KateřinaKoutskáLadyKate83 (pes), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @Jan-c8y (morče), vstupní prohlídka 600 Kč",
+    "  - Paťo (uklízeč) – plat: 2 000 Kč"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "Vivi a Utara",
+      "autor": "Kristýna Šímová Valenčinová",
+      "druh": "krecek",
+      "platforma": "tiktok",
+      "text": "prosím (fotka Vivi a Utara, na památku)",
+      "prezdivka": "Vivi a Utara",
+      "poznamka": "na památku, z TikToku, dva křečci v jedné kleci"
+    },
+    {
+      "jmeno": "@Lucie-m7c",
+      "autor": "@Lucie-m7c",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Prosím zlatýho retrívra jménem Sandy to byl můj pes už je v nebi",
+      "prezdivka": "Sandy",
+      "poznamka": "na památku, zlatý retrívr"
+    },
+    {
+      "jmeno": "@petr78931",
+      "autor": "@petr78931",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Prosím kocoura Maxe zemřel mi prosimmmmmm na pamatku",
+      "prezdivka": "Max",
+      "poznamka": "na památku, kocour"
+    },
+    {
+      "jmeno": "@Ríša_a_Ruda",
+      "autor": "@Ríša_a_Ruda",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "Černého pejska na památku 😢 a je to dydynka",
+      "prezdivka": "Dydynka",
+      "poznamka": "na památku, černá fenka"
+    },
+    {
+      "jmeno": "@KateřinaKoutskáLadyKate83",
+      "autor": "@KateřinaKoutskáLadyKate83",
+      "druh": "pes",
+      "platforma": "youtube",
+      "text": "B a prosím pejska basetku Bellu(byl to náš pejsek😢",
+      "prezdivka": "Bella",
+      "poznamka": "na památku, baset"
+    },
+    {
+      "jmeno": "@Jan-c8y",
+      "autor": "@Jan-c8y",
+      "druh": "morce",
+      "platforma": "youtube",
+      "text": "Pls morče timmy😊😊. A",
+      "prezdivka": "Timmy"
+    }
+  ],
+  "nesplnena_prani": [],
+  "ukazatele": {
+    "Klece": 4,
+    "Výběh": 2,
+    "Veterina": 0,
+    "Budova": 4,
+    "Obyvatelé": 10
+  },
+  "pocet_zvirat": 30,
+  "rozestaveno": []
+}

@@ -538,6 +538,10 @@ export const VZHLEDY = {
   '@a_eberhartovaaa': { telo: '#f0a04b', prouzek: '#c9752a' },                         // oranžová kočka
   '@radekvejda137': { telo: '#6f93d6', prouzek: '#4f73b8' },                           // modrá kočka
   '@gubby-gu': { telo: '#f2d9a8', tmava: '#c98a4b', cumak: '#fff4e0', usi: 'svesene', obojek: '#46c25a', velikost: 0.6 },   // štěňátko
+  '@Lucie-m7c': { telo: '#f2cf7a', tmava: '#d9a94a', cumak: '#fff2cf', usi: 'svesene', obojek: '#e5484d', velikost: 1.08 },   // zlatý retrívr Sandy (na památku)
+  '@Ríša_a_Ruda': { telo: '#2b2b2e', tmava: '#2b2b2e', cumak: '#5a5a60', usi: 'svesene', obojek: '#ff6fae', velikost: 0.85 },   // černá fenka Dydynka (na památku)
+  '@KateřinaKoutskáLadyKate83': { telo: '#f4efe6', tmava: '#8a4f24', hlavaBarva: '#a8642e', cumak: '#ffffff', usi: 'svesene', sedlo: '#2b2420', obojek: '#3f8fe6', meritko: [0.95, 0.7, 1.2] },   // basetka Bella (na památku)
+  '@petr78931': { telo: '#8d8f96', prouzek: '#5d5f66' },                              // kocour Max (na památku)
   '@Kubi_cola': { telo: '#ffffff', tmava: '#2b2b2e', cumak: '#ffffff', usi: 'stojate', skvrny: [[0.32, 0.78, 0.1], [-0.32, 0.7, -0.2], [0.1, 0.99, -0.25]], obojek: '#8a4fe0' },   // pes od Kubiho
 };
 
