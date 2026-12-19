@@ -137,6 +137,12 @@
       "cena": 12000,
       "kapacita": 0,
       "popis": "nové pelíšky a deky pro všechna zvířata"
+    },
+    "stromecek": {
+      "nazev": "Vánoční stromeček a dárky",
+      "cena": 15000,
+      "kapacita": 0,
+      "popis": "stromeček s ozdobami a dárky pro všechna zvířata"
     }
   },
   "druhy": {
