@@ -136,6 +136,9 @@ HUD `cenik` (zkopírovat z `dil-05-strih.json`), záběr `vnitrek/cenik`, těsn�
 - vidIQ: free plán – šetřit (díl ~25 kreditů jen YT+TT). TT/IG účty do vidIQ připojené nejsou.
 - Větev `claude/confident-hawking-c54ovd`, každou změnu commit + push.
 
+## Přepis konverzace (díly 1–5)
+`poznamky/konverzace-dil-1-5.md` (čitelné, bez obrázků) a `poznamky/konverzace-dil-1-5.jsonl.gz` (úplný záznam bez obrázků) – když je potřeba dohledat, co se kdy rozhodlo.
+
 ## Referenční obrázky (`reference/aktualni/`)
 `01-venku-budova-po-dilu-04` (budova s novými okny, výběh, bouda), `02-vnitrek-shora-12-klici`, `03–05-klece-*`
 (zadní, levá, pravá zeď s obyvateli), `06-vnitrek-honza-pato-ferda`, `07-vybeh`, `08-pato-uklizec`, `09-honza-ferda`,
