@@ -610,6 +610,22 @@ const PENA = group(ST.root);                                         // bílá p
 PENA.visible = false;
 const SPREJ = [];
 for (let i = 0; i < 22; i++) { const m = box(scene, 0.16, 0.16, 0.16, '#ffffff', 0, -5, 0, i, i * 2, 0, { obrys: false, stin: false }); SPREJ.push(m); }
+// Santův převlek pro starostu (o Vánocích): červený kabát s bílým lemem, vousy, čepice
+let SANTA = null;
+if (VANOCE) {
+  const g = SANTA = group(ST.root);
+  box(g, 1.33, 1.2, 0.93, '#d3302b', 0, 1.5, 0);                                  // kabát přes pupek
+  box(g, 1.36, 0.16, 0.96, '#ffffff', 0, 0.95, 0);                                // bílý lem dole
+  box(g, 0.16, 1.15, 0.05, '#ffffff', 0, 1.5, 0.48);                              // lem uprostřed
+  box(g, 1.36, 0.14, 0.96, '#2b2320', 0, 1.25, 0);                                // pásek
+  box(g, 0.26, 0.2, 0.05, '#f5b82e', 0, 1.25, 0.49);                              // přezka
+  for (const r of [ST.rukaL, ST.rukaP]) { box(r, 0.36, 0.8, 0.4, '#d3302b', 0, -0.35, 0); box(r, 0.38, 0.12, 0.42, '#ffffff', 0, -0.72, 0); }
+  box(ST.hlava, 0.9, 0.42, 0.18, '#ffffff', 0, 0.18, 0.47);                       // vousy
+  box(ST.hlava, 0.7, 0.22, 0.14, '#ffffff', 0, -0.08, 0.45);
+  const c = group(ST.hlava, 0, 0.98, 0, 0, 0, -0.2);                             // čepice
+  box(c, 1.08, 0.18, 0.98, '#ffffff', 0, 0, 0); box(c, 0.85, 0.4, 0.78, '#d3302b', 0, 0.27, -0.02);
+  box(c, 0.45, 0.32, 0.42, '#d3302b', 0.2, 0.55, -0.06, 0, 0, -0.5); box(c, 0.24, 0.24, 0.24, '#ffffff', 0.42, 0.68, -0.08);
+}
 const SAZE = [];
 for (let i = 0; i < 18; i++) { const m = box(scene, 0.3, 0.3, 0.3, '#2b2622', 0, -5, 0, i, i * 2, 0, { obrys: false, stin: false }); SAZE.push(m); }
 const T_BUM = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'bum') || {}).od ?? null) : null;
@@ -874,7 +890,9 @@ function planPose(t) {
     nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
     if (!ST.cerny && po > 0) {                                                  // saze: všechno ztmavne (oči zůstanou bílé)
       ST.cerny = true;
-      ST.root.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material = o.material.clone(); const c = o.material.color; if (c.r + c.g + c.b < 2.9) c.multiplyScalar(0.22); } });
+      ST.root.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material = o.material.clone(); o.material.color.multiplyScalar(VANOCE ? 0.5 : 0.22); } });
+      const r = mulberry(66);                                                  // černé šmouhy od sazí
+      for (let i = 0; i < 14; i++) box(i < 6 ? ST.hlava : ST.root, 0.2 + r() * 0.2, 0.15 + r() * 0.15, 0.05, '#1d1a18', (r() - 0.5) * 0.9, i < 6 ? 0.2 + r() * 0.8 : 0.9 + r() * 1.2, i < 6 ? 0.5 : 0.5, 0, 0, r(), { obrys: false, stin: false });
     }
     ST.desky.visible = false;
     if (po > 0.6) { nastavMrknuti(ST.vicka, 0.7); ST.hlava.rotation.z = Math.sin(po * 5) * 0.05; }
