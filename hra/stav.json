@@ -1,5 +1,5 @@
 {
-  "kasa": 52010.0,
+  "kasa": 69040.0,
   "stavby": {
     "kotce": 4,
     "vybeh": 2,
@@ -7,7 +7,8 @@
     "budova": 4
   },
   "projekty": [
-    "krb"
+    "krb",
+    "bouda_ferda"
   ],
   "zvirata": [
     {
@@ -240,6 +241,18 @@
       "autor": "@Jan-c8y",
       "prezdivka": "Timmy",
       "platforma": "youtube"
+    },
+    {
+      "jmeno": "@ZdeněkHejtman-c4h",
+      "druh": "krecek",
+      "od_dilu": 6,
+      "autor": "@ZdeněkHejtman-c4h"
+    },
+    {
+      "jmeno": "@67nonic",
+      "druh": "morce",
+      "od_dilu": 6,
+      "autor": "@67nonic"
     }
   ],
   "fronta": [],
@@ -248,7 +261,8 @@
     2,
     3,
     4,
-    5
+    5,
+    6
   ],
   "historie": [
     {
@@ -280,6 +294,12 @@
       "kasa": 52010.0,
       "prijem": 86080.0,
       "vitez": "A"
+    },
+    {
+      "dil": 6,
+      "kasa": 69040.0,
+      "prijem": 45810.0,
+      "vitez": "B"
     }
   ],
   "personal": [

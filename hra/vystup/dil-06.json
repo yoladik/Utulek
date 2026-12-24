@@ -1,0 +1,160 @@
+{
+  "dil": 6,
+  "kasa_pred": 52010.0,
+  "prijem": 45810.0,
+  "prijem_po_platformach": {
+    "youtube": 24140.0,
+    "tiktok": 16770.0,
+    "instagram": 4900.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 10780.0,
+  "pohromy": 0,
+  "kasa_po": 69040.0,
+  "hlasovani": {
+    "po_platformach": {
+      "youtube": {
+        "A": 38,
+        "B": 36
+      },
+      "tiktok": {
+        "A": 13,
+        "B": 9
+      },
+      "instagram": {
+        "A": 0,
+        "B": 11
+      }
+    },
+    "vazene": {
+      "A": 51,
+      "B": 56
+    },
+    "procenta": {
+      "A": 48,
+      "B": 52
+    },
+    "vitez": "B",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "terarium",
+        "popis": "terárium pro želvy"
+      },
+      "B": {
+        "id": "bouda_ferda",
+        "popis": "nová bouda pro Ferdu"
+      }
+    },
+    "volba_id": "bouda_ferda"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo B (nová bouda pro Ferdu) – většinou, 48 % : 52 %",
+    "+ Do stavby: Nová bouda pro Ferdu za 15 000 Kč",
+    "🔨 Hotovo: Nová bouda pro Ferdu",
+    "✓ Nastěhoval se @ZdeněkHejtman-c4h (křeček), vstupní prohlídka 400 Kč",
+    "✓ Nastěhoval se @67nonic (morče), vstupní prohlídka 600 Kč",
+    "✗ @TomášStrejček-y7o chce být kočka – v Klece není místo (háček do videa)",
+    "✗ @TenPřizdisráč chce být kočka – v Klece není místo (háček do videa)",
+    "✗ @jitkavondrakova7246 chce být kapybara – chybí Stáj (háček do videa)",
+    "  … a dalších 36 nesplněných přání",
+    "  - Paťo (uklízeč) – plat: 2 000 Kč"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "@ZdeněkHejtman-c4h",
+      "autor": "@ZdeněkHejtman-c4h",
+      "druh": "krecek",
+      "text": "A. Křeček Zdeněk"
+    },
+    {
+      "jmeno": "@67nonic",
+      "autor": "@67nonic",
+      "druh": "morce",
+      "text": "Prosím růžové morče Lufi"
+    }
+  ],
+  "nesplnena_prani": [
+    {
+      "jmeno": "@TomášStrejček-y7o",
+      "autor": "@TomášStrejček-y7o",
+      "druh": "kocka",
+      "text": "Kočičku Viktorku",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@TenPřizdisráč",
+      "autor": "@TenPřizdisráč",
+      "druh": "kocka",
+      "text": "Kočička Micinka s jedním očíčkem jako je ta moje prosím píšu si o ní už po třetí ❤🥺",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@jitkavondrakova7246",
+      "autor": "@jitkavondrakova7246",
+      "druh": "kapybara",
+      "text": "A chtěl bych být kapybara",
+      "duvod": "chybí Stáj"
+    },
+    {
+      "jmeno": "@UkuleleStöch",
+      "autor": "@UkuleleStöch",
+      "druh": "pes",
+      "text": "Štěně seba",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@milusevoznakova149",
+      "autor": "@milusevoznakova149",
+      "druh": "had",
+      "text": "Prosím Hada Orinka ❤a odpověd A",
+      "duvod": "chybí Terárium"
+    },
+    {
+      "jmeno": "@ladikkadik3513",
+      "autor": "@ladikkadik3513",
+      "druh": "pes",
+      "text": "A. Pes Hanuš má hnědé fleky",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@luciekovarova4587",
+      "autor": "@luciekovarova4587",
+      "druh": "kocka",
+      "text": "Prosím kočičku jesse",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@Anicka-j4c",
+      "autor": "@Anicka-j4c",
+      "druh": "pes",
+      "text": "Štěně",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@pánfnaf",
+      "autor": "@pánfnaf",
+      "druh": "pes",
+      "text": "Péťu prosím psa",
+      "duvod": "v Klece není místo"
+    },
+    {
+      "jmeno": "@xxDravionx",
+      "autor": "@xxDravionx",
+      "druh": "pes",
+      "text": "Mohl bych prosiiiiim psa edu prosiiim a jestli jo tak mu najdi misto u krbu a jestli ho vyberes je tvuj ale ten pes jmenem eda bude jezevcik a u krku bude mi bilou smouhu❤",
+      "duvod": "v Klece není místo"
+    }
+  ],
+  "ukazatele": {
+    "Klece": 4,
+    "Výběh": 2,
+    "Veterina": 0,
+    "Budova": 4,
+    "Obyvatelé": 10
+  },
+  "pocet_zvirat": 32,
+  "rozestaveno": []
+}
