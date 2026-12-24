@@ -149,6 +149,12 @@
       "cena": 15000,
       "kapacita": 0,
       "popis": "nová zateplená bouda pro Ferdu (stará je rozpadlá)"
+    },
+    "svetla": {
+      "nazev": "Nová světla",
+      "cena": 8000,
+      "kapacita": 0,
+      "popis": "nová světla místo blikající žárovky"
     }
   },
   "druhy": {
