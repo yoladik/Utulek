@@ -15,8 +15,8 @@
   "hlasovani": {
     "po_platformach": {
       "youtube": {
-        "A": 38,
-        "B": 36
+        "A": 40,
+        "B": 35
       },
       "tiktok": {
         "A": 13,
@@ -28,12 +28,12 @@
       }
     },
     "vazene": {
-      "A": 51,
-      "B": 56
+      "A": 53,
+      "B": 55
     },
     "procenta": {
-      "A": 48,
-      "B": 52
+      "A": 49,
+      "B": 51
     },
     "vitez": "B",
     "jak": "většinou",
@@ -50,7 +50,7 @@
     "volba_id": "bouda_ferda"
   },
   "udalosti": [
-    "🗳  Vyhrálo B (nová bouda pro Ferdu) – většinou, 48 % : 52 %",
+    "🗳  Vyhrálo B (nová bouda pro Ferdu) – většinou, 49 % : 51 %",
     "+ Do stavby: Nová bouda pro Ferdu za 15 000 Kč",
     "🔨 Hotovo: Nová bouda pro Ferdu",
     "✓ Nastěhoval se @ZdeněkHejtman-c4h (křeček), vstupní prohlídka 400 Kč",
