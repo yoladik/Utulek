@@ -180,6 +180,11 @@
    "akce": "bouda"
   },
   {
+   "od_repliky": "03b",
+   "scena": "vnitrek",
+   "akce": "krbspi"
+  },
+  {
    "od_repliky": "04",
    "scena": "vnitrek",
    "akce": "prani"

@@ -208,6 +208,12 @@
    "scena": "venku",
    "akce": "bouda",
    "od": 5.03,
+   "do": 11.18
+  },
+  {
+   "scena": "vnitrek",
+   "akce": "krbspi",
+   "od": 11.18,
    "do": 13.65
   },
   {

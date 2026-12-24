@@ -298,6 +298,7 @@ const VANOCE = !!(window.__plan && window.__plan.vanoce) || params.get('vanoce')
 const SVETYLKA = [], CUKROVI = [];
 if (VANOCE) {
   const st = group(scene, -2.1, 0, -0.6, 0.3);
+  st.visible = !(ZABER && ZABER.akce === 'najemnici');                 // v záběru na nováčky by zakrýval klece
   box(st, 0.3, 0.5, 0.3, '#6b4226', 0, 0.25, 0);
   box(st, 0.8, 0.4, 0.8, '#c0392b', 0, 0.2, 0);                                       // květináč
   [[1.9, 0.75], [1.5, 1.35], [1.1, 1.9], [0.65, 2.4]].forEach(([w, y]) => {
@@ -882,10 +883,12 @@ function planPose(t) {
     ferdaLehni(t, 1); F_.root.position.x = 1.7; F_.root.position.z = -2.4;        // Ferda uhnul ke straně
     const tb = T_BUM ?? ZABER.od + 4.5, po = t - tb;
     const ms = mluvi(t) === 'starosta';
-    ST.root.visible = po > -0.35; ST.root.rotation.set(0, 0, 0);
-    const pad = Math.min(1, Math.max(0, (po + 0.35) / 0.35));
-    ST.root.position.set(0, 3.2 * (1 - pad * pad), -3.75);
-    if (po > 0 && po < 0.15) ST.root.scale.set(1.08, 0.88, 1.08); else ST.root.scale.set(1, 1, 1);
+    ST.root.visible = po > -0.4; ST.root.rotation.set(0, 0, 0);
+    const pad = Math.min(1, Math.max(0, (po + 0.4) / 0.4));                   // padá komínem dovnitř krbu (nad otvorem ho kryjí kameny)
+    ST.root.position.set(0, 0.25 + 2.6 * (1 - pad * pad), -4.4);
+    if (ST.root.position.y > 0.45) ST.root.visible = false;                     // dokud je v komíně, není vidět
+    const sm = po > 0 ? (po < 0.12 ? 0.32 : 0.44) : 0.5;                       // v krbu rozpláclý, ať se vejde do otvoru
+    ST.root.scale.set(0.5, sm, 0.5);
     OHEN_SILA = po > 0 ? 0 : 1;
     nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
     if (!ST.cerny && po > 0) {                                                  // saze: všechno ztmavne (oči zůstanou bílé)
@@ -898,13 +901,20 @@ function planPose(t) {
     if (po > 0.6) { nastavMrknuti(ST.vicka, 0.7); ST.hlava.rotation.z = Math.sin(po * 5) * 0.05; }
     SAZE.forEach((m, i) => {                                                    // obláčky sazí z komína (při mluvení) a po dopadu
       const q = ((t * 0.9 + i / SAZE.length) % 1);
-      const naraz = po > 0 && po < 1.2;
-      if (ms || naraz) { m.position.set(Math.sin(i * 2.1) * (naraz ? 1.2 * q + 0.3 : 0.3), naraz ? 0.3 + q * 2.2 : 1.4 - q * 0.9, -3.9 + (naraz ? q * 1.2 : 0)); m.scale.setScalar(naraz ? 1.6 - q : 0.8); }
+      const naraz = po > 0 && po < 0.7 && i % 2 === 0;
+      if (naraz) { const a = i * 0.9; m.position.set(Math.cos(a) * (0.8 + po * 1.5), 0.9 + Math.sin(a) * 0.4 + po * 1.2, -3.8 + po * 0.8); m.scale.setScalar(Math.max(0.01, 0.9 - po * 1.2)); }
+      else if (ms && po < 0) { m.position.set(Math.sin(i * 2.1) * 0.3, 1.25 - q * 0.9, -4.1); m.scale.setScalar(0.5); }
       else m.position.y = -5;
     });
+    const k = ease(u / D), bl = ease((t - tb - 0.3) / 0.6);                 // po pádu najede blíž ke krbu
+    camera.position.set(0.6 - 0.4 * bl, 3.0 - 0.2 * k - 1.0 * bl, 6.2 - 0.8 * k - 2.4 * bl);
+    camera.lookAt(0, 1.7 - 0.9 * bl, -3.9);
+  } else if (AKCE === 'krbspi') {                  // „…stejně radši spí u krbu“ – Ferda leží na koberečku
+    H_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
+    ferdaLehni(t, 1);
     const k = ease(u / D);
-    camera.position.set(0.6, 3.0 - 0.2 * k, 6.2 - 0.8 * k);
-    camera.lookAt(0, 1.7, -3.9);
+    camera.position.set(1.0 - 0.3 * k, 2.8 - 0.2 * k, 4.4 - 0.7 * k);
+    camera.lookAt(0.1, 0.8, -2.5);
   } else if (AKCE === 'pamatka') {                 // „Ti už nejsou s námi…“ – fotky a svíčka na římse krbu
     H_.root.visible = false; F_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
     const k = ease(u / D);
