@@ -14,7 +14,14 @@ def statistiky(url):
     return d
 
 
+def sledujici(profil):
+    h = requests.get(f"https://www.tiktok.com/@{profil}", impersonate="chrome", timeout=30).text
+    m = re.search(r'"followerCount":(\d+)', h)
+    return int(m.group(1)) if m else None
+
+
 def seznam(profil):
+    print("Sledující:", sledujici(profil))
     out = subprocess.run(["yt-dlp", "--flat-playlist", "--impersonate", "chrome", "-J", "--playlist-items", "1-10",
                           f"https://www.tiktok.com/@{profil}"], capture_output=True, text=True, timeout=300)
     for e in json.loads(out.stdout).get("entries", []):
