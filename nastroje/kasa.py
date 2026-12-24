@@ -720,12 +720,12 @@ def cmd_dil(pr, args):
 # ---------------------------------------------------------------- YouTube
 
 def yt_get(cesta, parametry):
+    # klíč buď v proměnné YOUTUBE_API_KEY, nebo ho do hlavičky X-Goog-Api-Key přidá proxy prostředí (uložený network secret)
     klic = os.environ.get("YOUTUBE_API_KEY")
-    if not klic:
-        sys.exit("Chybí proměnná YOUTUBE_API_KEY (klíč z Google Cloud Console, YouTube Data API v3).")
-    parametry = dict(parametry, key=klic)
+    if klic:
+        parametry = dict(parametry, key=klic)
     url = f"https://www.googleapis.com/youtube/v3/{cesta}?" + urllib.parse.urlencode(parametry)
-    with urllib.request.urlopen(url, timeout=30) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"X-Goog-Api-Key": klic or "proxy"}), timeout=30) as r:
         return json.load(r)
 
 

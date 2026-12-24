@@ -89,6 +89,16 @@ Ferda u něj spí / nové barevné deky a pelíšky ve všech klecích). Scéná
 - Výstupy (nejsou v gitu): `vizual3d/out/dil-XX-{yt,tt}.mp4`, `thumbnail-dil-XX.png`.
 
 ## Postup výroby dílu
+1. **Statistiky – bez vidIQ (od dílu 7):**
+   - **TikTok:** `python3 nastroje/tt_komentare.py --seznam` (ID + čísla posledních videí) a
+     `python3 nastroje/tt_komentare.py VIDEO_ID hra/komentare/dil-XX-tt.csv` (lajky, komentáře, sdílení, uložení + všechny
+     komentáře do CSV). Bez přihlášení, potřebuje `pip install "yt-dlp[default,curl-cffi]"`. Odpovědi pod komentáři nestahuje.
+   - **YouTube:** `python3 nastroje/yt_api.py videa` a `python3 nastroje/yt_api.py VIDEO_ID hra/komentare/dil-XX-yt.csv`
+     (YouTube Data API v3, klíč jako network secret pro www.googleapis.com / hlavička X-Goog-Api-Key). Scraping (yt-dlp,
+     youtube-comment-downloader) z cloudu nejde – YouTube chce „nejsem robot“. Sdílení a přírůstek odběratelů za video dá jen Studio.
+   - **Instagram:** z cloudu blokovaný (429); jen přes Instagram Graph API (profesionální účet + FB stránka + Meta app),
+     jinak screeny/video komentářů od uživatele.
+   Starý postup přes vidIQ (když je potřeba):
 1. **Statistiky.** Uživatel nechce posílat screeny všeho – **co jde, stáhni sám přes vidIQ** (free 150 kreditů/měs.,
    obnova 1. v měsíci, 5 za volání; `vidiq_balance`): `vidiq_channel_videos @UtulekUFerdy short` (ID, lajky, komentáře),
    `vidiq_video_comments videoId order=time maxResult=100` + stránkování, pak
