@@ -293,6 +293,39 @@ if (KRB) {
   krbSvetlo.position.set(0, 0.9, -3.6); scene.add(krbSvetlo);
 }
 
+// --- Vánoce: stromeček s dárky, světýlka na klecích, talíř cukroví u krbu, čepice Santy pro Ferdu
+const VANOCE = !!(window.__plan && window.__plan.vanoce) || params.get('vanoce') === '1';
+const SVETYLKA = [], CUKROVI = [];
+if (VANOCE) {
+  const st = group(scene, -2.1, 0, -0.6, 0.3);
+  box(st, 0.3, 0.5, 0.3, '#6b4226', 0, 0.25, 0);
+  box(st, 0.8, 0.4, 0.8, '#c0392b', 0, 0.2, 0);                                       // květináč
+  [[1.9, 0.75], [1.5, 1.35], [1.1, 1.9], [0.65, 2.4]].forEach(([w, y]) => {
+    box(st, w, 0.6, w, '#2f7d3a', 0, y, 0, 0, Math.PI / 4, 0);
+    box(st, w * 0.9, 0.08, w * 0.9, '#eef3f8', 0, y + 0.31, 0, 0, Math.PI / 4, 0, { obrys: false });
+  });
+  const hv = group(st, 0, 2.95, 0); box(hv, 0.3, 0.3, 0.08, '#ffd23f', 0, 0, 0, 0, 0, Math.PI / 4); box(hv, 0.3, 0.3, 0.08, '#ffd23f', 0, 0, 0);
+  const r = mulberry(1225), barvy = ['#e5484d', '#ffd23f', '#3f8fe6', '#ffffff', '#b38bff'];
+  for (let i = 0; i < 22; i++) {                                                     // ozdoby
+    const y = 0.6 + r() * 1.9, w = (2.4 - y) * 0.55 + 0.25, a = r() * 6.28;
+    box(st, 0.16, 0.16, 0.16, barvy[i % 5], Math.cos(a) * w, y, Math.sin(a) * w, 0, 0, 0, { obrys: false });
+  }
+  for (const [x, z, w, h, c, m] of [[-0.9, 0.7, 0.55, 0.45, '#3f8fe6', '#ffd23f'], [0.7, 0.8, 0.6, 0.4, '#46c25a', '#e5484d'], [0.1, 1.15, 0.45, 0.35, '#e5484d', '#ffffff'], [-0.3, -0.9, 0.5, 0.5, '#b38bff', '#ffd23f']]) {
+    const g = group(st, x, 0, z, r());
+    box(g, w, h, w, c, 0, h / 2, 0); box(g, 0.08, h + 0.01, w + 0.01, m, 0, h / 2, 0, 0, 0, 0, { obrys: false }); box(g, w + 0.01, h + 0.01, 0.08, m, 0, h / 2, 0, 0, 0, 0, { obrys: false });
+  }
+  // světýlka nad klecemi (zadní stěna + boky)
+  const sv = (x, y, z) => { const c = barvy[SVETYLKA.length % 4];
+    const mm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.1), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.4 }));
+    mm.position.set(x, y, z); scene.add(mm); SVETYLKA.push(mm); };
+  for (let x = -XW + 0.3; x < XW - 0.2; x += 0.45) sv(x, 2.0 + 0.08 * Math.sin(x * 2.6), -3.0);
+  for (const sx of [-1, 1]) for (let z = -1.8; z < ZF - 0.5; z += 0.45) sv(sx * (XW - 1.85), 2.0 + 0.08 * Math.sin(z * 2.6), z);
+  // talíř cukroví u koberečku
+  const tal = group(scene, 1.55, 0, -2.0);
+  box(tal, 0.6, 0.04, 0.6, '#ffffff', 0, 0.03, 0);
+  for (let i = 0; i < 7; i++) CUKROVI.push(box(tal, 0.12, 0.05, 0.12, i % 2 ? '#d9a35b' : '#8a5a2b', Math.cos(i) * 0.17, 0.07, Math.sin(i) * 0.17, 0, i, 0, { obrys: false }));
+}
+
 // zvířata v kotcích
 const bobik = postavPsa(scene, -3.5, 0.14, -3.9, 0.25, { telo: '#f2ede4', tmava: '#3a3a3a', cumak: '#ffffff', flicky: true });
 const micka = postavKocku(scene, -1.2, 0.18, -4.0, 0.2);
@@ -432,7 +465,7 @@ if (STAV) {
         if (zajic) postavKapustu(o.root, 0.35, 0, 0.3);
       }
       else if (z.druh === 'liska') o = postavFenka(K, x, 0.14, zz, 0.25);
-      else if (z.druh === 'morce') o = postavMorce(K, x, 0.14, zz, 0.2);
+      else if (z.druh === 'morce') o = postavMorce(K, x, 0.14, zz, 0.2, PODLE_JMENA[z.jmeno] || {});
       else if (z.druh === 'krecek') o = postavKrecka(K, x, 0.14, zz, 0.2);
       else if (z.druh === 'surikata') o = postavSurikatu(K, x, 0.14, zz, 0.1);
       else if (z.druh === 'fretka') o = postavFretku(K, x, 0.14, zz, 0.3);
@@ -477,6 +510,13 @@ if (STAV) {
 const H_ = postavHonzu(scene, 0.7, 0, 2.6, -0.2);
 const F_ = postavFerdu(scene, -0.9, 0, 3.3, 0.4);
 if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false; }
+if (VANOCE) {                                                        // Santova čepice pro Ferdu
+  const c = group(F_.hlava, 0.05, 0.55, 0.0, 0, 0, -0.25);
+  box(c, 0.78, 0.14, 0.7, '#ffffff', 0, 0, 0);
+  box(c, 0.6, 0.3, 0.55, '#d3302b', 0, 0.2, -0.02);
+  box(c, 0.36, 0.26, 0.34, '#d3302b', 0.12, 0.43, -0.06, 0, 0, -0.4);
+  box(c, 0.2, 0.2, 0.2, '#ffffff', 0.3, 0.55, -0.08);
+}
 
 // --- díl 3+: pořadí záběrů v plánu (co už se stalo v dřívějších záběrech, je vidět i v pozdějších)
 const IDX = PLAN && ZABER ? PLAN.zabery.indexOf(ZABER) : -1;
@@ -570,6 +610,8 @@ const PENA = group(ST.root);                                         // bílá p
 PENA.visible = false;
 const SPREJ = [];
 for (let i = 0; i < 22; i++) { const m = box(scene, 0.16, 0.16, 0.16, '#ffffff', 0, -5, 0, i, i * 2, 0, { obrys: false, stin: false }); SPREJ.push(m); }
+const SAZE = [];
+for (let i = 0; i < 18; i++) { const m = box(scene, 0.3, 0.3, 0.3, '#2b2622', 0, -5, 0, i, i * 2, 0, { obrys: false, stin: false }); SAZE.push(m); }
 const T_BUM = PLAN ? ((PLAN.osa.find(o => o.typ === 'pauza' && o.zvuk === 'bum') || {}).od ?? null) : null;
 
 // --- DEMO (?demo=1): Honza mluví → peníze letí do kasy → nový obyvatel s jmenovkou diváka
@@ -643,7 +685,7 @@ function planPose(t) {
   } else if (AKCE === 'cenik' || AKCE === 'hlasovani' || AKCE === 'prani') {
     // Áčko – zvedne levou ruku, Béčko – pravou
     for (const ob of obyvatele) ob.plno.visible = AKCE === 'hlasovani';
-    if (I_FK >= 0 && IDX > I_FK) ferdaLehni(t, 1);                    // po dílu 6: Ferda leží u krbu
+    if (I_FK >= 0 ? IDX > I_FK : VANOCE) ferdaLehni(t, 1);            // Ferda leží u krbu (po dílu 6 / o Vánocích)
     if (AKCE === 'prani') {                                 // pokrčí rameny u „nemáme“
       const tn = casSlova('nemáme'), kr = tn !== null ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - tn + 0.2) / 1.2)) * Math.PI)) : 0;
       H_.rukaP.rotation.z = -2.95 + 0.9 * kr; H_.rukaL.rotation.z = -0.08 - 0.9 * kr; H_.hlava.rotation.z += 0.15 * kr;
@@ -818,6 +860,33 @@ function planPose(t) {
     const k = ease(u / D);
     camera.position.set(0.4 - 0.4 * k, 3.6 - 1.2 * k, 6.5 - 3.6 * k);
     camera.lookAt(0, 1.5 - 0.2 * k, -4.4);
+  } else if (AKCE === 'komin') {                   // starosta leze komínem → spadne do krbu, celý od sazí
+    PT.root.visible = false; KYBL.root.visible = false;
+    H_.root.position.set(-2.0, 0, 0.4); H_.root.rotation.y = 0.7; H_.hlava.rotation.y = 0.3;
+    ferdaLehni(t, 1); F_.root.position.x = 1.7; F_.root.position.z = -2.4;        // Ferda uhnul ke straně
+    const tb = T_BUM ?? ZABER.od + 4.5, po = t - tb;
+    const ms = mluvi(t) === 'starosta';
+    ST.root.visible = po > -0.35; ST.root.rotation.set(0, 0, 0);
+    const pad = Math.min(1, Math.max(0, (po + 0.35) / 0.35));
+    ST.root.position.set(0, 3.2 * (1 - pad * pad), -3.75);
+    if (po > 0 && po < 0.15) ST.root.scale.set(1.08, 0.88, 1.08); else ST.root.scale.set(1, 1, 1);
+    OHEN_SILA = po > 0 ? 0 : 1;
+    nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
+    if (!ST.cerny && po > 0) {                                                  // saze: všechno ztmavne (oči zůstanou bílé)
+      ST.cerny = true;
+      ST.root.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material = o.material.clone(); const c = o.material.color; if (c.r + c.g + c.b < 2.9) c.multiplyScalar(0.22); } });
+    }
+    ST.desky.visible = false;
+    if (po > 0.6) { nastavMrknuti(ST.vicka, 0.7); ST.hlava.rotation.z = Math.sin(po * 5) * 0.05; }
+    SAZE.forEach((m, i) => {                                                    // obláčky sazí z komína (při mluvení) a po dopadu
+      const q = ((t * 0.9 + i / SAZE.length) % 1);
+      const naraz = po > 0 && po < 1.2;
+      if (ms || naraz) { m.position.set(Math.sin(i * 2.1) * (naraz ? 1.2 * q + 0.3 : 0.3), naraz ? 0.3 + q * 2.2 : 1.4 - q * 0.9, -3.9 + (naraz ? q * 1.2 : 0)); m.scale.setScalar(naraz ? 1.6 - q : 0.8); }
+      else m.position.y = -5;
+    });
+    const k = ease(u / D);
+    camera.position.set(0.6, 3.0 - 0.2 * k, 6.2 - 0.8 * k);
+    camera.lookAt(0, 1.7, -3.9);
   } else if (AKCE === 'pamatka') {                 // „Ti už nejsou s námi…“ – fotky a svíčka na římse krbu
     H_.root.visible = false; F_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
     const k = ease(u / D);
@@ -863,6 +932,7 @@ function planPose(t) {
       camera.lookAt(-1.0, 1.6, -1.6);
     } else if (AKCE === 'spinkani') {
       H_.hlava.rotation.x = 0.15;
+      CUKROVI.forEach((c, i) => { c.visible = u < 0.6 + i * 0.35; });            // cukroví potichu mizí
       const k = ease(u / D);
       camera.position.set(1.2 - 0.3 * k, 3.0 - 0.3 * k, 5.2 - 0.9 * k);
       camera.lookAt(0.3, 0.7, -2.4);
@@ -872,7 +942,7 @@ function planPose(t) {
       camera.lookAt(0.3, 1.0, -1.8);
     }
   } else if (AKCE === 'volny') {
-    if (I_FK >= 0 && IDX > I_FK) ferdaLehni(t, 1);
+    if (I_FK >= 0 ? IDX > I_FK : VANOCE) ferdaLehni(t, 1);
     const k = ease(u / 1.6);
     H_.rukaP.rotation.set(-0.35 * k, 0, -2.95 + 2.2 * k);
     H_.hlava.rotation.y = 0.55 * k; H_.hlava.rotation.x = -0.12 * k;
@@ -911,6 +981,7 @@ export function pose(t) {
     const s = (0.75 + 0.35 * Math.sin(t * 11 + o.f) + 0.15 * Math.sin(t * 23 + o.f * 2)) * Math.max(0.001, OHEN_SILA);
     o.m.scale.set(0.9 + 0.2 * Math.sin(t * 7 + o.f), s * 1.6, 0.9); o.m.position.y = o.y0 + s * 0.12;
   }
+  SVETYLKA.forEach((m, i) => { m.material.emissiveIntensity = ((Math.floor(t * 2.5) + i) % 3 === 0) ? 0.25 : 1.6; });
   if (krbSvetlo) krbSvetlo.intensity = (6 + Math.sin(t * 13) * 1.2 + Math.sin(t * 29) * 0.6) * OHEN_SILA;
   banka.material.emissiveIntensity = 2 * blik;
   if (AKCE) return;

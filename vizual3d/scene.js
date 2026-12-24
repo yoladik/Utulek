@@ -194,8 +194,29 @@ for (const [x, y, z, s] of [[-8, 13, -20, 1.4], [7, 15, -24, 1.8], [0, 18, -30, 
 
 // --- HONZA (hlavní hrdina): oranžová mikina, kšiltovka
 
-// --- bouda s nápisem
-{
+// --- bouda s nápisem (od výhry „nová bouda pro Ferdu“ nová modrá bouda s cedulkou FERDA, o Vánocích s mašlí)
+const VANOCE = !!(window.__plan && window.__plan.vanoce) || params.get('vanoce') === '1';
+const NOVA_BOUDA = !!(STAV && (STAV.projekty || []).includes('bouda_ferda'));
+let BOUDA = null;
+if (NOVA_BOUDA) {
+  const b = BOUDA = group(scene, -4.2, 0, 0.9, 0.6);
+  box(b, 1.8, 0.2, 1.8, '#8a6a45', 0, 0.1, 0);                                  // podstavec
+  box(b, 1.6, 1.2, 1.6, '#3f7fd6', 0, 0.8, 0);                                  // modré stěny
+  for (let y = 0.35; y < 1.4; y += 0.25) box(b, 1.62, 0.03, 1.62, '#3470c0', 0, y, 0, 0, 0, 0, { obrys: false, stin: false });
+  box(b, 0.75, 0.85, 0.05, '#2b2320', 0, 0.62, 0.81);                           // vchod
+  box(b, 1.9, 0.14, 1.2, '#e5484d', 0.45, 1.62, 0, 0, 0, -0.62);                // červená střecha
+  box(b, 1.9, 0.14, 1.2, '#e5484d', -0.45, 1.62, 0, 0, 0, 0.62);
+  const ced = textTexture([{ text: 'FERDA', size: 110, y: 100 }], { w: 400, h: 160, bg: '#fff6dc', fg: '#7a3d14' });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.34, 0.04), new THREE.MeshStandardMaterial({ map: ced, roughness: 0.9 }));
+  m.position.set(0, 1.25, 0.83); b.add(m);
+  box(b, 0.5, 0.1, 0.4, '#f3efe4', 0.55, 0.25, 1.1, 0, 0.4, 0);                // miska
+  if (VANOCE) {                                                                  // dárková mašle
+    box(b, 0.12, 1.25, 1.64, '#d3302b', 0, 0.82, 0, 0, 0, 0, { obrys: false });
+    box(b, 1.64, 0.12, 1.64, '#d3302b', 0, 1.1, 0, 0, 0, 0, { obrys: false });
+    box(b, 0.45, 0.28, 0.14, '#e5484d', -0.22, 2.05, 0, 0, 0, 0.5); box(b, 0.45, 0.28, 0.14, '#e5484d', 0.22, 2.05, 0, 0, 0, -0.5);
+    box(b, 0.18, 0.18, 0.18, '#b3261e', 0, 2.02, 0);
+  }
+} else {
   const b = group(scene, -4.2, 0, 0.9, 0.6);
   box(b, 1.4, 1.0, 1.4, '#c2874d', 0, 0.5, 0);
   box(b, 0.6, 0.7, 0.05, '#3b2a22', 0, 0.36, 0.71);
@@ -287,6 +308,11 @@ const F_ = postavFerdu(scene, -1.1, 0, 4.1, 0.45);
 if (params.get('bezpostav')) { H_.root.visible = false; F_.root.visible = false; }
 const honza = H_.root, honzaRukaP = H_.rukaP, honzaHlava = H_.hlava;
 const ferdaOcas = F_.ocas, ferdaHlava = F_.hlava;
+if ((window.__plan && window.__plan.vanoce) || params.get('vanoce') === '1') {     // Santova čepice pro Ferdu
+  const c = group(F_.hlava, 0.05, 0.55, 0.0, 0, 0, -0.25);
+  box(c, 0.78, 0.14, 0.7, '#ffffff', 0, 0, 0); box(c, 0.6, 0.3, 0.55, '#d3302b', 0, 0.2, -0.02);
+  box(c, 0.36, 0.26, 0.34, '#d3302b', 0.12, 0.43, -0.06, 0, 0, -0.4); box(c, 0.2, 0.2, 0.2, '#ffffff', 0.3, 0.55, -0.08);
+}
 
 // --- kamera
 export const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 200);
@@ -505,6 +531,24 @@ function planPose(t) {
     const k = ease(u / D);
     if (AKCE === 'zahrab') { camera.position.set(2.2, 4.6 - 0.3 * k, 9.6 - 0.6 * k); camera.lookAt(DIRA.x - 0.4, 0.6, DIRA.z); }
     else { camera.position.set(3.4 - 0.3 * k, 7.4 - 0.4 * k, 14.6 - 1.0 * k); camera.lookAt(DIRA.x - 0.6, 1.2, DIRA.z - 0.2); }
+  } else if (AKCE === 'bouda') {                  // nová bouda: Ferda strčí hlavu dovnitř, vycouvá a uteče ke krbu
+    H_.root.position.set(0.4, 0, 2.2); H_.root.rotation.y = -0.9; H_.hlava.rotation.y = -0.3;
+    const td = casSlova('dárek', ZABER.od) ?? ZABER.od + 3.5, tj = casSlova('jasně', ZABER.od) ?? td + 1.5;
+    const vchod = new THREE.Vector3(-4.2 + Math.sin(0.6) * 1.35, 0, 0.9 + Math.cos(0.6) * 1.35);
+    const q1 = ease((t - td + 1.2) / 1.0);                                   // doběhne k boudě
+    F_.root.position.set(-2.4 + (vchod.x - -2.4) * q1, 0, 3.4 + (vchod.z - 3.4) * q1);
+    F_.root.rotation.y = q1 < 1 ? Math.atan2(vchod.x + 2.4, vchod.z - 3.4) : 0.6 + Math.PI;
+    if (t > td) {                                                            // hlava v boudě, pak vycouvá
+      const vlez = Math.min(1, (t - td) / 0.4) * (1 - ease((t - tj + 0.6) / 0.5));
+      F_.root.position.x = vchod.x - Math.sin(0.6) * 0.55 * vlez; F_.root.position.z = vchod.z - Math.cos(0.6) * 0.55 * vlez;
+      F_.ocas.rotation.y = Math.sin(t * 18) * 0.8;
+    }
+    const ut = (t - tj) / 1.4;                                               // „…stejně radši spí u krbu“ – uteče doprava ke dveřím
+    if (ut > 0) { F_.root.rotation.y = 1.9; F_.root.position.x = vchod.x + 7 * Math.min(1, ut); F_.root.position.z = vchod.z - 2.2 * Math.min(1, ut); F_.root.position.y = Math.abs(Math.sin(t * 16)) * 0.12; }
+    if (ut > 0) H_.hlava.rotation.y = 0.6;
+    const k = ease(u / D);
+    camera.position.set(0.6 - 0.3 * k, 4.0 - 0.3 * k, 9.8 - 1.0 * k);
+    camera.lookAt(-3.3, 0.9, 1.1);
   } else if (AKCE === 'okna') {                   // nová okna a čistá omítka venku
     H_.root.position.set(-0.3, 0, 1.4); H_.root.rotation.y = 0.6; F_.root.position.set(-1.4, 0, 2.2);
     const uk = ease((u - 0.6) / 0.4); H_.rukaP.rotation.set(-0.3 * uk, 0, -2.95 + 1.6 * uk); H_.hlava.rotation.y = 0.6 * uk;
@@ -526,8 +570,29 @@ function planPose(t) {
   }
 }
 
+// --- Vánoce: sníh místo trávy, sněhové čepice, padající vločky
+const VLOCKY = [];
+if (VANOCE) {
+  const snih = mat('#eef3f8'), snih2 = mat('#e2eaf2');
+  scene.traverse(o => {
+    if (!o.isMesh || !o.material || !o.material.color) return;
+    const c = o.material.color, p = new THREE.Vector3(); o.getWorldPosition(p);
+    if (c.g > c.r * 1.15 && c.g > c.b * 1.15 && p.y < 0.7) { o.material = (o.id % 3 ? snih : snih2); }
+  });
+  scene.fog.color.set('#e8f0f7');
+  const r = mulberry(404);
+  for (let i = 0; i < 260; i++) {
+    const m = box(scene, 0.13, 0.13, 0.13, '#ffffff', 0, -5, 0, 0, 0, 0, { obrys: false, stin: false });
+    VLOCKY.push({ m, x: (r() - 0.5) * 30, z: (r() - 0.5) * 24 + 2, y0: r() * 12, v: 0.8 + r() * 0.6, f: r() * 6 });
+  }
+}
+function snezi(t) {
+  for (const v of VLOCKY) v.m.position.set(v.x + Math.sin(t * 0.8 + v.f) * 0.4, 12 - ((v.y0 + t * v.v) % 12), v.z);
+}
+
 export function pose(t) {
   nastavMrknuti(H_.vicka, mrknuti(t));
+  snezi(t);
   if (AKCE) return planPose(t);
   if (STAROSTA) { ferdaOcas.rotation.y = Math.sin(t * 16) * 0.7; return starostaPose(t); }
   nastavPusu(H_.pusa, params.get('mluvi') ? otevreniPusy(t) : 0);

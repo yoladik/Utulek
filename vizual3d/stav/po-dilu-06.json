@@ -246,13 +246,16 @@
       "jmeno": "@ZdeněkHejtman-c4h",
       "druh": "krecek",
       "od_dilu": 6,
-      "autor": "@ZdeněkHejtman-c4h"
+      "autor": "@ZdeněkHejtman-c4h",
+      "prezdivka": "Zdeněk"
     },
     {
       "jmeno": "@67nonic",
       "druh": "morce",
       "od_dilu": 6,
-      "autor": "@67nonic"
+      "autor": "@67nonic",
+      "prezdivka": "Lufi",
+      "poznamka": "růžové morče"
     }
   ],
   "fronta": [],
