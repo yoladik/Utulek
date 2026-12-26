@@ -543,6 +543,8 @@ export const VZHLEDY = {
   '@KateřinaKoutskáLadyKate83': { telo: '#f4efe6', tmava: '#8a4f24', hlavaBarva: '#a8642e', cumak: '#ffffff', usi: 'svesene', sedlo: '#2b2420', obojek: '#3f8fe6', meritko: [0.95, 0.7, 1.2] },   // basetka Bella (na památku)
   '@petr78931': { telo: '#8d8f96', prouzek: '#5d5f66' },                              // kocour Max (na památku)
   '@67nonic': { telo: '#f4a6c6' },                                                   // růžové morče Lufi
+  '@TomášStrejček-y7o': { telo: '#f4f1ea', prouzek: '#f4f1ea', skvrny: [[0.15, 0.05, '#e08a3c'], [-0.22, -0.12, '#8d8f96']] },   // Viktorka
+  '@TenPřizdisráč': { telo: '#2a2a2d', prouzek: '#2a2a2d', tlapky: '#ffffff', bryndak: '#ffffff' },                              // Micinka černobílá
   '@Kubi_cola': { telo: '#ffffff', tmava: '#2b2b2e', cumak: '#ffffff', usi: 'stojate', skvrny: [[0.32, 0.78, 0.1], [-0.32, 0.7, -0.2], [0.1, 0.99, -0.25]], obojek: '#8a4fe0' },   // pes od Kubiho
 };
 

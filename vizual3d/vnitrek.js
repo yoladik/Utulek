@@ -397,7 +397,7 @@ if (PRAZDNY) {
 // --- obyvatelé ze stavu hry: psi každý svou klec, menší zvířata po dvou; jmenovka s @jménem u každého
 const obyvatele = [];
 if (STAV) {
-  const zv = STAV.zvirata.filter(z => z.bydli !== 'bouda');
+  const zv = STAV.zvirata.filter(z => z.bydli !== 'bouda' && z.bydli !== 'volne');   // volné kočky mají vlastní místa (níž)
   const MISTA = { pes: 1, kocka: 0.5, liska: 0.5, kralik: 0.25, morce: 0.25, krecek: 0.1, fretka: 0.25, surikata: 0.25 };
   // rozdělení: nejnovější nováčci každý do své klece, psi taky, ostatní se rozdělí tak, aby žádná klec nebyla prázdná
   // pořadí plnění: nejdřív prostřední klece u zadní zdi (nováčci jsou pak dobře vidět), potom kraje a boční
@@ -468,6 +468,7 @@ if (STAV) {
       else if (z.druh === 'liska') o = postavFenka(K, x, 0.14, zz, 0.25);
       else if (z.druh === 'morce') o = postavMorce(K, x, 0.14, zz, 0.2, PODLE_JMENA[z.jmeno] || {});
       else if (z.druh === 'krecek') o = postavKrecka(K, x, 0.14, zz, 0.2);
+      else if (z.druh === 'potkan') { o = postavKrecka(K, x, 0.14, zz, 0.2, { telo: '#8f9399' }); box(o.root, 0.06, 0.06, 0.5, '#e8a0a0', 0, 0.1, -0.38, 0.15, 0, 0); }
       else if (z.druh === 'surikata') o = postavSurikatu(K, x, 0.14, zz, 0.1);
       else if (z.druh === 'fretka') o = postavFretku(K, x, 0.14, zz, 0.3);
       else o = postavPsa(K, x, 0.14, zz, 0.1);
@@ -507,6 +508,18 @@ if (STAV) {
     if (KLECE_ROZBITE && n) box(c.k.k, 1.5, 0.1, 0.9, '#e7c27d', 0, 0.2, -0.15, 0, 0, 0, { obrys: false });   // nová deka / pelíšek
   }
   papirek.visible = false;
+  // kočky, které chodí volně po útulku (klece plné): Viktorka na koberečku u krbu, Micinka u veterinárního koutu
+  const MISTA_VOLNE = [[0.2, 0.04, -2.35, 0.3], [-1.6, 0, 1.6, 0.6], [-3.4, 0, 1.0, 0.4]];
+  STAV.zvirata.filter(z => z.bydli === 'volne').forEach((z, i) => {
+    const [x, y, zz, ry] = MISTA_VOLNE[i % MISTA_VOLNE.length];
+    const g = group(scene, x, y, zz, 0);
+    const o = postavKocku(g, 0, 0, 0, ry, PODLE_JMENA[z.jmeno] || {});
+    if (/jedním|jedn[iy]m ok/i.test(z.text || z.poznamka || '') || z.prezdivka === 'Micinka') box(o.hlava, 0.16, 0.12, 0.05, '#1d1d1d', 0.1, 0.09, 0.2, 0, 0, 0, { obrys: false });   // páska přes oko
+    const ced = z.prezdivka ? jmenovka2(g, z.prezdivka.toUpperCase(), z.jmeno, 0, 1.15, 0.2, { w: 1.3, h: 0.45 }) : jmenovka(g, z.jmeno, 0, 1.1, 0.2, { w: 1.3, h: 0.3, size: 46, bg: '#ffe066', fg: '#4a2c14' });
+    const puf = group(g, 0, 0.5, 0.2); for (let k = 0; k < 9; k++) { const u = k / 9 * Math.PI * 2; box(puf, 0.3, 0.3, 0.3, '#ffffff', Math.cos(u) * 0.45, Math.sin(u) * 0.3 + 0.2, 0.1, u, u, 0, { obrys: false, stin: false }); } puf.visible = false;
+    const plno = group(g, 0, 0, 0); plno.visible = false;
+    obyvatele.push({ z, o, ced, puf, plno, x, kotva: new THREE.Vector3(x, 0, zz), smer: new THREE.Vector3(0, 0, 1), s0: o.root.scale.x, volne: true, g });
+  });
 }
 const H_ = postavHonzu(scene, 0.7, 0, 2.6, -0.2);
 const F_ = postavFerdu(scene, -0.9, 0, 3.3, 0.4);
@@ -560,6 +573,22 @@ const PT = postavPata(scene, 1.9, 0, 3.4, -0.5);
 PT.root.visible = PATO_VIDET && !['najemnici', 'klece'].includes(ZABER && ZABER.akce);
 if (params.get('bezpostav')) PT.root.visible = false;
 const KYBL = postavKybl(scene, 2.8, 0, 3.9); KYBL.root.visible = PT.root.visible;
+// --- veterinární kout (od veteriny 1): vyšetřovací stůl, skříňka s lékárničkou, cedule s červeným křížem, váha
+const VET = {};
+if (STAV && STAV.stavby.veterina >= 1) {
+  const g = VET.g = group(scene, 3.9, 0, 5.4, -0.4);
+  VET.deska = group(g, 0, 0, 0);
+  box(VET.deska, 1.7, 0.1, 0.9, '#c9ced4', 0, 0.95, 0); box(VET.deska, 1.6, 0.04, 0.8, '#e6f3f2', 0, 1.01, 0, 0, 0, 0, { obrys: false });
+  VET.nohy = [[-0.75, -0.35], [0.75, -0.35], [-0.75, 0.35], [0.75, 0.35]].map(([x, z]) => box(g, 0.08, 0.9, 0.08, '#8d969e', x, 0.45, z));
+  box(g, 0.9, 1.2, 0.5, '#f4f1ea', 0, 0.6, -1.0);                                    // skříňka
+  box(g, 0.45, 0.32, 0.25, '#ffffff', 0, 1.36, -1.0); box(g, 0.08, 0.22, 0.02, '#e5484d', 0, 1.36, -0.87, 0, 0, 0, { obrys: false }); box(g, 0.22, 0.08, 0.02, '#e5484d', 0, 1.36, -0.87, 0, 0, 0, { obrys: false });
+  const c = group(g, 1.2, 0, -1.0);                                                   // cedule na stojanu
+  box(c, 0.06, 1.8, 0.06, '#8d969e', 0, 0.9, 0); box(c, 0.9, 0.9, 0.06, '#ffffff', 0, 1.9, 0);
+  box(c, 0.22, 0.65, 0.03, '#e5484d', 0, 1.9, 0.04, 0, 0, 0, { obrys: false }); box(c, 0.65, 0.22, 0.03, '#e5484d', 0, 1.9, 0.04, 0, 0, 0, { obrys: false });
+  box(g, 0.5, 0.08, 0.4, '#3f8fe6', -1.3, 0.04, 0.5); box(g, 0.12, 0.05, 0.08, '#ffffff', -1.3, 0.1, 0.62, 0, 0, 0, { obrys: false });   // váha
+}
+// potkan, který proběhne starostovi mezi nohama
+const POTKAN = postavKrecka(scene, 0, 0.0, 0, 0, { telo: '#8f9399' }); box(POTKAN.root, 0.06, 0.06, 0.5, '#e8a0a0', 0, 0.1, -0.38, 0.15, 0, 0); POTKAN.root.visible = false;
 const SMETI = [];
 { const r = mulberry(91);
   for (let i = 0; i < 26; i++) { const m = box(scene, 0.12 + r() * 0.12, 0.04, 0.1 + r() * 0.12, ['#e9e4d6', '#b86b2a', '#8d8a3a', '#d9d2c0'][i % 4], 0, 0, 0, r() * 3, r() * 3, 0, { obrys: false });
@@ -728,7 +757,7 @@ function planPose(t) {
       ob.puf.visible = q > 0 && q < 1.2; if (ob.puf.visible) { ob.puf.scale.setScalar(0.5 + q * 1.4); ob.puf.children.forEach(c => c.scale.setScalar(Math.max(0.01, 1 - q / 1.2))); }
       if (ob.o.ocas) ob.o.ocas.rotation.y = Math.sin(t * 18) * 0.8;
       if (ob.z.druh === 'pes' && q > 1) ob.o.root.position.y = 0.14 + Math.max(0, Math.sin((t - tp) * 7)) * 0.2 * Math.exp(-(t - tp - 0.5) * 0.8);
-      casy.push({ t: tp, ob, blizko: ob.z.druh === 'liska' || /kapust/i.test(ob.z.prezdivka || '') || ob.z.prezdivka === 'Tomas' });
+      casy.push({ t: tp, ob, blizko: ob.volne || ob.z.druh === 'potkan' || ob.z.druh === 'liska' || /kapust/i.test(ob.z.prezdivka || '') || ob.z.prezdivka === 'Tomas' });
     }
     if (obyvatele.vlajka) {
       obyvatele.vlajka.rotation.y = Math.sin(t * 4) * 0.2;
@@ -737,8 +766,8 @@ function planPose(t) {
     casy.sort((a, b) => a.t - b.t);
     const poz = c => {                                          // kamera před klecí (podle toho, kam klec kouká)
       const bocni = Math.abs(c.ob.smer.x) > 0.5;
-      const d = bocni ? 6.4 : (c.blizko ? 7.4 : 9.4), bok = new THREE.Vector3(c.ob.smer.z, 0, -c.ob.smer.x);
-      const cam = c.ob.kotva.clone().addScaledVector(c.ob.smer, d).addScaledVector(bok, -0.5).setY(c.blizko ? 2.9 : 3.4);
+      const d = c.ob.volne ? 5.0 : bocni ? 6.4 : (c.blizko ? 7.4 : 9.4), bok = new THREE.Vector3(c.ob.smer.z, 0, -c.ob.smer.x);
+      const cam = c.ob.kotva.clone().addScaledVector(c.ob.smer, d).addScaledVector(bok, -0.5).setY(c.ob.volne ? 2.4 : c.blizko ? 2.9 : 3.4);
       if (!bocni && POCET_KLECI > 8) cam.x = Math.max(-3.0, Math.min(3.0, cam.x));     // ať kamera nestojí za bočními klecemi
       return { cam, cil: c.ob.kotva.clone().setY(1.25) };
     };
@@ -915,6 +944,52 @@ function planPose(t) {
     const k = ease(u / D);
     camera.position.set(1.0 - 0.3 * k, 2.8 - 0.2 * k, 4.4 - 0.7 * k);
     camera.lookAt(0.1, 0.8, -2.5);
+  } else if (AKCE === 'veterina') {               // nový veterinární kout
+    H_.root.position.set(1.6, 0, 4.2); H_.root.rotation.y = 0.9; H_.hlava.rotation.y = 0.4;
+    const uk = ease((u - 1.0) / 0.4); H_.rukaL.rotation.set(-0.3 * uk, 0, -0.08 - 1.5 * uk);
+    F_.root.position.set(0.8, 0, 5.0); PT.root.visible = false; KYBL.root.visible = false;
+    const k = ease(u / D);
+    camera.position.set(1.2 + 0.3 * k, 3.6 - 0.2 * k, 13.0 - 1.0 * k);
+    camera.lookAt(3.6, 1.1, 5.2);
+  } else if (AKCE === 'viktorka') {               // Viktorka leží na koberečku, Ferda přijde a nemá kam si lehnout
+    H_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
+    const tf = casSlova('ferdo', ZABER.od) ?? ZABER.od + 2.5, q = ease((t - (tf - 2.0)) / 1.4);
+    F_.root.position.set(2.4 - 0.8 * q, q < 1 ? Math.abs(Math.sin(t * 14)) * 0.08 : 0, 0.8 - 2.3 * q);
+    F_.root.rotation.y = q < 1 ? Math.atan2(-0.8, -2.3) : -2.3;
+    if (q >= 1) { F_.hlava.rotation.x = 0.3; F_.ocas.rotation.y = 0; }
+    const k = ease(u / D);
+    camera.position.set(0.9 - 0.2 * k, 2.6 - 0.2 * k, 3.6 - 0.6 * k);
+    camera.lookAt(0.6, 0.6, -2.2);
+  } else if (AKCE === 'stul') {                    // starosta se lekne potkana, vyskočí na vyšetřovací stůl, ten se zlomí
+    PT.root.visible = false; KYBL.root.visible = false;
+    H_.root.position.set(0.6, 0, 3.6); H_.root.rotation.y = 0.8; H_.hlava.rotation.y = 0.4;
+    const vp = VET.g.position;
+    ST.root.visible = true; ST.root.rotation.set(0, 0.5, 0);
+    const ms = mluvi(t) === 'starosta';
+    nastavPusu(ST.pusa, ms ? otevreniPusy(t) : 0);
+    ST.rukaL.rotation.z = ms ? -0.9 - Math.abs(Math.sin(t * 8)) * 0.5 : 0;
+    const tb = T_BUM ?? ZABER.od + 6, po = t - tb;
+    const rq = (t - (tb - 1.0)) / 1.0;                                         // potkan proběhne zprava doleva
+    POTKAN.root.visible = rq > 0 && rq < 1.2;
+    POTKAN.root.position.set(vp.x - 3.0 + 3.4 * Math.min(1.2, rq), 0, vp.z + 1.1); POTKAN.root.rotation.y = Math.PI / 2; POTKAN.root.scale.setScalar(1.4);
+    const skok = Math.min(1, Math.max(0, po / 0.3));
+    const naStole = po > 0 && po < 0.45;
+    const pad = Math.min(1, Math.max(0, (po - 0.45) / 0.25));
+    ST.root.position.set(vp.x - 1.4 + 1.4 * skok, po < 0 ? 0 : (naStole ? 1.0 * Math.sin(skok * Math.PI / 2) : 1.0 * (1 - pad) + 0.15 * pad), vp.z + 0.9 - 0.9 * skok);
+    VET.deska.position.y = -0.85 * pad; VET.deska.rotation.z = 0.12 * pad;
+    VET.nohy.forEach((n, i) => { n.rotation.z = pad * (i % 2 ? 1.3 : -1.3); n.position.y = 0.45 - 0.38 * pad; });
+    if (po > 0) { ST.rukaL.rotation.z = -2.6; ST.rukaP.rotation.x = -2.2; nastavMrknuti(ST.vicka, 0); }
+    if (pad >= 1) { ST.rukaL.rotation.z = -0.3; ST.rukaP.rotation.x = -0.9; ST.root.scale.set(1.05, 0.95, 1.05); nastavMrknuti(ST.vicka, 0.7); ST.hlava.rotation.z = Math.sin(po * 4) * 0.05; }
+    const k = ease(u / D);
+    camera.position.set(-0.4, 4.2 - 0.2 * k, 15.6 - 1.0 * k);
+    camera.lookAt(vp.x - 0.8, 1.4, vp.z);
+  } else if (AKCE === 'granulky') {                // Ferda strká čumák do pytle granulí
+    H_.root.position.set(0.2, 0, 4.6); H_.root.rotation.y = -0.9; H_.hlava.rotation.y = -0.4;
+    F_.root.position.set(-1.7, 0, 5.6); F_.root.rotation.y = -1.6; F_.hlava.rotation.x = 0.4 + Math.sin(t * 10) * 0.1;
+    F_.ocas.rotation.y = Math.sin(t * 18) * 0.8;
+    const k = ease(u / D);
+    camera.position.set(0.6 - 0.2 * k, 3.6, 14.2 - 0.8 * k);
+    camera.lookAt(-1.8, 0.9, 5.3);
   } else if (AKCE === 'pamatka') {                 // „Ti už nejsou s námi…“ – fotky a svíčka na římse krbu
     H_.root.visible = false; F_.root.visible = false; PT.root.visible = false; KYBL.root.visible = false;
     const k = ease(u / D);
