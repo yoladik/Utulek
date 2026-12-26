@@ -1,14 +1,14 @@
 # Díl 8 – „Máme veterinu!“ (cca 60 s)
 
-Stav po dílu 7: kasa vybrala **15 770 Kč** (YT 8 970, TT 4 430, IG 2 370 – Vánoce), provoz −10 900 Kč.
+Stav po dílu 7: kasa vybrala **18 970 Kč** (YT 8 970, TT 4 430, IG 5 570 – Vánoce), provoz −10 900 Kč.
 Hlasování **A 91 % : B 9 %** (YT A12 B1, TT A9 B1, IG A11 B1) → **veterina** (1/10 za 30 000 Kč).
 Nastěhovali se 3: **kočička Viktorka** (@TomášStrejček-y7o – prosil 6 dílů po sobě!), **kočička Micinka s jedním očičkem**
 (@TenPřizdisráč, 4×) – obě chodí **volně po útulku** (klece jsou plné), a **potkan** (@LucieTesařová-m6u, „píšu už po 3 nebo po 4“).
-Paťo −2 000 Kč. **V kase zbylo 38 510 Kč.**
+Paťo −2 000 Kč. **V kase zbylo 41 710 Kč.**
 Nová volba: **A = větší výběh** (38 000 Kč) · **B = automatické krmítko** (10 000 Kč).
 
 ## HONZA
-01 *(vesele)* Lidi, i o Vánocích jste poslali skoro šestnáct tisíc. Děkuju!
+01 *(vesele)* Lidi, i o Vánocích jste poslali skoro devatenáct tisíc. Děkuju!
 02 *(hrdě)* A s velkou převahou vyhrála veterina! Teď už máme vlastní ordinaci.
 03 *(nadšeně)* A přišli noví nájemníci! Kočička Viktorka… Tomáš o ni prosil šest dílů po sobě!
 04 *(vesele)* Kočička Micinka s jedním očičkem… a potkan od Lucie. Ta taky psala už počtvrtý!

@@ -1,17 +1,17 @@
 {
   "dil": 7,
   "kasa_pred": 69040.0,
-  "prijem": 15770.0,
+  "prijem": 18970.0,
   "prijem_po_platformach": {
     "youtube": 8970.0,
     "tiktok": 4430.0,
-    "instagram": 2370.0,
+    "instagram": 5570.0,
     "facebook": 0.0
   },
   "pasivni_prijem": 0,
   "provoz": 10900.0,
   "pohromy": 0,
-  "kasa_po": 38510.0,
+  "kasa_po": 41710.0,
   "hlasovani": {
     "po_platformach": {
       "youtube": {
