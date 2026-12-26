@@ -1,0 +1,92 @@
+{
+  "dil": 7,
+  "_poznamka": "26. 12. – YT API 1 886 zhl., 127 lajků, 43 komentářů = 34 lidí, Studio +28 odběratelů, 4 sdílení, hlasy A12 B1 (dodojankovic 'a pes shanty' = A). TT 390 zhl., 43 lajků, 24 kom. (18 lidí), 1 sdílení, sledující 868 → 883 (+15), hlasy A9 B1 (tom.brandis 'a pls škrečok' = A). IG 92 lajků, 19 komentářů = 17 lidí, 3 reposty + 3 sdílení, sledující neuvedeno (0), hlasy A11 B1 (C, K neplatné). Nováčci ručně: kdo prosil nejčastěji.",
+  "statistiky": {
+    "youtube": {
+      "lajky": 127,
+      "komentare": 34,
+      "sdileni": 4,
+      "followy": 28
+    },
+    "tiktok": {
+      "lajky": 43,
+      "komentare": 18,
+      "sdileni": 1,
+      "followy": 15
+    },
+    "instagram": {
+      "lajky": 92,
+      "komentare": 17,
+      "sdileni": 6,
+      "followy": 0
+    },
+    "facebook": {
+      "lajky": 0,
+      "komentare": 0,
+      "sdileni": 0,
+      "followy": 0
+    }
+  },
+  "hlasovani": {
+    "moznosti": {
+      "A": {
+        "id": "veterina",
+        "popis": "veterina"
+      },
+      "B": {
+        "id": "svetla",
+        "popis": "nová světla"
+      }
+    },
+    "hlasy": {
+      "youtube": {
+        "A": 12,
+        "B": 1
+      },
+      "tiktok": {
+        "A": 9,
+        "B": 1
+      },
+      "instagram": {
+        "A": 11,
+        "B": 1
+      }
+    }
+  },
+  "komentare": {
+    "youtube": "hra/komentare/dil-07-yt.csv"
+  },
+  "nakupy": [],
+  "pohromy": [],
+  "adopce": [],
+  "nova_zvirata": [
+    {
+      "jmeno": "@TomášStrejček-y7o",
+      "autor": "@TomášStrejček-y7o",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Kočičku Viktorku (prosil 6 dílů po sobě)",
+      "prezdivka": "Viktorka"
+    },
+    {
+      "jmeno": "@TenPřizdisráč",
+      "autor": "@TenPřizdisráč",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Kočička Micinka s jedním očíčkem jako je ta moje (černobílá), píšu si o ní už po třetí",
+      "prezdivka": "Micinka"
+    }
+  ],
+  "zlata_kost": false,
+  "vydaje": [],
+  "personal": [
+    {
+      "jmeno": "Paťo",
+      "role": "uklízeč",
+      "plat": 2000,
+      "od_dilu": 5,
+      "zdroj": "divák z Instagramu, ušanka"
+    }
+  ],
+  "zvirata_navic": []
+}
