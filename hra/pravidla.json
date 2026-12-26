@@ -155,6 +155,12 @@
       "cena": 8000,
       "kapacita": 0,
       "popis": "nová světla místo blikající žárovky"
+    },
+    "krmitko": {
+      "nazev": "Automatické krmítko",
+      "cena": 10000,
+      "kapacita": 0,
+      "popis": "krmítko, které samo sype granule"
     }
   },
   "druhy": {
