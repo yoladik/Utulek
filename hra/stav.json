@@ -1,9 +1,9 @@
 {
-  "kasa": 69040.0,
+  "kasa": 38510.0,
   "stavby": {
     "kotce": 4,
     "vybeh": 2,
-    "veterina": 0,
+    "veterina": 1,
     "budova": 4
   },
   "projekty": [
@@ -256,6 +256,31 @@
       "autor": "@67nonic",
       "prezdivka": "Lufi",
       "poznamka": "růžové morče"
+    },
+    {
+      "jmeno": "@TomášStrejček-y7o",
+      "druh": "kocka",
+      "od_dilu": 7,
+      "autor": "@TomášStrejček-y7o",
+      "prezdivka": "Viktorka",
+      "platforma": "youtube",
+      "bydli": "volne"
+    },
+    {
+      "jmeno": "@TenPřizdisráč",
+      "druh": "kocka",
+      "od_dilu": 7,
+      "autor": "@TenPřizdisráč",
+      "prezdivka": "Micinka",
+      "platforma": "youtube",
+      "bydli": "volne"
+    },
+    {
+      "jmeno": "@LucieTesařová-m6u",
+      "druh": "potkan",
+      "od_dilu": 7,
+      "autor": "@LucieTesařová-m6u",
+      "platforma": "youtube"
     }
   ],
   "fronta": [],
@@ -265,7 +290,8 @@
     3,
     4,
     5,
-    6
+    6,
+    7
   ],
   "historie": [
     {
@@ -303,6 +329,12 @@
       "kasa": 69040.0,
       "prijem": 45810.0,
       "vitez": "B"
+    },
+    {
+      "dil": 7,
+      "kasa": 38510.0,
+      "prijem": 15770.0,
+      "vitez": "A"
     }
   ],
   "personal": [

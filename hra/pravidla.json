@@ -548,6 +548,22 @@
         "pandicka",
         "pandy"
       ]
+    },
+    "potkan": {
+      "nazev": "potkan",
+      "ubytovani": "kotce",
+      "mista": 0.1,
+      "provoz": 40,
+      "vstup": 400,
+      "slova": [
+        "potkan",
+        "potkana",
+        "potkanek",
+        "potkanka",
+        "krysa",
+        "krysu",
+        "krysku"
+      ]
     }
   },
   "pohromy": {

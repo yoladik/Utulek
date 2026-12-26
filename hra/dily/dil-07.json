@@ -1,6 +1,6 @@
 {
   "dil": 7,
-  "_poznamka": "26. 12. – YT API 1 886 zhl., 127 lajků, 43 komentářů = 34 lidí, Studio +28 odběratelů, 4 sdílení, hlasy A12 B1 (dodojankovic 'a pes shanty' = A). TT 390 zhl., 43 lajků, 24 kom. (18 lidí), 1 sdílení, sledující 868 → 883 (+15), hlasy A9 B1 (tom.brandis 'a pls škrečok' = A). IG 92 lajků, 19 komentářů = 17 lidí, 3 reposty + 3 sdílení, sledující neuvedeno (0), hlasy A11 B1 (C, K neplatné). Nováčci ručně: kdo prosil nejčastěji.",
+  "_poznamka": "26. 12. – YT API 1 886 zhl., 127 lajků, 43 komentářů = 34 lidí, Studio +28 odběratelů, 4 sdílení, hlasy A12 B1 (dodojankovic 'a pes shanty' = A). TT 390 zhl., 43 lajků, 24 kom. (18 lidí), 1 sdílení, sledující 868 → 883 (+15), hlasy A9 B1 (tom.brandis 'a pls škrečok' = A). IG 92 lajků, 19 komentářů = 17 lidí, 3 reposty + 3 sdílení, sledující neuvedeno (0), hlasy A11 B1 (C, K neplatné). Nováčci ručně: kdo prosil nejčastěji. Kočky Viktorka a Micinka bydlí volně po útulku (místo v klecích nezabírají), potkan od Lucie do klece.",
   "statistiky": {
     "youtube": {
       "lajky": 127,
@@ -66,7 +66,8 @@
       "druh": "kocka",
       "platforma": "youtube",
       "text": "Kočičku Viktorku (prosil 6 dílů po sobě)",
-      "prezdivka": "Viktorka"
+      "prezdivka": "Viktorka",
+      "bydli": "volne"
     },
     {
       "jmeno": "@TenPřizdisráč",
@@ -74,7 +75,16 @@
       "druh": "kocka",
       "platforma": "youtube",
       "text": "Kočička Micinka s jedním očíčkem jako je ta moje (černobílá), píšu si o ní už po třetí",
-      "prezdivka": "Micinka"
+      "prezdivka": "Micinka",
+      "bydli": "volne"
+    },
+    {
+      "jmeno": "@LucieTesařová-m6u",
+      "autor": "@LucieTesařová-m6u",
+      "druh": "potkan",
+      "platforma": "youtube",
+      "text": "Prosím potkana už píšu po 3 nebo po 4",
+      "natvrdo": true
     }
   ],
   "zlata_kost": false,

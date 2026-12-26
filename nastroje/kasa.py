@@ -110,7 +110,7 @@ def kapacity(pr, stav):
 def obsazeno(pr, stav):
     obs = {}
     for z in stav["zvirata"]:
-        if z.get("bydli") == "bouda":          # Ferda bydlí ve své boudě před útulkem, místo v kotcích nezabírá
+        if z.get("bydli") in ("bouda", "volne"):   # Ferda v boudě, kočky volně po útulku – místo v klecích nezabírají
             continue
         d = pr["druhy"][z["druh"]]
         obs[d["ubytovani"]] = obs.get(d["ubytovani"], 0) + d["mista"]
@@ -415,7 +415,7 @@ def zkus_nastehovat(pr, stav, z, cislo_dilu, zaznam, zdarma=False, tichy_neuspec
             duvod = f"chybí {nazev_polozky(pr, d['ubytovani'])}"
         elif stav["stavby"]["vybeh"] < d.get("vybeh_min", 0):
             duvod = f"potřebuje Výběh aspoň {d['vybeh_min']}/10"
-        elif volno < d["mista"]:
+        elif volno < d["mista"] and z.get("bydli") != "volne" and not z.get("natvrdo"):   # natvrdo = autor ho tam chce i přes plno
             duvod = f"v {nazev_polozky(pr, d['ubytovani'])} není místo"
         elif not zdarma and stav["kasa"] < d["vstup"]:
             duvod = f"na vstupní prohlídku ({kc(d['vstup'])}) nejsou peníze"
@@ -429,7 +429,7 @@ def zkus_nastehovat(pr, stav, z, cislo_dilu, zaznam, zdarma=False, tichy_neuspec
     if not zdarma:
         stav["kasa"] -= d["vstup"]
     novy = {"jmeno": z["jmeno"], "druh": druh, "od_dilu": cislo_dilu}
-    for k in ("autor", "poznamka", "prezdivka", "barva", "platforma"):
+    for k in ("autor", "poznamka", "prezdivka", "barva", "platforma", "bydli"):
         if z.get(k):
             novy[k] = z[k]
     stav["zvirata"].append(novy)

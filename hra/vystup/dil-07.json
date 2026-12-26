@@ -1,0 +1,100 @@
+{
+  "dil": 7,
+  "kasa_pred": 69040.0,
+  "prijem": 15770.0,
+  "prijem_po_platformach": {
+    "youtube": 8970.0,
+    "tiktok": 4430.0,
+    "instagram": 2370.0,
+    "facebook": 0.0
+  },
+  "pasivni_prijem": 0,
+  "provoz": 10900.0,
+  "pohromy": 0,
+  "kasa_po": 38510.0,
+  "hlasovani": {
+    "po_platformach": {
+      "youtube": {
+        "A": 12,
+        "B": 1
+      },
+      "tiktok": {
+        "A": 9,
+        "B": 1
+      },
+      "instagram": {
+        "A": 11,
+        "B": 1
+      }
+    },
+    "vazene": {
+      "A": 32,
+      "B": 3
+    },
+    "procenta": {
+      "A": 91,
+      "B": 9
+    },
+    "vitez": "A",
+    "jak": "většinou",
+    "moznosti": {
+      "A": {
+        "id": "veterina",
+        "popis": "veterina"
+      },
+      "B": {
+        "id": "svetla",
+        "popis": "nová světla"
+      }
+    },
+    "volba_id": "veterina"
+  },
+  "udalosti": [
+    "🗳  Vyhrálo A (veterina) – většinou, 91 % : 9 %",
+    "+ Do stavby: Veterina 1/10 za 30 000 Kč",
+    "🔨 Hotovo: Veterina 1/10",
+    "✓ Nastěhoval se @TomášStrejček-y7o (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @TenPřizdisráč (kočka), vstupní prohlídka 1 500 Kč",
+    "✓ Nastěhoval se @LucieTesařová-m6u (potkan), vstupní prohlídka 400 Kč",
+    "  - Paťo (uklízeč) – plat: 2 000 Kč"
+  ],
+  "zlata_kost": null,
+  "nova_zvirata": [
+    {
+      "jmeno": "@TomášStrejček-y7o",
+      "autor": "@TomášStrejček-y7o",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Kočičku Viktorku (prosil 6 dílů po sobě)",
+      "prezdivka": "Viktorka",
+      "bydli": "volne"
+    },
+    {
+      "jmeno": "@TenPřizdisráč",
+      "autor": "@TenPřizdisráč",
+      "druh": "kocka",
+      "platforma": "youtube",
+      "text": "Kočička Micinka s jedním očíčkem jako je ta moje (černobílá), píšu si o ní už po třetí",
+      "prezdivka": "Micinka",
+      "bydli": "volne"
+    },
+    {
+      "jmeno": "@LucieTesařová-m6u",
+      "autor": "@LucieTesařová-m6u",
+      "druh": "potkan",
+      "platforma": "youtube",
+      "text": "Prosím potkana už píšu po 3 nebo po 4",
+      "natvrdo": true
+    }
+  ],
+  "nesplnena_prani": [],
+  "ukazatele": {
+    "Klece": 4,
+    "Výběh": 2,
+    "Veterina": 1,
+    "Budova": 4,
+    "Obyvatelé": 10
+  },
+  "pocet_zvirat": 35,
+  "rozestaveno": []
+}
