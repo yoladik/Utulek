@@ -366,13 +366,6 @@
    "slovo_b": "béčko"
   },
   {
-   "typ": "napis",
-   "replika": "08",
-   "slovo": "písmeno",
-   "text": "JEN <span class=\"hl\">A</span>, NEBO <span class=\"hl\">B</span>! ☝️",
-   "trvani": 1.6
-  },
-  {
    "typ": "konec",
    "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇",
    "a": "VĚTŠÍ<br>VÝBĚH 🐕",
@@ -388,5 +381,6 @@
    "id": "krmitko",
    "popis": "automatické krmítko"
   }
- }
+ },
+ "snih": true
 }

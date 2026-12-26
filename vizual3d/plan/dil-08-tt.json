@@ -3253,15 +3253,6 @@
    "do": 53.51
   },
   {
-   "typ": "banner",
-   "replika": "08",
-   "slovo": "písmeno",
-   "text": "JEN <span class=\"hl\">A</span>, NEBO <span class=\"hl\">B</span>! ☝️",
-   "trvani": 1.6,
-   "od": 52.15,
-   "do": 53.75
-  },
-  {
    "typ": "konec",
    "text": "HLASUJ <span class=\"hl\">A</span> NEBO <span class=\"hl\">B</span><br>V KOMENTÁŘÍCH 👇",
    "a": "VĚTŠÍ<br>VÝBĚH 🐕",
@@ -3394,10 +3385,6 @@
   {
    "t": 49.09,
    "typ": "pop"
-  },
-  {
-   "t": 52.15,
-   "typ": "whoosh"
   },
   {
    "t": 60.21,
@@ -3768,5 +3755,6 @@
    "slovo": "potkan"
   }
  ],
- "vanoce": false
+ "vanoce": false,
+ "snih": true
 }

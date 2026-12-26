@@ -302,7 +302,7 @@ def zpracuj(cfg_cesta, verze):
             "slova": slova, "hlas": obalka, "hud": hud, "zvuky": sorted(zvuky, key=lambda z: z["t"]),
             "stopa": os.path.relpath(stopa, KOREN),
             "stav": json.load(open(os.path.join(KOREN, cfg["stav"]))) if cfg.get("stav") else None,
-            "prichody": cfg.get("prichody", []), "vanoce": cfg.get("vanoce", False)}
+            "prichody": cfg.get("prichody", []), "vanoce": cfg.get("vanoce", False), "snih": cfg.get("snih", False)}
     os.makedirs(os.path.join(KOREN, "vizual3d/plan"), exist_ok=True)
     cesta = os.path.join(KOREN, f"vizual3d/plan/dil-{dil:02d}-{verze}.json")
     json.dump(plan, open(cesta, "w"), ensure_ascii=False, indent=1)

@@ -569,7 +569,7 @@ function planPose(t) {
 
 // --- Vánoce: sníh místo trávy, sněhové čepice, padající vločky
 const VLOCKY = [];
-if (VANOCE) {
+if (VANOCE || (window.__plan && window.__plan.snih)) {
   const snih = mat('#eef3f8'), snih2 = mat('#e2eaf2');
   scene.traverse(o => {
     if (!o.isMesh || !o.material || !o.material.color) return;
