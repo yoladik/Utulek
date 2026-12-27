@@ -126,7 +126,7 @@ Ferda u něj spí / nové barevné deky a pelíšky ve všech klecích). Scéná
 8. **Render** na pozadí (~25 min obě verze): `node render.js plan dil-XX-yt out/dil-XX-yt.mp4` a `-tt`. Kontrola ffprobe + pás snímků.
 9. **Thumbnail** `python3 nastroje/thumbnail.py --dil N [--scena vnitrek] --query "plan=dil-XX-yt&zaber=Z" --cas T
    --radky "…|…" --zluty "…" --kamera="x,y,z,lx,ly,lz"` (záporná čísla jen v `--kamera=`). Text = trapas/novinka dílu.
-10. **Popisky** `hra/popisky/dil-XX.md` (YT název+popis, TT/IG bez „YouTube“, `#fyp` vs `#reels`, připnutý komentář).
+10. **Popisky** – uživateli je **vždy pošli přímo v chatu jako bloky na zkopírování** (YT název, YT popis, TT+IG jeden společný popis s `#fyp #reels`, připnutý komentář); kopie do `hra/popisky/dil-XX.md` (YT název+popis, TT/IG bez „YouTube“, `#fyp` vs `#reels`, připnutý komentář).
     Pošli video+obálku+popisky. Vždy commit + push (stop hook to vyžaduje).
 
 ## Akce scén (střihový plán)
